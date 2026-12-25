@@ -1,7 +1,9 @@
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.Nat.Log
+public import Mathlib.Data.Nat.Prime.Defs
 public import Mathlib.Data.Set.Card
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.LinearAlgebra.Quotient.Basic
@@ -26,6 +28,11 @@ chain complex.
 * `realization_all_dimensions`: the realization theorem for every `d` with `3 ≤ d ≤ n - 13`, with the
   homology in degree `d - 1` and the capacity `C(n - 14, d - 2) + C(n - 15, d - 3) - 2`. This is
   Theorem 1.2 (i) and (ii) of version 2 of the source paper, with the statement on the skeleton.
+* `realization_many_blocks`, `realization_dimension_two`: the same conclusion on `n = s + 12 p + 1`
+  vertices with a capacity that has the order `n ^ d` for fixed `d`.
+* `finite_abelian_groups_fixed_dimension`: for fixed `d ≥ 2`, every nontrivial finite abelian group
+  `G` occurs on `O((log |G|) ^ (1 / d))` vertices. The last three statements belong to a later version
+  of the source paper, which has not been published yet.
 
 Homology is a homotopy invariant, so `many_homology_groups` bounds the number of homotopy types of
 complexes on `n` vertices from below. Homotopy invariance is background and is not formalized.
@@ -121,6 +128,45 @@ theorem realization_all_dimensions {n d : ℕ} (hd : 3 ≤ d) (hn : d + 13 ≤ n
       (∀ G ∈ T, G.card ≤ d + 1) ∧
       Nonempty (ReducedHomology T d ≃+ ∀ i, ZMod (m i)) ∧
       ∀ k, k ≠ d → Subsingleton (ReducedHomology T k) := by
+  sorry
+
+/-- **Realization theorem with many blocks of auxiliary vertices.** Let `d ≥ 3` and `s ≥ d`, let
+`p ≥ 13` be a prime, and let `K = C(s - 1, d - 2) + C(s - 2, d - 3) - 3 ≥ 1`. If
+`∑ ⌈log₂ mᵢ⌉ ≤ K (p - 1) ^ 2`, then the conclusion of `realization_all_dimensions` holds for
+complexes on `n = s + 12 p + 1` vertices. For fixed `d` this capacity has the order `n ^ d`. -/
+theorem realization_many_blocks {s d p K : ℕ} (hd : 3 ≤ d) (hs : d ≤ s) (hp : p.Prime)
+    (h13 : 13 ≤ p) (hK : K + 3 = (s - 1).choose (d - 2) + (s - 2).choose (d - 3)) (hK1 : 1 ≤ K)
+    {r : ℕ} (m : Fin r → ℕ) (hm : ∀ i, 2 ≤ m i)
+    (hcap : ∑ i, Nat.clog 2 (m i) ≤ K * (p - 1) ^ 2) :
+    ∃ T : Set (Finset (Fin (s + 12 * p + 1))), IsComplex T ∧ (∀ G, G.card ≤ d → G ∈ T) ∧
+      (∀ G ∈ T, G.card ≤ d + 1) ∧
+      Nonempty (ReducedHomology T d ≃+ ∀ i, ZMod (m i)) ∧
+      ∀ k, k ≠ d → Subsingleton (ReducedHomology T k) := by
+  sorry
+
+/-- **The case of dimension two.** Let `p ≥ 13` be a prime and `s ≥ 0`. If
+`∑ ⌈log₂ mᵢ⌉ ≤ (p - 1) ^ 2`, then some complex on `s + 12 p + 1` vertices contains all edges and no
+set of more than three vertices, and `ℤ/m₁ ⊕ ⋯ ⊕ ℤ/mᵣ` is its only nonzero reduced homology group, in
+degree one. -/
+theorem realization_dimension_two {s p : ℕ} (hp : p.Prime) (h13 : 13 ≤ p) {r : ℕ} (m : Fin r → ℕ)
+    (hm : ∀ i, 2 ≤ m i) (hcap : ∑ i, Nat.clog 2 (m i) ≤ (p - 1) ^ 2) :
+    ∃ T : Set (Finset (Fin (s + 12 * p + 1))), IsComplex T ∧ (∀ G, G.card ≤ 2 → G ∈ T) ∧
+      (∀ G ∈ T, G.card ≤ 3) ∧
+      Nonempty (ReducedHomology T 2 ≃+ ∀ i, ZMod (m i)) ∧
+      ∀ k, k ≠ 2 → Subsingleton (ReducedHomology T k) := by
+  sorry
+
+/-- **Fixed dimension.** For every `d ≥ 2` there is a constant `C` such that every nontrivial finite
+abelian group `G` is the only nonzero reduced homology group, in degree `d - 1`, of a complex on
+`n ≤ C (log |G|) ^ (1 / d)` vertices that contains all sets of at most `d` vertices and no set of
+more than `d + 1` vertices. -/
+theorem finite_abelian_groups_fixed_dimension {d : ℕ} (hd : 2 ≤ d) :
+    ∃ C : ℝ, ∀ (G : Type) [AddCommGroup G] [Finite G] [Nontrivial G],
+      ∃ n : ℕ, (n : ℝ) ≤ C * Real.log (Nat.card G) ^ (1 / (d : ℝ)) ∧
+        ∃ T : Set (Finset (Fin n)), IsComplex T ∧ (∀ F, F.card ≤ d → F ∈ T) ∧
+          (∀ F ∈ T, F.card ≤ d + 1) ∧
+          Nonempty (ReducedHomology T d ≃+ G) ∧
+          ∀ k, k ≠ d → Subsingleton (ReducedHomology T k) := by
   sorry
 
 end SimplicialRealization

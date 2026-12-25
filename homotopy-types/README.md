@@ -32,6 +32,24 @@ no set of more than `d + 1` vertices, and whose only nonzero reduced integral ho
 statement on the skeleton. The first theorem above is the case `d = ⌊n/2⌋ + 1` with a slightly smaller
 capacity.
 
+**`SimplicialRealization.realization_many_blocks`.** Let `d ≥ 3` and `s ≥ d`, let `p ≥ 13` be a prime,
+and let `K = C(s − 1, d − 2) + C(s − 2, d − 3) − 3 ≥ 1`. If `∑ ⌈log₂ mᵢ⌉ ≤ K (p − 1)²`, the conclusion
+of the previous theorem holds on `n = s + 12 p + 1` vertices. For fixed `d` this capacity has the order
+`n ^ d`. **`SimplicialRealization.realization_dimension_two`** is the case `d = 2`, with the capacity
+`(p − 1)²` for every `s ≥ 0`.
+
+**`SimplicialRealization.finite_abelian_groups_fixed_dimension`.** For every `d ≥ 2` there is a constant
+`C` such that every nontrivial finite abelian group `G` is the only nonzero reduced homology group, in
+degree `d − 1`, of a complex on at most `C (log |G|) ^ (1 / d)` vertices that contains every set of at
+most `d` vertices and no set of more than `d + 1` vertices.
+
+The last three theorems belong to version 3 of the preprint, which has not been published yet. There the
+capacity for `d ≥ 3` has the number `2` in place of the number `3`. The last
+one answers Question 2 of A. Newman, *Small simplicial complexes with prescribed torsion in homology*
+([arXiv:1707.09271v2](https://arxiv.org/abs/1707.09271v2)). An unsigned manuscript in
+[this repository](https://github.com/TianYiYunYi/Newman-Question-2-Minimum-Vertices-for-Prescribed-Homology),
+public since 16 December 2026, answered the question before, by a different construction.
+
 Homology is a homotopy invariant, so the number `h(n)` of homotopy types of complexes on `n` vertices
 satisfies `log₂ h(n) ≥ C(n − 14, ⌊n/2⌋ − 1)`. This is asymptotically `2⁻¹⁴ · C(n, ⌊n/2⌋)`.
 Theorem 1.1 of version 2 has the slightly larger constant `3 · 2⁻¹⁵`. Homotopy invariance and the asymptotics are not formalized.
@@ -43,23 +61,29 @@ contains all sets of at most `d` vertices and all sets of `d + 1` vertices that 
 of `d`-sets. It also contains a family `E` of `d + 1`-sets that avoid `⊥`. The homology in degree
 `d − 1` is then the group with generators `R` and one relation for each member of `E`.
 
-The other vertices are `n − 13` main vertices and 12 auxiliary ones. A list of `k`-sets of main
+In the first four theorems the other vertices are `n − 13` main vertices and 12 auxiliary ones. A list of `k`-sets of main
 vertices, in which neighbours differ by one exchange, carries the binary digits of the `mᵢ`. At each
 set of the list a few triangles on auxiliary vertices impose `y = 2x − θz` for a digit `θ`, and edges
 between neighbouring sets carry `z` and `y` to the next step. Along the digits of `m` the last value
 is `m z`, and setting it to zero leaves `ℤ/m`. Eight colours on the list keep the steps from
 interfering.
 
+In the last three theorems there are `12 p` auxiliary vertices: twelve columns over the field with `p`
+elements. A block is a line, read at twelve abscissas, so two blocks share at most one vertex and do not
+interfere. The list of sets is run through once for each of `(p − 1)²` blocks, alternately forwards and
+backwards. Consecutive blocks share a vertex, and two triangles carry `z` and `y` from one to the next.
+
 ## Not covered
 
 The exchange of single faces (Theorem 1.2 (iv)), the number of `d`-dimensional faces in (iii), homotopy
-invariance, the upper bound from Dedekind numbers, Theorem 1.1 as stated, and Theorem 1.5.
+invariance, the upper bound from Dedekind numbers, Theorem 1.1 as stated, and all asymptotic statements on the least
+number of vertices as `d → ∞`.
 
 ## Files
 
 | File | Content |
 | --- | --- |
-| `Challenge.lean` | The definitions and the four statements. Imports Mathlib only. |
+| `Challenge.lean` | The definitions and the seven statements. Imports Mathlib only. |
 | `Solution.lean` | The same statements with proofs. |
 | `HomotopyTypes/Words.lean` | The list of words, its colours and the separation property. |
 | `HomotopyTypes/Layout.lean` | The list as `k`-sets, and its length. |
@@ -69,6 +93,12 @@ invariance, the upper bound from Dedekind numbers, Theorem 1.1 as stated, and Th
 | `HomotopyTypes/Realization.lean` | The homology of the complex. |
 | `HomotopyTypes/Main.lean` | The construction on `n` vertices, in degree `⌊n/2⌋`. |
 | `HomotopyTypes/General.lean` | The construction in every dimension `d` with `3 ≤ d ≤ n − 13`. |
+| `HomotopyTypes/Blocks/Faces.lean` | `Faces.lean` for any set of auxiliary vertices. |
+| `HomotopyTypes/Blocks/Realization.lean` | The homology of the complex of a track of sets and blocks. |
+| `HomotopyTypes/Blocks/Lines.lean` | The blocks as lines, and their order. |
+| `HomotopyTypes/Blocks/Track.lean` | The track that runs through the list once for each block. |
+| `HomotopyTypes/Blocks/Main.lean` | The realization theorems with many blocks. |
+| `HomotopyTypes/Blocks/FixedDimension.lean` | All finite abelian groups in fixed dimension. |
 | `CHANGELOG.md` | The changes between published versions, and what is verified. |
 
 ## Check
@@ -87,6 +117,6 @@ The source is an unrefereed preprint. Neither it nor this formalization has been
 human. Novelty is not established and no priority is claimed. Tae Coshida directed the project and is
 responsible for it; no complete human verification of the proof is claimed. AI systems (Anthropic
 Claude, OpenAI GPT, Google Gemini) contributed to the preprint. Claude found the construction used
-here, wrote this Lean development, and drafted version 2 of the preprint.
+here, wrote this Lean development, and drafted versions 2 and 3 of the preprint.
 
 Licence: MIT.

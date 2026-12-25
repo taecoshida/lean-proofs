@@ -1,5 +1,22 @@
 # Changes
 
+## 2026-12-25, fourth version
+
+Added, without changing any earlier statement or proof:
+
+* `realization_many_blocks`, `realization_dimension_two` and `finite_abelian_groups_fixed_dimension` in
+  `Challenge.lean` and `Solution.lean`.
+* The folder `HomotopyTypes/Blocks/` with their proofs.
+
+`Challenge.lean` imports two more files of Mathlib, for real powers and for prime numbers. The three new
+statements belong to version 3 of the preprint, which has not been published yet.
+
+What is verified: the seven statements in `Challenge.lean`, with the axioms `propext`,
+`Classical.choice` and `Quot.sound` only.
+
+What is not verified: in addition to the items listed for the second version, the asymptotic results of
+version 3 of the preprint on the least number of vertices as the dimension grows.
+
 ## 2026-12-25, third version
 
 Documentation only. The metadata, the README and a few comments now refer to version 2 of the
