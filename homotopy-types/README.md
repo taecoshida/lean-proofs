@@ -1,9 +1,13 @@
 # Prescribed torsion in the homology of simplicial complexes with few vertices
 
-Lean 4 formalization of the realization theorem, Theorem 1.2 (i) and (ii), of the preprint
-[hexagon:2612.07427v2](https://hexagonmath.org/2612.07427v2) by Tae Coshida. The proof follows the
-construction of version 2. That construction was found during this formalization; version 1
-([hexagon:2612.07427v1](https://hexagonmath.org/2612.07427v1)) used a different and longer one.
+Lean 4 formalization of realization theorems of the preprint
+[hexagon:2612.07427v3](https://hexagonmath.org/2612.07427v3) by Tae Coshida: Theorem 1.2 (i) and (ii),
+the same parts of Theorem 1.3 (for `d ≥ 3` with a slightly smaller capacity), and Corollary 1.6 for
+fixed `d`. The
+proof of Theorem 1.2 follows the construction of version 2
+([hexagon:2612.07427v2](https://hexagonmath.org/2612.07427v2)). That construction was found during this
+formalization; version 1 ([hexagon:2612.07427v1](https://hexagonmath.org/2612.07427v1)) used a different
+and longer one.
 
 ## Results
 
@@ -28,7 +32,7 @@ version 1 of the preprint: `n ≥ 103`, and at most `C(n − 74, ⌊n/2⌋ − 2
 
 Then there is a simplicial complex on `n` vertices that contains every set of at most `d` vertices and
 no set of more than `d + 1` vertices, and whose only nonzero reduced integral homology group is
-`ℤ/m₁ ⊕ ⋯ ⊕ ℤ/mᵣ`, in degree `d − 1`. This is Theorem 1.2 (i) and (ii) of version 2, with the
+`ℤ/m₁ ⊕ ⋯ ⊕ ℤ/mᵣ`, in degree `d − 1`. This is Theorem 1.2 (i) and (ii) of versions 2 and 3, with the
 statement on the skeleton. The first theorem above is the case `d = ⌊n/2⌋ + 1` with a slightly smaller
 capacity.
 
@@ -43,7 +47,7 @@ of the previous theorem holds on `n = s + 12 p + 1` vertices. For fixed `d` this
 degree `d − 1`, of a complex on at most `C (log |G|) ^ (1 / d)` vertices that contains every set of at
 most `d` vertices and no set of more than `d + 1` vertices.
 
-The last three theorems belong to version 3 of the preprint, which has not been published yet. There the
+The last three theorems belong to version 3 of the preprint. There the
 capacity for `d ≥ 3` has the number `2` in place of the number `3`. The last
 one answers Question 2 of A. Newman, *Small simplicial complexes with prescribed torsion in homology*
 ([arXiv:1707.09271v2](https://arxiv.org/abs/1707.09271v2)). An unsigned manuscript in
@@ -52,7 +56,7 @@ public since 16 December 2026, answered the question before, by a different cons
 
 Homology is a homotopy invariant, so the number `h(n)` of homotopy types of complexes on `n` vertices
 satisfies `log₂ h(n) ≥ C(n − 14, ⌊n/2⌋ − 1)`. This is asymptotically `2⁻¹⁴ · C(n, ⌊n/2⌋)`.
-Theorem 1.1 of version 2 has the slightly larger constant `3 · 2⁻¹⁵`. Homotopy invariance and the asymptotics are not formalized.
+Theorem 1.1 of versions 2 and 3 has the slightly larger constant `3 · 2⁻¹⁵`. Homotopy invariance and the asymptotics are not formalized.
 
 ## Idea of the proof
 
@@ -75,9 +79,9 @@ backwards. Consecutive blocks share a vertex, and two triangles carry `z` and `y
 
 ## Not covered
 
-The exchange of single faces (Theorem 1.2 (iv)), the number of `d`-dimensional faces in (iii), homotopy
+The exchange of single faces (Theorems 1.2 (iv) and 1.3 (iv)), the number of `d`-dimensional faces in (iii), homotopy
 invariance, the upper bound from Dedekind numbers, Theorem 1.1 as stated, and all asymptotic statements on the least
-number of vertices as `d → ∞`.
+number of vertices as `d → ∞`, in particular Theorem 1.7 and Corollary 1.8 of version 3.
 
 ## Files
 

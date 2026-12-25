@@ -31,8 +31,8 @@ chain complex.
 * `realization_many_blocks`, `realization_dimension_two`: the same conclusion on `n = s + 12 p + 1`
   vertices with a capacity that has the order `n ^ d` for fixed `d`.
 * `finite_abelian_groups_fixed_dimension`: for fixed `d ≥ 2`, every nontrivial finite abelian group
-  `G` occurs on `O((log |G|) ^ (1 / d))` vertices. The last three statements belong to a later version
-  of the source paper, which has not been published yet.
+  `G` occurs on `O((log |G|) ^ (1 / d))` vertices. The last three statements belong to version 3
+  of the source paper.
 
 Homology is a homotopy invariant, so `many_homology_groups` bounds the number of homotopy types of
 complexes on `n` vertices from below. Homotopy invariance is background and is not formalized.

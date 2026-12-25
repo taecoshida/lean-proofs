@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-12-25, sixth version
+
+Documentation only. Version 3 of the preprint, [hexagon:2612.07427v3](https://hexagonmath.org/2612.07427v3),
+is now public. The README and one sentence in the introductory comment of `Challenge.lean` refer to it. No
+definition, statement or proof was changed.
+
 ## 2026-12-25, fifth version
 
 Metadata only: `formalization.yaml` now refers to versions 2 and 3 of the preprint and records a second
