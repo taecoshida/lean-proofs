@@ -23,8 +23,10 @@ chain complex.
   `∑ (⌊log₂ mᵢ⌋ + 1) ≤ C(n - 74, ⌊n/2⌋ - 23)` of the source paper.
 * `many_homology_groups`: complexes on `n ≥ 27` vertices have at least `2 ^ C(n - 14, ⌊n/2⌋ - 1)`
   different finite homology groups in degree `⌊n/2⌋`.
+* `realization_all_dimensions`: the realization theorem for every `d` with `3 ≤ d ≤ n - 13`, with the
+  homology in degree `d - 1` and the capacity `C(n - 14, d - 2) + C(n - 15, d - 3) - 2`.
 
-Homology is a homotopy invariant, so the last statement bounds the number of homotopy types of
+Homology is a homotopy invariant, so `many_homology_groups` bounds the number of homotopy types of
 complexes on `n` vertices from below. Homotopy invariance is background and is not formalized.
 -/
 
@@ -104,6 +106,20 @@ theorem many_homology_groups {n : ℕ} (hn : 27 ≤ n) :
       {a : ℕ | ∃ T : Set (Finset (Fin n)), IsComplex T ∧ (∀ v, {v} ∈ T) ∧
         Finite (ReducedHomology T (n / 2 + 1)) ∧
         Nat.card (ReducedHomology T (n / 2 + 1)) = a}.ncard := by
+  sorry
+
+/-- **Realization theorem in all dimensions.** Let `d ≥ 3` and `n ≥ d + 13`, and let
+`m₁, …, mᵣ ≥ 2` be integers with `∑ ⌈log₂ mᵢ⌉ ≤ C(n - 14, d - 2) + C(n - 15, d - 3) - 2`. Then some
+complex on `n` vertices contains all sets of at most `d` vertices and no set of more than `d + 1`
+vertices, and `ℤ/m₁ ⊕ ⋯ ⊕ ℤ/mᵣ` is its only nonzero reduced homology group, in degree `d - 1`. The
+number `2` is written on the left of the hypothesis to avoid truncated subtraction. -/
+theorem realization_all_dimensions {n d : ℕ} (hd : 3 ≤ d) (hn : d + 13 ≤ n) {r : ℕ}
+    (m : Fin r → ℕ) (hm : ∀ i, 2 ≤ m i)
+    (hcap : ∑ i, Nat.clog 2 (m i) + 2 ≤ (n - 14).choose (d - 2) + (n - 15).choose (d - 3)) :
+    ∃ T : Set (Finset (Fin n)), IsComplex T ∧ (∀ G, G.card ≤ d → G ∈ T) ∧
+      (∀ G ∈ T, G.card ≤ d + 1) ∧
+      Nonempty (ReducedHomology T d ≃+ ∀ i, ZMod (m i)) ∧
+      ∀ k, k ≠ d → Subsingleton (ReducedHomology T k) := by
   sorry
 
 end SimplicialRealization

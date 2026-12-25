@@ -10,6 +10,10 @@ project:
     It follows that complexes on n vertices have at least 2^binomial(n - 14, floor(n/2) - 1)
     different finite homology groups in that degree. The corresponding lower bound for the number
     of homotopy types uses the homotopy invariance of homology, which is not formalized.
+    The realization theorem is also proved in every dimension: for 3 <= d <= n - 13 and
+    sum ceil(log2 m_i) at most binomial(n - 14, d - 2) + binomial(n - 15, d - 3) - 2, there is a
+    complex on n vertices that contains every set of at most d vertices and has the direct sum of the
+    groups Z/m_i as its only nonzero reduced homology group, in degree d - 1.
   authors: [Tae Coshida]
   responsible_maintainers: [Tae Coshida]
   license: MIT
@@ -43,8 +47,9 @@ sources:
 
 status:
   scope: >-
-    The realization theorem, its restriction to the hypotheses of the source, and the resulting count
-    of homology groups are formalized. The exchange of single facets (Theorem 1.2 (iv) and (v)), the
+    The realization theorem for degree floor(n/2), its restriction to the hypotheses of the source, the
+    resulting count of homology groups, and the realization theorem in every dimension d with
+    3 <= d <= n - 13 are formalized. The last statement has no counterpart in version 1 of the source. The exchange of single facets (Theorem 1.2 (iv) and (v)), the
     number of facets in (iii), the homotopy invariance of homology, the upper bound from Dedekind
     numbers and the asymptotic statement of Theorem 1.1 are not formalized.
   sorry_count: 0
@@ -66,7 +71,9 @@ fidelity:
     (n at least 27, capacity binomial(n - 14, floor(n/2) - 1)) contains that of the source
     (n at least 103, capacity binomial(n - 74, floor(n/2) - 23)). Homology is defined directly from
     integer functions on finite sets of vertices, not through the homology API of Mathlib. The
-    counting statement is about homology groups, not about homotopy types.
+    counting statement is about homology groups, not about homotopy types. The theorem in every
+    dimension extends the source, which treats only d = floor(n/2) + 1. Its statement does not mention
+    the number of d-dimensional faces or rational acyclicity.
 
 review:
   status: agent-reviewed
@@ -90,3 +97,8 @@ alignment:
       module: Challenge
       status: partial
       note: "Counts orders of finite homology groups. The passage to homotopy types and the asymptotics are not formalized."
+    - source: "Theorem 1.2 (i), (ii) and the skeleton in (iii), extended to every dimension d with 3 <= d <= n - 13"
+      lean: "SimplicialRealization.realization_all_dimensions"
+      module: Challenge
+      status: proved
+      note: "The source states only the case d = floor(n/2) + 1. The capacity is binomial(n - 14, d - 2) + binomial(n - 15, d - 3) - 2."

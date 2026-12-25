@@ -21,13 +21,22 @@ preprint: `n ≥ 103`, and at most `C(n − 74, ⌊n/2⌋ − 23)` binary digits
 **`SimplicialRealization.many_homology_groups`.** Complexes on `n ≥ 27` vertices have at least
 `2 ^ C(n − 14, ⌊n/2⌋ − 1)` different finite homology groups in degree `⌊n/2⌋`.
 
+**`SimplicialRealization.realization_all_dimensions`.** Let `d ≥ 3` and `n ≥ d + 13`, and let
+`m₁, …, mᵣ ≥ 2` be integers with
+
+    ∑ ⌈log₂ mᵢ⌉ ≤ C(n − 14, d − 2) + C(n − 15, d − 3) − 2.
+
+Then there is a simplicial complex on `n` vertices that contains every set of at most `d` vertices and
+no set of more than `d + 1` vertices, and whose only nonzero reduced integral homology group is
+`ℤ/m₁ ⊕ ⋯ ⊕ ℤ/mᵣ`, in degree `d − 1`. The preprint treats only `d = ⌊n/2⌋ + 1`.
+
 Homology is a homotopy invariant, so the number `h(n)` of homotopy types of complexes on `n` vertices
 satisfies `log₂ h(n) ≥ C(n − 14, ⌊n/2⌋ − 1)`. This is asymptotically `2⁻¹⁴ · C(n, ⌊n/2⌋)`; the
 preprint has the constant `2⁻⁷⁴`. Homotopy invariance and the asymptotics are not formalized.
 
 ## Idea of the proof
 
-Let `d = ⌊n/2⌋ + 1`, and let `⊥` be the first vertex. The complex contains all sets of at most `d`
+Let `⊥` be the first vertex, and let `d = ⌊n/2⌋ + 1` in the first three theorems. The complex contains all sets of at most `d`
 vertices and all sets of `d + 1` vertices that contain `⊥`, except the cones over a chosen family `R`
 of `d`-sets. It also contains a family `E` of `d + 1`-sets that avoid `⊥`. The homology in degree
 `d − 1` is then the group with generators `R` and one relation for each member of `E`.
@@ -48,7 +57,7 @@ invariance, the upper bound from Dedekind numbers, and the asymptotic form of Th
 
 | File | Content |
 | --- | --- |
-| `Challenge.lean` | The definitions and the three statements. Imports Mathlib only. |
+| `Challenge.lean` | The definitions and the four statements. Imports Mathlib only. |
 | `Solution.lean` | The same statements with proofs. |
 | `HomotopyTypes/Words.lean` | The list of words, its colours and the separation property. |
 | `HomotopyTypes/Layout.lean` | The list as `k`-sets, and its length. |
@@ -56,7 +65,9 @@ invariance, the upper bound from Dedekind numbers, and the asymptotic form of Th
 | `HomotopyTypes/Gadget.lean` | The auxiliary vertices, the local equations and binary digits. |
 | `HomotopyTypes/Faces.lean` | Boundaries of the faces in `E`. |
 | `HomotopyTypes/Realization.lean` | The homology of the complex. |
-| `HomotopyTypes/Main.lean` | The construction on `n` vertices. |
+| `HomotopyTypes/Main.lean` | The construction on `n` vertices, in degree `⌊n/2⌋`. |
+| `HomotopyTypes/General.lean` | The construction in every dimension `d` with `3 ≤ d ≤ n − 13`. |
+| `CHANGELOG.md` | The changes between published versions, and what is verified. |
 
 ## Check
 
