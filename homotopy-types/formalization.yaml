@@ -1,0 +1,92 @@
+version: v0.4
+
+project:
+  name: "Prescribed torsion in the homology of simplicial complexes with few vertices"
+  description: >-
+    For n at least 27 and integers m_1, ..., m_r at least 2 with
+    sum ceil(log2 m_i) at most binomial(n - 14, floor(n/2) - 1), there is a simplicial complex on
+    n vertices that contains every set of at most floor(n/2) + 1 vertices and whose only nonzero
+    reduced integral homology group is the direct sum of the groups Z/m_i, in degree floor(n/2).
+    It follows that complexes on n vertices have at least 2^binomial(n - 14, floor(n/2) - 1)
+    different finite homology groups in that degree. The corresponding lower bound for the number
+    of homotopy types uses the homotopy invariance of homology, which is not formalized.
+  authors: [Tae Coshida]
+  responsible_maintainers: [Tae Coshida]
+  license: MIT
+
+classification:
+  arxiv: [math.CO, math.AT]
+  msc2020: [05E45, 55U10, 05A16]
+
+sources:
+  - title: "The logarithmic order of the number of homotopy types of simplicial complexes"
+    authors: [Tae Coshida]
+    type: paper
+    id: "hexagon:2612.07427v1"
+    location: "https://hexagonmath.org/abs/2612.07427"
+    relationship: adapts
+    note: "Unrefereed preprint by the maintainer. Theorem 1.2 (i), (ii) and the statement on the skeleton are proved here with a wider range of n and a larger capacity, by a different and shorter construction. The same manuscript is at doi:10.5281/zenodo.25616780."
+  - title: "A lower bound on the number of homotopy types of simplicial complexes on n vertices"
+    authors: [Andrew Newman]
+    type: paper
+    id: "doi:10.1007/s00493-022-4877-6"
+    location: "https://arxiv.org/abs/1804.06787"
+    relationship: background
+    note: "Proves the lower bound 2^(2^(0.02 n)) for large n and prescribes torsion on 25d vertices."
+  - title: "Small simplicial complexes with prescribed torsion in homology"
+    authors: [Andrew Newman]
+    type: paper
+    id: "doi:10.1007/s00454-018-9987-y"
+    location: "https://arxiv.org/abs/1707.09271"
+    relationship: background
+    note: "Prescribed torsion in fixed dimension, using binary expansions and repeated doubling."
+
+status:
+  scope: >-
+    The realization theorem, its restriction to the hypotheses of the source, and the resulting count
+    of homology groups are formalized. The exchange of single facets (Theorem 1.2 (iv) and (v)), the
+    number of facets in (iii), the homotopy invariance of homology, the upper bound from Dedekind
+    numbers and the asymptotic statement of Theorem 1.1 are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude", "OpenAI GPT", "Google Gemini"]
+      tool_setup: "According to the source paper, models of the Claude, GPT and Gemini families contributed to its mathematics, checking and drafting. Claude found the construction used here while preparing the formalization, tested it on small cases by exact integer computation, and wrote the Lean development, the statements and this metadata."
+  notes: "Tae Coshida directed the project and decided on dissemination. No complete human verification of the mathematical proof is claimed."
+
+fidelity:
+  divergences: >-
+    The construction differs from the source. The source joins a skeleton with 24 three-point sets;
+    the Lean proof uses a cone vertex, n - 13 main vertices and 12 auxiliary vertices, and it bounds
+    the capacity by ceil(log2 m) in place of the number of binary digits. The proved range
+    (n at least 27, capacity binomial(n - 14, floor(n/2) - 1)) contains that of the source
+    (n at least 103, capacity binomial(n - 74, floor(n/2) - 23)). Homology is defined directly from
+    integer functions on finite sets of vertices, not through the homology API of Mathlib. The
+    counting statement is about homology groups, not about homotopy types.
+
+review:
+  status: agent-reviewed
+  notes: "The statements were compared with the source by an AI system only. No human peer review has taken place. Novelty is not established and no claim of priority is made; the literature search recorded in the source was limited."
+
+alignment:
+  namespace: SimplicialRealization
+  statements:
+    - source: "Theorem 1.2 (i), (ii) and the skeleton in (iii), with wider hypotheses"
+      lean: "SimplicialRealization.realization"
+      module: Challenge
+      status: proved
+      note: "Stronger than the source in the range of n and in the capacity."
+    - source: "Theorem 1.2 (i), (ii) and the skeleton in (iii)"
+      lean: "SimplicialRealization.realization_of_source"
+      module: Challenge
+      status: partial
+      note: "Hypotheses as in the source. The number of facets in (iii) and parts (iv) and (v) are omitted."
+    - source: "Theorem 1.1, lower bound"
+      lean: "SimplicialRealization.many_homology_groups"
+      module: Challenge
+      status: partial
+      note: "Counts orders of finite homology groups. The passage to homotopy types and the asymptotics are not formalized."

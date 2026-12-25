@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SimplicialRealization.realization",
+    "SimplicialRealization.realization_of_source",
+    "SimplicialRealization.many_homology_groups"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
