@@ -30,10 +30,10 @@ sources:
   - title: "The logarithmic order of the number of homotopy types of simplicial complexes"
     authors: [Tae Coshida]
     type: paper
-    id: "hexagon:2612.07427v2"
-    location: "https://hexagonmath.org/2612.07427v2"
+    id: "hexagon:2612.07427"
+    location: "https://hexagonmath.org/2612.07427"
     relationship: formalizes
-    note: "Version 2 of an unrefereed preprint by the maintainer. Theorem 1.2 (i), (ii) and the statement on the skeleton are formalized for all d with 3 <= d <= n - 13, following the construction of the paper."
+    note: "Versions 2 and 3 of an unrefereed preprint by the maintainer. The address without a version number shows the current version; version 2 is hexagon:2612.07427v2. Theorem 1.2 (i), (ii) and the statement on the skeleton, which are the same in both versions, are formalized for all d with 3 <= d <= n - 13. The same parts of Theorem 1.3, and Corollary 1.6 for fixed d, are statements of version 3. This note was written before version 3 was submitted."
   - title: "The logarithmic order of the number of homotopy types of simplicial complexes (version 1)"
     authors: [Tae Coshida]
     type: paper
@@ -65,13 +65,15 @@ sources:
 
 status:
   scope: >-
-    The realization theorem, Theorem 1.2 (i) and (ii) of version 2 with the statement on the skeleton,
+    The realization theorem, Theorem 1.2 (i) and (ii) of versions 2 and 3 with the statement on the skeleton,
     is formalized in every dimension d with 3 <= d <= n - 13. So are its case d = floor(n/2) + 1 with a
     slightly smaller capacity, that case under the hypotheses of version 1, and the resulting count of
-    homology groups. The realization theorems with many blocks and the result for all finite abelian groups in fixed
-    dimension, which belong to version 3 of the source (not yet published), are formalized as well. The exchange of single faces (Theorem 1.2 (iv)), the number of d-dimensional faces
-    in (iii), the homotopy invariance of homology, the upper bound from Dedekind numbers, Theorem 1.1
-    as stated and the asymptotic results on the least number of vertices are not formalized.
+    homology groups. From version 3, Theorem 1.3 (i) and (ii) with the statement on the skeleton is
+    formalized, for d at least 3 with a slightly smaller capacity, and Corollary 1.6 for fixed d with a
+    constant that depends on d. Not formalized are the exchange of single faces (part (iv) of Theorems 1.2
+    and 1.3), the number of d-dimensional faces in (iii), the homotopy invariance of homology, the upper
+    bound from Dedekind numbers, Theorem 1.1 as stated and, with the numbers of version 3, Lemma 1.5, the
+    dependence on d in Corollary 1.6, Theorem 1.7, Corollary 1.8 and Remark 1.9.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -85,26 +87,31 @@ automation:
 
 fidelity:
   divergences: >-
-    The proof follows the construction of version 2 of the source. The capacity is written with the
-    number 2 on the left-hand side of the hypothesis, to avoid truncated subtraction. The statement does
-    not mention the number of d-dimensional faces or rational acyclicity. Homology is defined directly
+    The proof follows the constructions of versions 2 and 3 of the source. In realization_all_dimensions
+    the capacity is written with the number 2 on the left-hand side of the hypothesis, to avoid truncated
+    subtraction. In realization_many_blocks the capacity has the number 3 where version 3 has the number 2,
+    and it is assumed to be positive, which excludes s = d = 3. The statements do not mention the number of
+    d-dimensional faces or rational acyclicity; the latter follows because all integral homology groups
+    are finite. In finite_abelian_groups_fixed_dimension the logarithm is the natural one and the constant
+    depends on d, whereas Corollary 1.6 of version 3 has the form C d with an absolute constant C.
+    Homology is defined directly
     from integer functions on finite sets of vertices, not through the homology API of Mathlib. The
     counting statement is about orders of homology groups, not about homotopy types, and its bound
     2^binomial(n - 14, floor(n/2) - 1) is slightly smaller than that of Theorem 1.1.
 
 review:
   status: agent-reviewed
-  notes: "The statements were compared with the source by an AI system only. No human peer review has taken place. Novelty is not established and no claim of priority is made; the literature search recorded in the source was limited."
+  notes: "The statements were compared with the source by AI systems only. Anthropic Claude, which wrote them, compared all seven. Google Gemini compared five of them with a draft of version 3 (all except realization and realization_of_source) by reading the source code at commit 89811ebbf97f2e6af7b8679792a18a10eb751ef3, without running the proofs, and judged them faithful up to stated differences. No human peer review has taken place. Novelty is not established and no claim of priority is made; the literature search recorded in the source was limited."
 
 alignment:
   namespace: SimplicialRealization
   statements:
-    - source: "Version 2, Theorem 1.2 (i), (ii) and the skeleton in (iii)"
+    - source: "Versions 2 and 3, Theorem 1.2 (i), (ii) and the skeleton in (iii)"
       lean: "SimplicialRealization.realization_all_dimensions"
       module: Challenge
       status: partial
       note: "All d with 3 <= d <= n - 13 and the capacity of the source. The number of d-dimensional faces and rational acyclicity in (iii) and part (iv) are omitted."
-    - source: "Version 2, Theorem 1.2 (i), (ii) and the skeleton in (iii), case d = floor(n/2) + 1"
+    - source: "Versions 2 and 3, Theorem 1.2 (i), (ii) and the skeleton in (iii), case d = floor(n/2) + 1"
       lean: "SimplicialRealization.realization"
       module: Challenge
       status: partial
@@ -114,22 +121,22 @@ alignment:
       module: Challenge
       status: partial
       note: "Hypotheses as in version 1. The number of facets in (iii) and parts (iv) and (v) of version 1 are omitted."
-    - source: "Version 2, Theorem 1.1, lower bound"
+    - source: "Versions 2 and 3, Theorem 1.1, lower bound"
       lean: "SimplicialRealization.many_homology_groups"
       module: Challenge
       status: partial
       note: "Counts orders of finite homology groups, with a slightly smaller bound. The passage to homotopy types and the asymptotics are not formalized."
-    - source: "Version 3 (not yet published), Theorem 1.3 (i), (ii) and the skeleton in (iii), d at least 3"
+    - source: "Version 3, Theorem 1.3 (i), (ii) and the skeleton in (iii), d at least 3"
       lean: "SimplicialRealization.realization_many_blocks"
       module: Challenge
       status: partial
       note: "The capacity has the number 3 in place of the number 2 of the source, and it is assumed to be positive. The number of d-dimensional faces, rational acyclicity and part (iv) are omitted."
-    - source: "Version 3 (not yet published), Theorem 1.3 (i), (ii) and the skeleton in (iii), d = 2"
+    - source: "Version 3, Theorem 1.3 (i), (ii) and the skeleton in (iii), d = 2"
       lean: "SimplicialRealization.realization_dimension_two"
       module: Challenge
       status: partial
       note: "The number of two-dimensional faces, rational acyclicity and part (iv) are omitted."
-    - source: "Version 3 (not yet published), Corollary 1.6 for fixed d"
+    - source: "Version 3, Corollary 1.6 for fixed d"
       lean: "SimplicialRealization.finite_abelian_groups_fixed_dimension"
       module: Challenge
       status: partial

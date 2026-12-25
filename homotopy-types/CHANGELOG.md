@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12-25, fifth version
+
+Metadata only: `formalization.yaml` now refers to versions 2 and 3 of the preprint and records a second
+comparison of the statements with the source by an AI system. No Lean file was changed. Version 3 of the
+preprint cites the fourth version of this folder, commit `89811ebbf97f2e6af7b8679792a18a10eb751ef3`,
+which has the same Lean files.
+
 ## 2026-12-25, fourth version
 
 Added, without changing any earlier statement or proof:
