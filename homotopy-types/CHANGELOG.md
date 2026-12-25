@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12-25, third version
+
+Documentation only. The metadata, the README and a few comments now refer to version 2 of the
+preprint, [hexagon:2612.07427v2](https://hexagonmath.org/2612.07427v2). No definition, statement or
+proof was changed. Version 2 of the preprint cites the second version of this folder, commit
+`a3bfcd9df0729bb5aedeb5cb009271f505236af5`, which has the same Lean code.
+
 ## 2026-12-25, second version
 
 Added, without changing any earlier statement or proof:

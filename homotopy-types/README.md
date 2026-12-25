@@ -1,9 +1,9 @@
 # Prescribed torsion in the homology of simplicial complexes with few vertices
 
-Lean 4 formalization of a realization theorem from the preprint
-[hexagon:2612.07427v1](https://hexagonmath.org/abs/2612.07427)
-([doi:10.5281/zenodo.25616780](https://doi.org/10.5281/zenodo.25616780)) by Tae Coshida. The proof
-here uses a different and shorter construction, which gives a wider range and a larger capacity.
+Lean 4 formalization of the realization theorem, Theorem 1.2 (i) and (ii), of the preprint
+[hexagon:2612.07427v2](https://hexagonmath.org/2612.07427v2) by Tae Coshida. The proof follows the
+construction of version 2. That construction was found during this formalization; version 1
+([hexagon:2612.07427v1](https://hexagonmath.org/2612.07427v1)) used a different and longer one.
 
 ## Results
 
@@ -15,8 +15,8 @@ Then there is a simplicial complex on `n` vertices that contains every set of at
 vertices and whose only nonzero reduced integral homology group is `ℤ/m₁ ⊕ ⋯ ⊕ ℤ/mᵣ`, in degree
 `⌊n/2⌋`.
 
-**`SimplicialRealization.realization_of_source`.** The same conclusion under the hypotheses of the
-preprint: `n ≥ 103`, and at most `C(n − 74, ⌊n/2⌋ − 23)` binary digits in total.
+**`SimplicialRealization.realization_of_source`.** The same conclusion under the hypotheses of
+version 1 of the preprint: `n ≥ 103`, and at most `C(n − 74, ⌊n/2⌋ − 23)` binary digits in total.
 
 **`SimplicialRealization.many_homology_groups`.** Complexes on `n ≥ 27` vertices have at least
 `2 ^ C(n − 14, ⌊n/2⌋ − 1)` different finite homology groups in degree `⌊n/2⌋`.
@@ -28,16 +28,18 @@ preprint: `n ≥ 103`, and at most `C(n − 74, ⌊n/2⌋ − 23)` binary digits
 
 Then there is a simplicial complex on `n` vertices that contains every set of at most `d` vertices and
 no set of more than `d + 1` vertices, and whose only nonzero reduced integral homology group is
-`ℤ/m₁ ⊕ ⋯ ⊕ ℤ/mᵣ`, in degree `d − 1`. The preprint treats only `d = ⌊n/2⌋ + 1`.
+`ℤ/m₁ ⊕ ⋯ ⊕ ℤ/mᵣ`, in degree `d − 1`. This is Theorem 1.2 (i) and (ii) of version 2, with the
+statement on the skeleton. The first theorem above is the case `d = ⌊n/2⌋ + 1` with a slightly smaller
+capacity.
 
 Homology is a homotopy invariant, so the number `h(n)` of homotopy types of complexes on `n` vertices
-satisfies `log₂ h(n) ≥ C(n − 14, ⌊n/2⌋ − 1)`. This is asymptotically `2⁻¹⁴ · C(n, ⌊n/2⌋)`; the
-preprint has the constant `2⁻⁷⁴`. Homotopy invariance and the asymptotics are not formalized.
+satisfies `log₂ h(n) ≥ C(n − 14, ⌊n/2⌋ − 1)`. This is asymptotically `2⁻¹⁴ · C(n, ⌊n/2⌋)`.
+Theorem 1.1 of version 2 has the slightly larger constant `3 · 2⁻¹⁵`. Homotopy invariance and the asymptotics are not formalized.
 
 ## Idea of the proof
 
-Let `⊥` be the first vertex, and let `d = ⌊n/2⌋ + 1` in the first three theorems. The complex contains all sets of at most `d`
-vertices and all sets of `d + 1` vertices that contain `⊥`, except the cones over a chosen family `R`
+Let `⊥` be the first vertex, and let `d = ⌊n/2⌋ + 1` in the first three theorems. The complex
+contains all sets of at most `d` vertices and all sets of `d + 1` vertices that contain `⊥`, except the cones over a chosen family `R`
 of `d`-sets. It also contains a family `E` of `d + 1`-sets that avoid `⊥`. The homology in degree
 `d − 1` is then the group with generators `R` and one relation for each member of `E`.
 
@@ -50,8 +52,8 @@ interfering.
 
 ## Not covered
 
-The exchange of single facets (Theorem 1.2 (iv), (v)), the number of facets in (iii), homotopy
-invariance, the upper bound from Dedekind numbers, and the asymptotic form of Theorem 1.1.
+The exchange of single faces (Theorem 1.2 (iv)), the number of `d`-dimensional faces in (iii), homotopy
+invariance, the upper bound from Dedekind numbers, Theorem 1.1 as stated, and Theorem 1.5.
 
 ## Files
 
@@ -85,6 +87,6 @@ The source is an unrefereed preprint. Neither it nor this formalization has been
 human. Novelty is not established and no priority is claimed. Tae Coshida directed the project and is
 responsible for it; no complete human verification of the proof is claimed. AI systems (Anthropic
 Claude, OpenAI GPT, Google Gemini) contributed to the preprint. Claude found the construction used
-here and wrote this Lean development.
+here, wrote this Lean development, and drafted version 2 of the preprint.
 
 Licence: MIT.

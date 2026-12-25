@@ -26,17 +26,24 @@ sources:
   - title: "The logarithmic order of the number of homotopy types of simplicial complexes"
     authors: [Tae Coshida]
     type: paper
+    id: "hexagon:2612.07427v2"
+    location: "https://hexagonmath.org/2612.07427v2"
+    relationship: formalizes
+    note: "Version 2 of an unrefereed preprint by the maintainer. Theorem 1.2 (i), (ii) and the statement on the skeleton are formalized for all d with 3 <= d <= n - 13, following the construction of the paper."
+  - title: "The logarithmic order of the number of homotopy types of simplicial complexes (version 1)"
+    authors: [Tae Coshida]
+    type: paper
     id: "hexagon:2612.07427v1"
-    location: "https://hexagonmath.org/abs/2612.07427"
+    location: "https://hexagonmath.org/2612.07427v1"
     relationship: adapts
-    note: "Unrefereed preprint by the maintainer. Theorem 1.2 (i), (ii) and the statement on the skeleton are proved here with a wider range of n and a larger capacity, by a different and shorter construction. The same manuscript is at doi:10.5281/zenodo.25616780."
+    note: "Earlier version, also at doi:10.5281/zenodo.25616780. It proves Theorem 1.2 for d = floor(n/2) + 1 and n at least 103 by a different construction. The theorem realization_of_source has the hypotheses of this version."
   - title: "A lower bound on the number of homotopy types of simplicial complexes on n vertices"
     authors: [Andrew Newman]
     type: paper
-    id: "doi:10.1007/s00493-022-4877-6"
-    location: "https://arxiv.org/abs/1804.06787"
+    id: "arXiv:1804.06787v2"
+    location: "https://arxiv.org/abs/1804.06787v2"
     relationship: background
-    note: "Proves the lower bound 2^(2^(0.02 n)) for large n and prescribes torsion on 25d vertices."
+    note: "Proves the lower bound 2^(2^(0.02 n)) for large n and prescribes torsion on 25d vertices. The journal version is doi:10.1007/s00493-022-4877-6; its text was not compared."
   - title: "Small simplicial complexes with prescribed torsion in homology"
     authors: [Andrew Newman]
     type: paper
@@ -47,11 +54,12 @@ sources:
 
 status:
   scope: >-
-    The realization theorem for degree floor(n/2), its restriction to the hypotheses of the source, the
-    resulting count of homology groups, and the realization theorem in every dimension d with
-    3 <= d <= n - 13 are formalized. The last statement has no counterpart in version 1 of the source. The exchange of single facets (Theorem 1.2 (iv) and (v)), the
-    number of facets in (iii), the homotopy invariance of homology, the upper bound from Dedekind
-    numbers and the asymptotic statement of Theorem 1.1 are not formalized.
+    The realization theorem, Theorem 1.2 (i) and (ii) of version 2 with the statement on the skeleton,
+    is formalized in every dimension d with 3 <= d <= n - 13. So are its case d = floor(n/2) + 1 with a
+    slightly smaller capacity, that case under the hypotheses of version 1, and the resulting count of
+    homology groups. The exchange of single faces (Theorem 1.2 (iv)), the number of d-dimensional faces
+    in (iii), the homotopy invariance of homology, the upper bound from Dedekind numbers, Theorem 1.1
+    as stated and Theorem 1.5 are not formalized.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -60,20 +68,17 @@ automation:
   methods:
     - method: agent
       models: ["Anthropic Claude", "OpenAI GPT", "Google Gemini"]
-      tool_setup: "According to the source paper, models of the Claude, GPT and Gemini families contributed to its mathematics, checking and drafting. Claude found the construction used here while preparing the formalization, tested it on small cases by exact integer computation, and wrote the Lean development, the statements and this metadata."
+      tool_setup: "According to the source paper, models of the Claude, GPT and Gemini families contributed to its mathematics, checking and drafting. Claude found the construction used here while formalizing version 1, tested it on small cases by exact integer computation, wrote the Lean development, the statements and this metadata, and drafted version 2 of the paper from it."
   notes: "Tae Coshida directed the project and decided on dissemination. No complete human verification of the mathematical proof is claimed."
 
 fidelity:
   divergences: >-
-    The construction differs from the source. The source joins a skeleton with 24 three-point sets;
-    the Lean proof uses a cone vertex, n - 13 main vertices and 12 auxiliary vertices, and it bounds
-    the capacity by ceil(log2 m) in place of the number of binary digits. The proved range
-    (n at least 27, capacity binomial(n - 14, floor(n/2) - 1)) contains that of the source
-    (n at least 103, capacity binomial(n - 74, floor(n/2) - 23)). Homology is defined directly from
-    integer functions on finite sets of vertices, not through the homology API of Mathlib. The
-    counting statement is about homology groups, not about homotopy types. The theorem in every
-    dimension extends the source, which treats only d = floor(n/2) + 1. Its statement does not mention
-    the number of d-dimensional faces or rational acyclicity.
+    The proof follows the construction of version 2 of the source. The capacity is written with the
+    number 2 on the left-hand side of the hypothesis, to avoid truncated subtraction. The statement does
+    not mention the number of d-dimensional faces or rational acyclicity. Homology is defined directly
+    from integer functions on finite sets of vertices, not through the homology API of Mathlib. The
+    counting statement is about orders of homology groups, not about homotopy types, and its bound
+    2^binomial(n - 14, floor(n/2) - 1) is slightly smaller than that of Theorem 1.1.
 
 review:
   status: agent-reviewed
@@ -82,23 +87,23 @@ review:
 alignment:
   namespace: SimplicialRealization
   statements:
-    - source: "Theorem 1.2 (i), (ii) and the skeleton in (iii), with wider hypotheses"
+    - source: "Version 2, Theorem 1.2 (i), (ii) and the skeleton in (iii)"
+      lean: "SimplicialRealization.realization_all_dimensions"
+      module: Challenge
+      status: partial
+      note: "All d with 3 <= d <= n - 13 and the capacity of the source. The number of d-dimensional faces and rational acyclicity in (iii) and part (iv) are omitted."
+    - source: "Version 2, Theorem 1.2 (i), (ii) and the skeleton in (iii), case d = floor(n/2) + 1"
       lean: "SimplicialRealization.realization"
       module: Challenge
-      status: proved
-      note: "Stronger than the source in the range of n and in the capacity."
-    - source: "Theorem 1.2 (i), (ii) and the skeleton in (iii)"
+      status: partial
+      note: "The capacity binomial(n - 14, floor(n/2) - 1) is slightly smaller than that of the source."
+    - source: "Version 1, Theorem 1.2 (i), (ii) and the skeleton in (iii)"
       lean: "SimplicialRealization.realization_of_source"
       module: Challenge
       status: partial
-      note: "Hypotheses as in the source. The number of facets in (iii) and parts (iv) and (v) are omitted."
-    - source: "Theorem 1.1, lower bound"
+      note: "Hypotheses as in version 1. The number of facets in (iii) and parts (iv) and (v) of version 1 are omitted."
+    - source: "Version 2, Theorem 1.1, lower bound"
       lean: "SimplicialRealization.many_homology_groups"
       module: Challenge
       status: partial
-      note: "Counts orders of finite homology groups. The passage to homotopy types and the asymptotics are not formalized."
-    - source: "Theorem 1.2 (i), (ii) and the skeleton in (iii), extended to every dimension d with 3 <= d <= n - 13"
-      lean: "SimplicialRealization.realization_all_dimensions"
-      module: Challenge
-      status: proved
-      note: "The source states only the case d = floor(n/2) + 1. The capacity is binomial(n - 14, d - 2) + binomial(n - 15, d - 3) - 2."
+      note: "Counts orders of finite homology groups, with a slightly smaller bound. The passage to homotopy types and the asymptotics are not formalized."

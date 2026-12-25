@@ -8,7 +8,7 @@ own toolchain, statements and metadata.
 | --- | --- | --- |
 | [kronecker-height](kronecker-height/) | Exact extremal heights of integer kernels under Kronecker products | [hexagon:2612.03617](https://hexagonmath.org/abs/2612.03617) |
 | [pte-eleven](pte-eleven/) | Local minima of the size-eleven ideal Prouhet–Tarry–Escott constant at 2, 3, 5 and 7 | [hexagon:2612.03780](https://hexagonmath.org/abs/2612.03780) |
-| [homotopy-types](homotopy-types/) | Prescribed torsion in the homology of simplicial complexes with few vertices | [hexagon:2612.07427](https://hexagonmath.org/abs/2612.07427) |
+| [homotopy-types](homotopy-types/) | Prescribed torsion in the homology of simplicial complexes with few vertices | [hexagon:2612.07427v2](https://hexagonmath.org/2612.07427v2) |
 
 The preprints and the formalizations have not been peer reviewed by a human. AI systems did most of
 the work; each project's README and `formalization.yaml` give the details.

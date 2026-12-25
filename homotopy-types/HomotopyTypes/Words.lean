@@ -9,7 +9,7 @@ public import Mathlib.Tactic
 /-!
 # The list of words of constant weight
 
-Section 5 of the paper. A word is stored with its last letter first, so that the runs at the end of
+Section 3 of the paper (version 2). A word is stored with its last letter first, so that the runs at the end of
 a word are visible at the head of the list. `words j h` lists words of length `j` and weight `h`.
 Consecutive words form edges, and the edges get eight colors. The separation theorem says that an
 endpoint of an edge which contains the intersection of another edge of the same color is an
@@ -198,7 +198,7 @@ theorem flip_short {a b : ℕ} {q q' : Word}
                      · exact Or.inl (by omega)
                      · exact Or.inr ⟨by omega, h2⟩
 
-/-- The separation theorem (Theorem 5.6 of the paper). -/
+/-- The separation theorem (Theorem 3.4 (a) of version 2 of the paper). -/
 theorem separation {c : Color} {U A B U' A' B' S : Word} (h : Edge c U A B)
     (h' : Edge c U' A' B') (hS : S = A' ∨ S = B') (hf : Flip U S) : S = A ∨ S = B := by
   cases c with

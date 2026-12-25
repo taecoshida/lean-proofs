@@ -72,8 +72,8 @@ theorem realization {n : ℕ} (hn : 27 ≤ n) {r : ℕ} (m : Fin r → ℕ) (hm 
     ∃ T : Set (Finset (Fin n)), Realizes T m :=
   HomotopyTypes.realize hn m hm hcap
 
-/-- The realization theorem under the hypotheses of the source paper (Theorem 1.2 there, parts (i)
-and (ii) and the statement on the skeleton): `n ≥ 103`, and the total number of binary digits of
+/-- The realization theorem under the hypotheses of version 1 of the source paper (Theorem 1.2 there,
+parts (i) and (ii) and the statement on the skeleton): `n ≥ 103`, and the total number of binary digits of
 `m₁, …, mᵣ` is at most `C(n - 74, ⌊n/2⌋ - 23)`. -/
 theorem realization_of_source {n : ℕ} (hn : 103 ≤ n) {r : ℕ} (m : Fin r → ℕ) (hm : ∀ i, 2 ≤ m i)
     (hcap : ∑ i, (Nat.log 2 (m i) + 1) ≤ (n - 74).choose (n / 2 - 23)) :
