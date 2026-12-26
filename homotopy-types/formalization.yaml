@@ -24,7 +24,7 @@ project:
 
 classification:
   arxiv: [math.CO, math.AT]
-  msc2020: [05E45, 55U10, 05A16]
+  msc2020: ["05E45", "55U10", "05A16"]
 
 sources:
   - title: "The logarithmic order of the number of homotopy types of simplicial complexes"
