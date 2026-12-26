@@ -1,0 +1,274 @@
+START 2026-12-26T09:22:09+09:00
+Static lexical scan of 8 original source files (nested block comments, line comments and string literals excluded).
+PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean matches= 0
+PHYSICS_NOGO_C01_LEAN_R1_LOCAL.lean matches= 0
+PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean matches= 0
+PHYSICS_NOGO_C01_LEAN_R1_TREE.lean matches= 0
+PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean matches= 0
+PHYSICS_NOGO_C01_LEAN_R2_COSETTREE.lean matches= 0
+PHYSICS_NOGO_C01_LEAN_R2_HEIGHT.lean matches= 0
+PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean matches= 0
+total matches: 0
+scan exit=0
+The following are static declaration names only; NOT kernel verification.
+18:theorem T1_full : T1Statement := T1Statement_of_arithmeticTree arithmeticTree_coset
+21:theorem T1_full_explicit :
+33:theorem T1_elementary :
+END 2026-12-26T09:22:09+09:00
+
+== New external runtime check commands (input project unchanged) ==
+import PHYSICS_NOGO_C01_LEAN_R2_CHECKS
+#check KSProbe.T1_full
+#check KSProbe.T1_full_explicit
+#check KSProbe.T1_elementary
+#print KSProbe.T1Statement
+#print axioms KSProbe.T1_full
+#print axioms KSProbe.T1_full_explicit
+#print axioms KSProbe.T1_elementary
+#check KSProbe.Checks.not_mem
+#check KSProbe.Checks.const_not_coloring
+#check KSProbe.Checks.lemma_4_7_needs_hypothesis
+#check KSProbe.Checks2.S30_not_colorable
+#check KSProbe.Checks2.all_directions_not_colorable
+#check KSProbe.Checks2.S36_ne_S30
+#check KSProbe.Checks2.not_all_higher
+#check KSProbe.Checks2.not_always_lower
+#check KSProbe.Checks2.not_two_lower
+#check KSProbe.Checks2.descent_needs_nine
+#check KSProbe.Checks2.z_fixes_no_old
+#check KSProbe.Checks2.wrongGraph_not_isTree
+#print axioms KSProbe.Checks.not_mem
+#print axioms KSProbe.Checks.const_not_coloring
+#print axioms KSProbe.Checks.lemma_4_7_needs_hypothesis
+#print axioms KSProbe.Checks2.S30_not_colorable
+#print axioms KSProbe.Checks2.all_directions_not_colorable
+#print axioms KSProbe.Checks2.S36_ne_S30
+#print axioms KSProbe.Checks2.not_all_higher
+#print axioms KSProbe.Checks2.not_always_lower
+#print axioms KSProbe.Checks2.not_two_lower
+#print axioms KSProbe.Checks2.descent_needs_nine
+#print axioms KSProbe.Checks2.z_fixes_no_old
+#print axioms KSProbe.Checks2.wrongGraph_not_isTree
+== Independent command outputs ==
+START 2026-12-26T09:39:48+09:00
+$ lake env lean [external runtime_checks.lean]
+KSProbe.T1_full : KSProbe.T1Statement
+KSProbe.T1_full_explicit :
+  ∃ c,
+    ∀
+      (u v w :
+        { p //
+          ∃ v,
+            ∃ (hv : (fun i => ↑(v i)) ≠ 0),
+              (∀ (d : ℤ), (∀ (i : Fin 3), d ∣ v i) → IsUnit d) ∧
+                p = Projectivization.mk ℚ (fun i => ↑(v i)) hv ∧ ∃ a b, v ⬝ᵥ v = 2 ^ a * 3 ^ b }),
+      (↑u).orthogonal ↑v → (↑u).orthogonal ↑w → (↑v).orthogonal ↑w → ↑(c u) + ↑(c v) + ↑(c w) = 1
+KSProbe.T1_elementary :
+  ∃ c,
+    (∀ (v : Fin 3 → ℤ), c v = 0 ∨ c v = 1) ∧
+      (∀ (v : Fin 3 → ℤ), c (-v) = c v) ∧
+        ∀ (u v w : Fin 3 → ℤ),
+          (KSProbe.Primitive u ∧ ∃ a b, u ⬝ᵥ u = 2 ^ a * 3 ^ b) →
+            (KSProbe.Primitive v ∧ ∃ a b, v ⬝ᵥ v = 2 ^ a * 3 ^ b) →
+              (KSProbe.Primitive w ∧ ∃ a b, w ⬝ᵥ w = 2 ^ a * 3 ^ b) →
+                u ⬝ᵥ v = 0 → u ⬝ᵥ w = 0 → v ⬝ᵥ w = 0 → c u + c v + c w = 1
+def KSProbe.T1Statement : Prop :=
+∃ c,
+  ∀ (u v w : ↑KSProbe.S36),
+    Projectivization.orthogonal ↑u ↑v →
+      Projectivization.orthogonal ↑u ↑w → Projectivization.orthogonal ↑v ↑w → ↑(c u) + ↑(c v) + ↑(c w) = 1
+'KSProbe.T1_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.T1_full_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.T1_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+KSProbe.Checks.not_mem (h : ![1, 2, 0] ≠ 0) : Projectivization.mk ℚ ![1, 2, 0] h ∉ KSProbe.S36
+KSProbe.Checks.const_not_coloring (x : Fin 2) :
+  ¬∀ (u v w : ↑KSProbe.S36),
+      Projectivization.orthogonal ↑u ↑v →
+        Projectivization.orthogonal ↑u ↑w → Projectivization.orthogonal ↑v ↑w → ↑x + ↑x + ↑x = 1
+KSProbe.Checks.lemma_4_7_needs_hypothesis :
+  ¬∀ (d : Fin 4) (ξ : Fin 3 → Bool), ∃ f, KSProbe.IsKS KSProbe.Octa f ∧ ∀ (i : Fin 3), f (KSProbe.sK d i) = ξ i
+KSProbe.Checks2.S30_not_colorable : ¬KSProbe.Checks2.StatementFor KSProbe.Checks2.S30
+KSProbe.Checks2.all_directions_not_colorable : ¬KSProbe.Checks2.StatementFor Set.univ
+KSProbe.Checks2.S36_ne_S30 : KSProbe.S36 ≠ KSProbe.Checks2.S30
+KSProbe.Checks2.not_all_higher : ¬∀ (g : ↥KSProbe.Gam) (d : Fin 4), KSProbe.ht (g * KSProbe.RdG d) = KSProbe.ht g + 1
+KSProbe.Checks2.not_always_lower : ¬∀ (g : ↥KSProbe.Gam), ∃ d, KSProbe.ht (g * KSProbe.RdG d) < KSProbe.ht g
+KSProbe.Checks2.not_two_lower (g : ↥KSProbe.Gam) :
+  ¬∃ d d', d ≠ d' ∧ KSProbe.ht (g * KSProbe.RdG d) < KSProbe.ht g ∧ KSProbe.ht (g * KSProbe.RdG d') < KSProbe.ht g
+KSProbe.Checks2.descent_needs_nine :
+  ¬∀ (r : Fin 3 → ℤ) (d : Fin 4) (j : Fin 3),
+      3 ∣ r 0 * r 0 + r 1 * r 1 + r 2 * r 2 →
+        ¬KSProbe.Div3 r → 3 ∣ KSProbe.dotD r d → 9 ∣ 2 * KSProbe.dotD r d * KSProbe.diagZ d j - 3 * r j
+KSProbe.Checks2.z_fixes_no_old (a : ↥KSProbe.Gam ⧸ KSProbe.OG) : KSProbe.zG • a ≠ a
+KSProbe.Checks2.wrongGraph_not_isTree : ¬KSProbe.Checks2.wrongGraph.IsTree
+'KSProbe.Checks.not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks.const_not_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks.lemma_4_7_needs_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks2.S30_not_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks2.all_directions_not_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks2.S36_ne_S30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks2.not_all_higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks2.not_always_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks2.not_two_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks2.descent_needs_nine' depends on axioms: [propext]
+'KSProbe.Checks2.z_fixes_no_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks2.wrongGraph_not_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m10.380s
+user	0m5.254s
+sys	0m5.010s
+runtime_checks exit=0
+== leanchecker: independent kernel replay of 8 target modules ==
+START R1_STATEMENT 2026-12-26T09:39:58+09:00
+$ lake env leanchecker PHYSICS_NOGO_C01_LEAN_R1_STATEMENT
+
+real	0m11.117s
+user	0m4.093s
+sys	0m5.937s
+R1_STATEMENT exit=0
+START R1_LOCAL 2026-12-26T09:40:09+09:00
+$ lake env leanchecker PHYSICS_NOGO_C01_LEAN_R1_LOCAL
+
+real	2m26.375s
+user	2m13.333s
+sys	0m10.040s
+R1_LOCAL exit=0
+START R1_TREE 2026-12-26T09:42:36+09:00
+$ lake env leanchecker PHYSICS_NOGO_C01_LEAN_R1_TREE
+
+real	0m11.124s
+user	0m3.586s
+sys	0m5.701s
+R1_TREE exit=0
+START R1_CHECKS 2026-12-26T09:42:47+09:00
+$ lake env leanchecker PHYSICS_NOGO_C01_LEAN_R1_CHECKS
+
+real	0m8.662s
+user	0m3.455s
+sys	0m5.240s
+R1_CHECKS exit=0
+START R2_HEIGHT 2026-12-26T09:42:55+09:00
+$ lake env leanchecker PHYSICS_NOGO_C01_LEAN_R2_HEIGHT
+
+real	0m20.288s
+user	0m13.825s
+sys	0m6.501s
+R2_HEIGHT exit=0
+START R2_COSETTREE 2026-12-26T09:43:16+09:00
+$ lake env leanchecker PHYSICS_NOGO_C01_LEAN_R2_COSETTREE
+
+real	0m36.052s
+user	0m29.378s
+sys	0m6.562s
+R2_COSETTREE exit=0
+START R2_MAIN 2026-12-26T09:43:52+09:00
+$ lake env leanchecker PHYSICS_NOGO_C01_LEAN_R2_MAIN
+
+real	0m9.363s
+user	0m3.783s
+sys	0m5.569s
+R2_MAIN exit=0
+START R2_CHECKS 2026-12-26T09:44:01+09:00
+$ lake env leanchecker PHYSICS_NOGO_C01_LEAN_R2_CHECKS
+
+real	0m10.326s
+user	0m4.403s
+sys	0m5.877s
+R2_CHECKS exit=0
+== nanoda (independent kernel) ==
+export count: 25
+KSProbe.T1_full
+KSProbe.T1_full_explicit
+KSProbe.T1_elementary
+KSProbe.isKS_Gam
+KSProbe.arithmeticTree_coset
+KSProbe.cosetGraph_isTree
+KSProbe.exists_intAt
+KSProbe.height_claim
+KSProbe.height_zero_claim
+KSProbe.neighbors_distinct
+KSProbe.old_neighbors_iff
+KSProbe.edgeGroup_root
+KSProbe.isKS_iff_kleinFour
+KSProbe.Checks.not_mem
+KSProbe.Checks.const_not_coloring
+KSProbe.Checks.lemma_4_7_needs_hypothesis
+KSProbe.Checks2.S30_not_colorable
+KSProbe.Checks2.all_directions_not_colorable
+KSProbe.Checks2.S36_ne_S30
+KSProbe.Checks2.not_all_higher
+KSProbe.Checks2.not_always_lower
+KSProbe.Checks2.not_two_lower
+KSProbe.Checks2.descent_needs_nine
+KSProbe.Checks2.z_fixes_no_old
+KSProbe.Checks2.wrongGraph_not_isTree
+$ lake env leanexport PHYSICS_NOGO_C01_LEAN_R2_CHECKS -- [25 names]
+
+real	1m10.388s
+user	0m28.068s
+sys	0m16.475s
+leanexport exit=0
+07f4c71f8711a0cd51f541083d5da8da20907f0793efa0b9c28f04c0f5200223  <WORKDIR>/nanoda/export.ndjson
+124538017 <WORKDIR>/nanoda/export.ndjson
+$ nanoda_bin [config.json]
+Checked 24408 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+
+real	2m15.812s
+user	4m2.955s
+sys	0m20.602s
+nanoda exit=0
+END 2026-12-26T09:47:38+09:00
+== nanoda configuration actually used ==
+{"export_file_path":"<WORKDIR>/nanoda/export.ndjson","use_stdin":false,"num_threads":2,"stack_size_bytes":1073741824,"permitted_axioms":["propext","Classical.choice","Quot.sound"],"unpermitted_axiom_hard_error":true,"nat_extension":true,"string_extension":true,"print_success_message":true}
+== New build axiom outputs ==
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:102:0: 'KSProbe.isKS_iff_kleinFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:103:0: 'KSProbe.T1Statement_of_isKS_Gam' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:104:0: 'KSProbe.card_Octa' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:105:0: 'KSProbe.card_Kline' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:106:0: 'KSProbe.card_Dih' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:107:0: 'KSProbe.tableO' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:108:0: 'KSProbe.tableD' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:109:0: 'KSProbe.isKS_Octa_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:110:0: 'KSProbe.sK_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:111:0: 'KSProbe.invol_Kline_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:112:0: 'KSProbe.Octa_inf_Dih' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:113:0: 'KSProbe.lemma_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:114:0: 'KSProbe.lemma_4_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:115:0: 'KSProbe.lemma_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:116:0: 'KSProbe.extends_to_Octa_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:117:0: 'KSProbe.lemma_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:118:0: 'KSProbe.lemma_5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:119:0: 'KSProbe.lemma_5_2_bfs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:120:0: 'KSProbe.edgeGroup_eq' depends on axioms: [propext, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:121:0: 'KSProbe.prop_5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:122:0: 'KSProbe.prop_5_3_bfs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:123:0: 'KSProbe.global_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:124:0: 'KSProbe.kleinFour_fixes_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:125:0: 'KSProbe.ArithmeticTree.localData' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:126:0: 'KSProbe.isKS_Gam_of_arithmeticTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:127:0: 'KSProbe.T1Statement_of_arithmeticTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:128:0: 'KSProbe.Checks.not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:129:0: 'KSProbe.Checks.const_not_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:130:0: 'KSProbe.Checks.lemma_4_7_needs_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:95:0: 'KSProbe.height_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:96:0: 'KSProbe.cosetGraph_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:97:0: 'KSProbe.arithmeticTree_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:98:0: 'KSProbe.T1_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:99:0: 'KSProbe.T1_full_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:100:0: 'KSProbe.T1_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:101:0: 'KSProbe.exists_intAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:102:0: 'KSProbe.old_neighbors_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:103:0: 'KSProbe.neighbors_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:104:0: 'KSProbe.edgeGroup_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:351:0: 'KSProbe.Checks2.S30_not_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:352:0: 'KSProbe.Checks2.all_directions_not_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:353:0: 'KSProbe.Checks2.S36_ne_S30' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:354:0: 'KSProbe.Checks2.not_all_higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:355:0: 'KSProbe.Checks2.not_always_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:356:0: 'KSProbe.Checks2.not_two_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:357:0: 'KSProbe.Checks2.descent_needs_nine' depends on axioms: [propext]
+info: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:358:0: 'KSProbe.Checks2.z_fixes_no_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:359:0: 'KSProbe.Checks2.wrongGraph_not_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+== New build prohibited dependency token match count ==
+0

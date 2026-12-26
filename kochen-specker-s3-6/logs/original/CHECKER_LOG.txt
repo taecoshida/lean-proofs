@@ -1,0 +1,100 @@
+== forbidden words in code (comments removed); expected: none
+found: 0
+
+== axioms used (from the build log)
+'KSProbe.isKS_iff_kleinFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.T1Statement_of_isKS_Gam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.card_Octa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.card_Kline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.card_Dih' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.tableO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.tableD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.isKS_Octa_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.sK_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.invol_Kline_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Octa_inf_Dih' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.lemma_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.lemma_4_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.lemma_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.extends_to_Octa_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.lemma_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.lemma_5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.lemma_5_2_bfs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.edgeGroup_eq' depends on axioms: [propext, Quot.sound]
+'KSProbe.prop_5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.prop_5_3_bfs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.global_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.kleinFour_fixes_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.ArithmeticTree.localData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.isKS_Gam_of_arithmeticTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.T1Statement_of_arithmeticTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks.not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks.const_not_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks.lemma_4_7_needs_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.height_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.cosetGraph_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.arithmeticTree_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.T1_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.T1_full_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.T1_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.exists_intAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.old_neighbors_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.neighbors_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.edgeGroup_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks2.S30_not_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks2.all_directions_not_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks2.S36_ne_S30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks2.not_all_higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks2.not_always_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks2.not_two_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks2.descent_needs_nine' depends on axioms: [propext]
+'KSProbe.Checks2.z_fixes_no_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSProbe.Checks2.wrongGraph_not_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+lines mentioning sorryAx/ofReduceBool/trustCompiler: 0
+
+== leanchecker (replay through the Lean kernel)
+R1_STATEMENT exit=0
+R1_LOCAL exit=0
+R1_TREE exit=0
+R1_CHECKS exit=0
+R2_HEIGHT exit=0
+R2_COSETTREE exit=0
+R2_MAIN exit=0
+R2_CHECKS exit=0
+
+== nanoda (independent kernel)
+nanoda_bin 0.4.31
+exported theorems: 25
+KSProbe.T1_full
+KSProbe.T1_full_explicit
+KSProbe.T1_elementary
+KSProbe.isKS_Gam
+KSProbe.arithmeticTree_coset
+KSProbe.cosetGraph_isTree
+KSProbe.exists_intAt
+KSProbe.height_claim
+KSProbe.height_zero_claim
+KSProbe.neighbors_distinct
+KSProbe.old_neighbors_iff
+KSProbe.edgeGroup_root
+KSProbe.isKS_iff_kleinFour
+KSProbe.Checks.not_mem
+KSProbe.Checks.const_not_coloring
+KSProbe.Checks.lemma_4_7_needs_hypothesis
+KSProbe.Checks2.S30_not_colorable
+KSProbe.Checks2.all_directions_not_colorable
+KSProbe.Checks2.S36_ne_S30
+KSProbe.Checks2.not_all_higher
+KSProbe.Checks2.not_always_lower
+KSProbe.Checks2.not_two_lower
+KSProbe.Checks2.descent_needs_nine
+KSProbe.Checks2.z_fixes_no_old
+KSProbe.Checks2.wrongGraph_not_isTree
+leanexport exit=0
+export sha256: 07f4c71f8711a0cd51f541083d5da8da20907f0793efa0b9c28f04c0f5200223
+Checked 24408 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+nanoda exit=0
+finished: Sat Dec 26 08:47:32 JST 2026
+ALL CHECKS PASSED

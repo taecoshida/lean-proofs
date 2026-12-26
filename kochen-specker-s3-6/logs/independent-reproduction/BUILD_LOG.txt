@@ -1,0 +1,1610 @@
+START 2026-12-26T09:22:08+09:00
+$ sha256sum input/PHYSICS_NOGO_C01_LEAN_R2.zip
+c592ab19cdc0ae444b70085bdd04fbf01717a32b4d9e8fff76aca9867ea8512b  input/PHYSICS_NOGO_C01_LEAN_R2.zip
+$ unzip -t input/PHYSICS_NOGO_C01_LEAN_R2.zip
+Archive:  input/PHYSICS_NOGO_C01_LEAN_R2.zip
+    testing: BUILD_LOG.txt            OK
+    testing: CHECKER_LOG.txt          OK
+    testing: COMPILE_HISTORY.csv      OK
+    testing: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean   OK
+    testing: PHYSICS_NOGO_C01_LEAN_R1_LOCAL.lean   OK
+    testing: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean   OK
+    testing: PHYSICS_NOGO_C01_LEAN_R1_TREE.lean   OK
+    testing: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean   OK
+    testing: PHYSICS_NOGO_C01_LEAN_R2_COSETTREE.lean   OK
+    testing: PHYSICS_NOGO_C01_LEAN_R2_COST.md   OK
+    testing: PHYSICS_NOGO_C01_LEAN_R2_DECISION.md   OK
+    testing: PHYSICS_NOGO_C01_LEAN_R2_DEPENDENCIES.md   OK
+    testing: PHYSICS_NOGO_C01_LEAN_R2_FIDELITY.md   OK
+    testing: PHYSICS_NOGO_C01_LEAN_R2_HEIGHT.lean   OK
+    testing: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean   OK
+    testing: PHYSICS_NOGO_C01_LEAN_R2_MATHEMATICAL_PROOF.md   OK
+    testing: PHYSICS_NOGO_C01_LEAN_R2_REPORT.md   OK
+    testing: REPRODUCTION.md          OK
+    testing: SHA256SUMS.txt           OK
+    testing: height_check.py          OK
+    testing: lake-manifest.json       OK
+    testing: lakefile.toml            OK
+    testing: lean-toolchain           OK
+    testing: verify.sh                OK
+No errors detected in compressed data of input/PHYSICS_NOGO_C01_LEAN_R2.zip.
+$ cd repro_src && sha256sum -c SHA256SUMS.txt
+BUILD_LOG.txt: OK
+CHECKER_LOG.txt: OK
+COMPILE_HISTORY.csv: OK
+PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean: OK
+PHYSICS_NOGO_C01_LEAN_R1_LOCAL.lean: OK
+PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: OK
+PHYSICS_NOGO_C01_LEAN_R1_TREE.lean: OK
+PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean: OK
+PHYSICS_NOGO_C01_LEAN_R2_COSETTREE.lean: OK
+PHYSICS_NOGO_C01_LEAN_R2_COST.md: OK
+PHYSICS_NOGO_C01_LEAN_R2_DECISION.md: OK
+PHYSICS_NOGO_C01_LEAN_R2_DEPENDENCIES.md: OK
+PHYSICS_NOGO_C01_LEAN_R2_FIDELITY.md: OK
+PHYSICS_NOGO_C01_LEAN_R2_HEIGHT.lean: OK
+PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean: OK
+PHYSICS_NOGO_C01_LEAN_R2_MATHEMATICAL_PROOF.md: OK
+PHYSICS_NOGO_C01_LEAN_R2_REPORT.md: OK
+REPRODUCTION.md: OK
+height_check.py: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+verify.sh: OK
+checksum exit=0
+manifest coverage: 23 of 23 unlisted: set() missing: set()
+$ cat repro_src/lean-toolchain
+leanprover/lean4:v4.37.1
+END 2026-12-26T09:22:09+09:00
+== official Lean toolchain download and extraction ==
+START 2026-12-26T09:21:49+09:00
+$ curl -fL [official Lean 4.37.1 release asset]
+
+real	1m6.818s
+user	0m4.608s
+sys	0m10.106s
+download exit=0
+dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1  toolchain/lean.tar.zst
+-rw-r--r-- 1 agent agent 631M Dec 26 09:22 toolchain/lean.tar.zst
+
+real	1m24.467s
+user	0m33.103s
+sys	1m24.681s
+extract exit=0
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+<WORKDIR>/toolchain/lean-4.37.1-linux/bin/leanchecker
+<WORKDIR>/toolchain/lean-4.37.1-linux/bin/nanoda_bin
+END 2026-12-26T09:24:22+09:00
+== Git CA diagnosis ==
+START 2026-12-26T09:21:54+09:00
+$ git ls-remote https://github.com/leanprover-community/mathlib4 refs/tags/v4.37.1
+fatal: unable to access 'https://github.com/leanprover-community/mathlib4/': SSL certificate problem: self-signed certificate in certificate chain
+
+real	0m3.525s
+user	0m0.000s
+sys	0m0.029s
+git ls-remote exit=128
+END 2026-12-26T09:21:57+09:00
+START 2026-12-26T09:22:17+09:00
+$ GIT_SSL_CAINFO=$SSL_CERT_FILE git ls-remote https://github.com/leanprover-community/mathlib4 refs/tags/v4.37.1
+58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf	refs/tags/v4.37.1
+
+real	0m7.288s
+user	0m0.280s
+sys	0m0.322s
+git ls-remote exit=0
+END 2026-12-26T09:22:24+09:00
+== pinned dependency checkout ==
+plausible start=2026-12-26T09:22:32.316504+09:00
+$ git init -q
+
+exit=0
+$ git remote add origin https://github.com/leanprover-community/plausible
+
+exit=0
+$ git fetch --depth=1 --no-tags origin a8bf4891aaf66ddc65658bd750547a9bf92d24e9
+From https://github.com/leanprover-community/plausible
+ * branch            a8bf4891aaf66ddc65658bd750547a9bf92d24e9 -> FETCH_HEAD
+
+exit=0
+$ git checkout --detach a8bf4891aaf66ddc65658bd750547a9bf92d24e9
+HEAD is now at a8bf489 chore: bump toolchain to v4.37.0 (#113)
+
+exit=0
+$ git rev-parse HEAD
+a8bf4891aaf66ddc65658bd750547a9bf92d24e9
+
+exit=0
+$ git status --porcelain
+
+exit=0
+plausible elapsed=7.36s
+LeanSearchClient start=2026-12-26T09:22:32.319227+09:00
+$ git init -q
+
+exit=0
+$ git remote add origin https://github.com/leanprover-community/LeanSearchClient
+
+exit=0
+$ git fetch --depth=1 --no-tags origin bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c
+From https://github.com/leanprover-community/LeanSearchClient
+ * branch            bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c -> FETCH_HEAD
+
+exit=0
+$ git checkout --detach bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c
+HEAD is now at bb1df0f chore: bump toolchain to v4.37.0 (#55)
+
+exit=0
+$ git rev-parse HEAD
+bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c
+
+exit=0
+$ git status --porcelain
+
+exit=0
+LeanSearchClient elapsed=8.42s
+importGraph start=2026-12-26T09:22:39.674003+09:00
+$ git init -q
+
+exit=0
+$ git remote add origin https://github.com/leanprover-community/import-graph
+
+exit=0
+$ git fetch --depth=1 --no-tags origin f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4
+From https://github.com/leanprover-community/import-graph
+ * branch            f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4 -> FETCH_HEAD
+
+exit=0
+$ git checkout --detach f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4
+HEAD is now at f0ec96a chore: bump toolchain to v4.37.0 (#204)
+
+exit=0
+$ git rev-parse HEAD
+f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4
+
+exit=0
+$ git status --porcelain
+
+exit=0
+importGraph elapsed=5.97s
+proofwidgets start=2026-12-26T09:22:40.735661+09:00
+$ git init -q
+
+exit=0
+$ git remote add origin https://github.com/leanprover-community/ProofWidgets4
+
+exit=0
+$ git fetch --depth=1 --no-tags origin b73b2425e20b658d63cd5ae2ed30be6348834470
+From https://github.com/leanprover-community/ProofWidgets4
+ * branch            b73b2425e20b658d63cd5ae2ed30be6348834470 -> FETCH_HEAD
+
+exit=0
+$ git checkout --detach b73b2425e20b658d63cd5ae2ed30be6348834470
+HEAD is now at b73b242 chore: bump toolchain to v4.37.0 (#210)
+
+exit=0
+$ git rev-parse HEAD
+b73b2425e20b658d63cd5ae2ed30be6348834470
+
+exit=0
+$ git status --porcelain
+
+exit=0
+proofwidgets elapsed=7.02s
+Qq start=2026-12-26T09:22:47.757747+09:00
+$ git init -q
+
+exit=0
+$ git remote add origin https://github.com/leanprover-community/quote4
+
+exit=0
+$ git fetch --depth=1 --no-tags origin 18f91fdfbd847b5caa9f53cab0431d61a070bb7e
+From https://github.com/leanprover-community/quote4
+ * branch            18f91fdfbd847b5caa9f53cab0431d61a070bb7e -> FETCH_HEAD
+
+exit=0
+$ git checkout --detach 18f91fdfbd847b5caa9f53cab0431d61a070bb7e
+HEAD is now at 18f91fd chore: bump toolchain to v4.37.0 (#184)
+
+exit=0
+$ git rev-parse HEAD
+18f91fdfbd847b5caa9f53cab0431d61a070bb7e
+
+exit=0
+$ git status --porcelain
+
+exit=0
+Qq elapsed=2.09s
+aesop start=2026-12-26T09:22:45.642025+09:00
+$ git init -q
+
+exit=0
+$ git remote add origin https://github.com/leanprover-community/aesop
+
+exit=0
+$ git fetch --depth=1 --no-tags origin ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2
+From https://github.com/leanprover-community/aesop
+ * branch            ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2 -> FETCH_HEAD
+
+exit=0
+$ git checkout --detach ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2
+HEAD is now at ca855b2 chore: bump toolchain to v4.37.0 (#379)
+
+exit=0
+$ git rev-parse HEAD
+ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2
+
+exit=0
+$ git status --porcelain
+
+exit=0
+aesop elapsed=4.79s
+mathlib start=2026-12-26T09:22:32.312052+09:00
+$ git init -q
+
+exit=0
+$ git remote add origin https://github.com/leanprover-community/mathlib4
+
+exit=0
+$ git fetch --depth=1 --no-tags origin 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+From https://github.com/leanprover-community/mathlib4
+ * branch            58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf -> FETCH_HEAD
+
+exit=0
+$ git checkout --detach 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+HEAD is now at 58f6e1a chore: bump toolchain to v4.37.1
+
+exit=0
+$ git rev-parse HEAD
+58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+
+exit=0
+$ git status --porcelain
+
+exit=0
+mathlib elapsed=21.02s
+Cli start=2026-12-26T09:22:50.430392+09:00
+$ git init -q
+
+exit=0
+$ git remote add origin https://github.com/leanprover/lean4-cli
+
+exit=0
+$ git fetch --depth=1 --no-tags origin 34f029c3662d55f9d83b8231c636030769aaa555
+From https://github.com/leanprover/lean4-cli
+ * branch            34f029c3662d55f9d83b8231c636030769aaa555 -> FETCH_HEAD
+
+exit=0
+$ git checkout --detach 34f029c3662d55f9d83b8231c636030769aaa555
+HEAD is now at 34f029c chore: bump toolchain to v4.37.0 (#109)
+
+exit=0
+$ git rev-parse HEAD
+34f029c3662d55f9d83b8231c636030769aaa555
+
+exit=0
+$ git status --porcelain
+
+exit=0
+Cli elapsed=4.16s
+batteries start=2026-12-26T09:22:49.852630+09:00
+$ git init -q
+
+exit=0
+$ git remote add origin https://github.com/leanprover-community/batteries
+
+exit=0
+$ git fetch --depth=1 --no-tags origin 18769424d1fbdc9c879be31a1c59d2f3aa5622b1
+From https://github.com/leanprover-community/batteries
+ * branch            18769424d1fbdc9c879be31a1c59d2f3aa5622b1 -> FETCH_HEAD
+
+exit=0
+$ git checkout --detach 18769424d1fbdc9c879be31a1c59d2f3aa5622b1
+HEAD is now at 1876942 chore: bump toolchain to v4.37.0 (#2151)
+
+exit=0
+$ git rev-parse HEAD
+18769424d1fbdc9c879be31a1c59d2f3aa5622b1
+
+exit=0
+$ git status --porcelain
+
+exit=0
+batteries elapsed=6.27s
+== official Mathlib cache acquisition ==
+START 2026-12-26T09:24:24+09:00
+$ lean --version
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+exit=0
+$ lake --version
+Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+exit=0
+$ git -C .lake/packages/mathlib rev-parse HEAD
+58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf MATCH
+plausible a8bf4891aaf66ddc65658bd750547a9bf92d24e9 MATCH
+LeanSearchClient bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c MATCH
+importGraph f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4 MATCH
+proofwidgets b73b2425e20b658d63cd5ae2ed30be6348834470 MATCH
+aesop ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2 MATCH
+Qq 18f91fdfbd847b5caa9f53cab0431d61a070bb7e MATCH
+batteries 18769424d1fbdc9c879be31a1c59d2f3aa5622b1 MATCH
+Cli 34f029c3662d55f9d83b8231c636030769aaa555 MATCH
+dependency check exit=0
+$ lake exe cache get
+✔ [3/10] Built Cache.Cli (1.7s)
+✔ [5/10] Built Cache.Lean (1.9s)
+✔ [11/67] Built Cache.Lean:c.o (1.0s)
+✔ [12/67] Built Cache.Cli:c.o (1.3s)
+✔ [13/67] Built Cache.Env (1.6s)
+✔ [15/67] Built Cache.Env:c.o (605ms)
+✔ [16/67] Built Cache.Infra (1.4s)
+✔ [18/67] Built Cache.Infra:c.o (1.1s)
+✔ [19/67] Built Batteries.Tactic.OpenPrivate (4.8s)
+✔ [21/67] Built Cache.Location (1.8s)
+✔ [23/67] Built Cache.Location:c.o (837ms)
+✔ [24/67] Built Batteries.Tactic.OpenPrivate:c.o (5.8s)
+✔ [25/67] Built Cache.IO (6.6s)
+✔ [27/67] Built Cache.Hashing (3.6s)
+✔ [29/67] Built Cache.Hashing:c.o (3.6s)
+✔ [30/67] Built Cache.IO:c.o (7.6s)
+✔ [31/67] Built Cache.Requests (10s)
+✔ [33/67] Built Cache.Marker (2.6s)
+✔ [35/67] Built Cache.Marker:c.o (422ms)
+✔ [36/67] Built Cache.Upload.Rclone (1.8s)
+✔ [38/67] Built Cache.Upload.Curl (2.1s)
+✔ [40/67] Built Cache.Upload.Rclone:c.o (3.7s)
+✔ [41/67] Built Cache.Upload.Azure (4.3s)
+✔ [43/67] Built Cache.Query (6.7s)
+✔ [45/67] Built Cache.Upload.Curl:c.o (4.6s)
+✔ [46/67] Built Cache.Upload.Azure:c.o (1.7s)
+✔ [47/67] Built Cache.Upload.S3 (7.4s)
+✔ [49/67] Built Cache.Query:c.o (4.3s)
+✔ [50/67] Built Cache.Warning (4.8s)
+✔ [52/67] Built Cache.Upload.Defs (3.3s)
+✔ [54/67] Built Cache.Upload.S3:c.o (4.2s)
+✔ [55/67] Built Cache.Upload.Defs:c.o (2.1s)
+✔ [56/67] Built Cache.Warning:c.o (3.8s)
+✔ [57/67] Built Cache.Upload (2.9s)
+✔ [59/67] Built Cache.Upload:c.o (1.1s)
+✔ [60/67] Built Cache.Requests:c.o (21s)
+✔ [61/67] Built Cache.Lake (5.4s)
+✔ [63/67] Built Cache.Main (6.2s)
+✔ [65/67] Built Cache.Lake:c.o (9.7s)
+✔ [66/67] Built Cache.Main:c.o (8.6s)
+✔ [67/67] Built cache:exe (14s)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 9211 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+
+Downloaded: 1 file(s) [attempted 1/9211 = 0%, 2 KB/s]
+Downloaded: 8 file(s) [attempted 8/9211 = 0%, 10 KB/s]
+Downloaded: 30 file(s) [attempted 30/9211 = 0%, 13 KB/s]
+Downloaded: 65 file(s) [attempted 65/9211 = 0%, 292 KB/s]
+Downloaded: 71 file(s) [attempted 71/9211 = 0%, 23 KB/s]
+Downloaded: 78 file(s) [attempted 78/9211 = 0%, 21 KB/s]
+Downloaded: 96 file(s) [attempted 96/9211 = 1%, 255 KB/s]
+Downloaded: 101 file(s) [attempted 101/9211 = 1%, 491 KB/s]
+Downloaded: 124 file(s) [attempted 124/9211 = 1%, 126 KB/s]
+Downloaded: 130 file(s) [attempted 130/9211 = 1%, 106 KB/s]
+Downloaded: 160 file(s) [attempted 160/9211 = 1%, 110 KB/s]
+Downloaded: 171 file(s) [attempted 171/9211 = 1%, 294 KB/s]
+Downloaded: 178 file(s) [attempted 178/9211 = 1%, 19 KB/s]
+Downloaded: 203 file(s) [attempted 203/9211 = 2%, 149 KB/s]
+Downloaded: 230 file(s) [attempted 230/9211 = 2%, 78 KB/s]
+Downloaded: 249 file(s) [attempted 249/9211 = 2%, 68 KB/s]
+Downloaded: 258 file(s) [attempted 258/9211 = 2%, 68 KB/s]
+Downloaded: 264 file(s) [attempted 264/9211 = 2%, 20 KB/s]
+Downloaded: 287 file(s) [attempted 287/9211 = 3%, 51 KB/s]
+Downloaded: 301 file(s) [attempted 301/9211 = 3%, 20 KB/s]
+Downloaded: 319 file(s) [attempted 319/9211 = 3%, 78 KB/s]
+Downloaded: 327 file(s) [attempted 327/9211 = 3%, 31 KB/s]
+Downloaded: 328 file(s) [attempted 328/9211 = 3%, 113 KB/s]
+Downloaded: 342 file(s) [attempted 342/9211 = 3%, 52 KB/s]
+Downloaded: 348 file(s) [attempted 348/9211 = 3%, 118 KB/s]
+Downloaded: 376 file(s) [attempted 376/9211 = 4%, 287 KB/s]
+Downloaded: 383 file(s) [attempted 383/9211 = 4%, 10 KB/s]
+Downloaded: 396 file(s) [attempted 396/9211 = 4%, 44 KB/s]
+Downloaded: 417 file(s) [attempted 417/9211 = 4%, 133 KB/s]
+Downloaded: 423 file(s) [attempted 423/9211 = 4%, 25 KB/s]
+Downloaded: 439 file(s) [attempted 439/9211 = 4%, 147 KB/s]
+Downloaded: 449 file(s) [attempted 449/9211 = 4%, 230 KB/s]
+Downloaded: 462 file(s) [attempted 462/9211 = 5%, 11 KB/s]
+Downloaded: 496 file(s) [attempted 496/9211 = 5%, 87 KB/s]
+Downloaded: 505 file(s) [attempted 505/9211 = 5%, 117 KB/s]
+Downloaded: 514 file(s) [attempted 514/9211 = 5%, 192 KB/s]
+Downloaded: 528 file(s) [attempted 528/9211 = 5%, 27 KB/s]
+Downloaded: 548 file(s) [attempted 548/9211 = 5%, 67 KB/s]
+Downloaded: 564 file(s) [attempted 564/9211 = 6%, 146 KB/s]
+Downloaded: 567 file(s) [attempted 567/9211 = 6%, 103 KB/s]
+Downloaded: 605 file(s) [attempted 605/9211 = 6%, 24 KB/s]
+Downloaded: 628 file(s) [attempted 628/9211 = 6%, 199 KB/s]
+Downloaded: 666 file(s) [attempted 666/9211 = 7%, 92 KB/s]
+Downloaded: 682 file(s) [attempted 682/9211 = 7%, 474 KB/s]
+Downloaded: 689 file(s) [attempted 689/9211 = 7%, 40 KB/s]
+Downloaded: 741 file(s) [attempted 741/9211 = 8%, 211 KB/s]
+Downloaded: 746 file(s) [attempted 746/9211 = 8%, 33 KB/s]
+Downloaded: 776 file(s) [attempted 776/9211 = 8%, 97 KB/s]
+Downloaded: 796 file(s) [attempted 796/9211 = 8%, 326 KB/s]
+Downloaded: 805 file(s) [attempted 805/9211 = 8%, 340 KB/s]
+Downloaded: 825 file(s) [attempted 825/9211 = 8%, 94 KB/s]
+Downloaded: 841 file(s) [attempted 841/9211 = 9%, 140 KB/s]
+Downloaded: 855 file(s) [attempted 855/9211 = 9%, 13 KB/s]
+Downloaded: 871 file(s) [attempted 871/9211 = 9%, 89 KB/s]
+Downloaded: 885 file(s) [attempted 885/9211 = 9%, 33 KB/s]
+Downloaded: 890 file(s) [attempted 890/9211 = 9%, 197 KB/s]
+Downloaded: 898 file(s) [attempted 898/9211 = 9%, 33 KB/s]
+Downloaded: 907 file(s) [attempted 907/9211 = 9%, 101 KB/s]
+Downloaded: 932 file(s) [attempted 932/9211 = 10%, 51 KB/s]
+Downloaded: 953 file(s) [attempted 953/9211 = 10%, 85 KB/s]
+Downloaded: 962 file(s) [attempted 962/9211 = 10%, 92 KB/s]
+Downloaded: 989 file(s) [attempted 989/9211 = 10%, 68 KB/s]
+Downloaded: 991 file(s) [attempted 991/9211 = 10%, 31 KB/s]
+Downloaded: 1005 file(s) [attempted 1005/9211 = 10%, 93 KB/s]
+Downloaded: 1025 file(s) [attempted 1025/9211 = 11%, 89 KB/s]
+Downloaded: 1046 file(s) [attempted 1046/9211 = 11%, 86 KB/s]
+Downloaded: 1062 file(s) [attempted 1062/9211 = 11%, 42 KB/s]
+Downloaded: 1073 file(s) [attempted 1073/9211 = 11%, 211 KB/s]
+Downloaded: 1102 file(s) [attempted 1102/9211 = 11%, 64 KB/s]
+Downloaded: 1121 file(s) [attempted 1121/9211 = 12%, 224 KB/s]
+Downloaded: 1125 file(s) [attempted 1125/9211 = 12%, 101 KB/s]
+Downloaded: 1140 file(s) [attempted 1140/9211 = 12%, 33 KB/s]
+Downloaded: 1155 file(s) [attempted 1155/9211 = 12%, 20 KB/s]
+Downloaded: 1177 file(s) [attempted 1177/9211 = 12%, 138 KB/s]
+Downloaded: 1200 file(s) [attempted 1200/9211 = 13%, 74 KB/s]
+Downloaded: 1205 file(s) [attempted 1205/9211 = 13%, 8 KB/s]
+Downloaded: 1226 file(s) [attempted 1226/9211 = 13%, 100 KB/s]
+Downloaded: 1234 file(s) [attempted 1234/9211 = 13%, 43 KB/s]
+Downloaded: 1257 file(s) [attempted 1257/9211 = 13%, 37 KB/s]
+Downloaded: 1279 file(s) [attempted 1279/9211 = 13%, 119 KB/s]
+Downloaded: 1289 file(s) [attempted 1289/9211 = 13%, 144 KB/s]
+Downloaded: 1295 file(s) [attempted 1295/9211 = 14%, 131 KB/s]
+Downloaded: 1318 file(s) [attempted 1318/9211 = 14%, 38 KB/s]
+Downloaded: 1363 file(s) [attempted 1363/9211 = 14%, 59 KB/s]
+Downloaded: 1376 file(s) [attempted 1376/9211 = 14%, 197 KB/s]
+Downloaded: 1382 file(s) [attempted 1382/9211 = 15%, 92 KB/s]
+Downloaded: 1391 file(s) [attempted 1391/9211 = 15%, 70 KB/s]
+Downloaded: 1404 file(s) [attempted 1404/9211 = 15%, 55 KB/s]
+Downloaded: 1436 file(s) [attempted 1436/9211 = 15%, 10 KB/s]
+Downloaded: 1450 file(s) [attempted 1450/9211 = 15%, 15 KB/s]
+Downloaded: 1454 file(s) [attempted 1454/9211 = 15%, 124 KB/s]
+Downloaded: 1481 file(s) [attempted 1481/9211 = 16%, 114 KB/s]
+Downloaded: 1500 file(s) [attempted 1500/9211 = 16%, 82 KB/s]
+Downloaded: 1513 file(s) [attempted 1513/9211 = 16%, 13 KB/s]
+Downloaded: 1533 file(s) [attempted 1533/9211 = 16%, 99 KB/s]
+Downloaded: 1538 file(s) [attempted 1538/9211 = 16%, 46 KB/s]
+Downloaded: 1564 file(s) [attempted 1564/9211 = 16%, 83 KB/s]
+Downloaded: 1577 file(s) [attempted 1577/9211 = 17%, 91 KB/s]
+Downloaded: 1596 file(s) [attempted 1596/9211 = 17%, 99 KB/s]
+Downloaded: 1602 file(s) [attempted 1602/9211 = 17%, 121 KB/s]
+Downloaded: 1611 file(s) [attempted 1611/9211 = 17%, 18 KB/s]
+Downloaded: 1658 file(s) [attempted 1658/9211 = 18%, 114 KB/s]
+Downloaded: 1672 file(s) [attempted 1672/9211 = 18%, 182 KB/s]
+Downloaded: 1682 file(s) [attempted 1682/9211 = 18%, 430 KB/s]
+Downloaded: 1692 file(s) [attempted 1692/9211 = 18%, 20 KB/s]
+Downloaded: 1715 file(s) [attempted 1715/9211 = 18%, 53 KB/s]
+Downloaded: 1742 file(s) [attempted 1742/9211 = 18%, 332 KB/s]
+Downloaded: 1760 file(s) [attempted 1760/9211 = 19%, 201 KB/s]
+Downloaded: 1774 file(s) [attempted 1774/9211 = 19%, 185 KB/s]
+Downloaded: 1785 file(s) [attempted 1785/9211 = 19%, 176 KB/s]
+Downloaded: 1789 file(s) [attempted 1789/9211 = 19%, 222 KB/s]
+Downloaded: 1806 file(s) [attempted 1806/9211 = 19%, 77 KB/s]
+Downloaded: 1817 file(s) [attempted 1817/9211 = 19%, 95 KB/s]
+Downloaded: 1835 file(s) [attempted 1835/9211 = 19%, 51 KB/s]
+Downloaded: 1847 file(s) [attempted 1847/9211 = 20%, 29 KB/s]
+Downloaded: 1853 file(s) [attempted 1853/9211 = 20%, 42 KB/s]
+Downloaded: 1866 file(s) [attempted 1866/9211 = 20%, 41 KB/s]
+Downloaded: 1869 file(s) [attempted 1869/9211 = 20%, 48 KB/s]
+Downloaded: 1897 file(s) [attempted 1897/9211 = 20%, 78 KB/s]
+Downloaded: 1917 file(s) [attempted 1917/9211 = 20%, 214 KB/s]
+Downloaded: 1931 file(s) [attempted 1931/9211 = 20%, 212 KB/s]
+Downloaded: 1942 file(s) [attempted 1942/9211 = 21%, 9 KB/s]
+Downloaded: 1953 file(s) [attempted 1953/9211 = 21%, 138 KB/s]
+Downloaded: 1976 file(s) [attempted 1976/9211 = 21%, 160 KB/s]
+Downloaded: 1989 file(s) [attempted 1989/9211 = 21%, 122 KB/s]
+Downloaded: 2003 file(s) [attempted 2003/9211 = 21%, 50 KB/s]
+Downloaded: 2033 file(s) [attempted 2033/9211 = 22%, 582 KB/s]
+Downloaded: 2042 file(s) [attempted 2042/9211 = 22%, 352 KB/s]
+Downloaded: 2050 file(s) [attempted 2050/9211 = 22%, 2531 KB/s]
+Downloaded: 2063 file(s) [attempted 2063/9211 = 22%, 126 KB/s]
+Downloaded: 2098 file(s) [attempted 2098/9211 = 22%, 312 KB/s]
+Downloaded: 2119 file(s) [attempted 2119/9211 = 23%, 45 KB/s]
+Downloaded: 2139 file(s) [attempted 2139/9211 = 23%, 44 KB/s]
+Downloaded: 2171 file(s) [attempted 2171/9211 = 23%, 670 KB/s]
+Downloaded: 2184 file(s) [attempted 2184/9211 = 23%, 76 KB/s]
+Downloaded: 2203 file(s) [attempted 2203/9211 = 23%, 362 KB/s]
+Downloaded: 2207 file(s) [attempted 2207/9211 = 23%, 89 KB/s]
+Downloaded: 2239 file(s) [attempted 2239/9211 = 24%, 47 KB/s]
+Downloaded: 2253 file(s) [attempted 2253/9211 = 24%, 235 KB/s]
+Downloaded: 2266 file(s) [attempted 2266/9211 = 24%, 120 KB/s]
+Downloaded: 2298 file(s) [attempted 2298/9211 = 24%, 73 KB/s]
+Downloaded: 2305 file(s) [attempted 2305/9211 = 25%, 152 KB/s]
+Downloaded: 2314 file(s) [attempted 2314/9211 = 25%, 27 KB/s]
+Downloaded: 2345 file(s) [attempted 2345/9211 = 25%, 170 KB/s]
+Downloaded: 2371 file(s) [attempted 2371/9211 = 25%, 337 KB/s]
+Downloaded: 2384 file(s) [attempted 2384/9211 = 25%, 413 KB/s]
+Downloaded: 2391 file(s) [attempted 2391/9211 = 25%, 28 KB/s]
+Downloaded: 2418 file(s) [attempted 2418/9211 = 26%, 51 KB/s]
+Downloaded: 2437 file(s) [attempted 2437/9211 = 26%, 201 KB/s]
+Downloaded: 2452 file(s) [attempted 2452/9211 = 26%, 44 KB/s]
+Downloaded: 2462 file(s) [attempted 2462/9211 = 26%, 395 KB/s]
+Downloaded: 2480 file(s) [attempted 2480/9211 = 26%, 393 KB/s]
+Downloaded: 2490 file(s) [attempted 2490/9211 = 27%, 70 KB/s]
+Downloaded: 2495 file(s) [attempted 2495/9211 = 27%, 36 KB/s]
+Downloaded: 2520 file(s) [attempted 2520/9211 = 27%, 29 KB/s]
+Downloaded: 2544 file(s) [attempted 2544/9211 = 27%, 120 KB/s]
+Downloaded: 2545 file(s) [attempted 2545/9211 = 27%, 110 KB/s]
+Downloaded: 2566 file(s) [attempted 2566/9211 = 27%, 59 KB/s]
+Downloaded: 2579 file(s) [attempted 2579/9211 = 27%, 104 KB/s]
+Downloaded: 2617 file(s) [attempted 2617/9211 = 28%, 150 KB/s]
+Downloaded: 2630 file(s) [attempted 2630/9211 = 28%, 263 KB/s]
+Downloaded: 2634 file(s) [attempted 2634/9211 = 28%, 180 KB/s]
+Downloaded: 2663 file(s) [attempted 2663/9211 = 28%, 302 KB/s]
+Downloaded: 2670 file(s) [attempted 2670/9211 = 28%, 38 KB/s]
+Downloaded: 2711 file(s) [attempted 2711/9211 = 29%, 257 KB/s]
+Downloaded: 2743 file(s) [attempted 2743/9211 = 29%, 273 KB/s]
+Downloaded: 2793 file(s) [attempted 2793/9211 = 30%, 1157 KB/s]
+Downloaded: 2804 file(s) [attempted 2804/9211 = 30%, 1204 KB/s]
+Downloaded: 2824 file(s) [attempted 2824/9211 = 30%, 219 KB/s]
+Downloaded: 2845 file(s) [attempted 2845/9211 = 30%, 136 KB/s]
+Downloaded: 2861 file(s) [attempted 2861/9211 = 31%, 16 KB/s]
+Downloaded: 2886 file(s) [attempted 2886/9211 = 31%, 137 KB/s]
+Downloaded: 2931 file(s) [attempted 2931/9211 = 31%, 279 KB/s]
+Downloaded: 2936 file(s) [attempted 2936/9211 = 31%, 552 KB/s]
+Downloaded: 2956 file(s) [attempted 2956/9211 = 32%, 83 KB/s]
+Downloaded: 2999 file(s) [attempted 2999/9211 = 32%, 59 KB/s]
+Downloaded: 3015 file(s) [attempted 3015/9211 = 32%, 630 KB/s]
+Downloaded: 3035 file(s) [attempted 3035/9211 = 32%, 327 KB/s]
+Downloaded: 3056 file(s) [attempted 3056/9211 = 33%, 284 KB/s]
+Downloaded: 3079 file(s) [attempted 3079/9211 = 33%, 41 KB/s]
+Downloaded: 3094 file(s) [attempted 3094/9211 = 33%, 129 KB/s]
+Downloaded: 3099 file(s) [attempted 3099/9211 = 33%, 508 KB/s]
+Downloaded: 3124 file(s) [attempted 3124/9211 = 33%, 77 KB/s]
+Downloaded: 3135 file(s) [attempted 3135/9211 = 34%, 12 KB/s]
+Downloaded: 3144 file(s) [attempted 3144/9211 = 34%, 286 KB/s]
+Downloaded: 3147 file(s) [attempted 3147/9211 = 34%, 256 KB/s]
+Downloaded: 3174 file(s) [attempted 3174/9211 = 34%, 117 KB/s]
+Downloaded: 3208 file(s) [attempted 3208/9211 = 34%, 31 KB/s]
+Downloaded: 3226 file(s) [attempted 3226/9211 = 35%, 182 KB/s]
+Downloaded: 3231 file(s) [attempted 3231/9211 = 35%, 107 KB/s]
+Downloaded: 3246 file(s) [attempted 3246/9211 = 35%, 165 KB/s]
+Downloaded: 3267 file(s) [attempted 3267/9211 = 35%, 8 KB/s]
+Downloaded: 3276 file(s) [attempted 3276/9211 = 35%, 89 KB/s]
+Downloaded: 3314 file(s) [attempted 3314/9211 = 35%, 30 KB/s]
+Downloaded: 3335 file(s) [attempted 3335/9211 = 36%, 166 KB/s]
+Downloaded: 3337 file(s) [attempted 3337/9211 = 36%, 269 KB/s]
+Downloaded: 3362 file(s) [attempted 3362/9211 = 36%, 157 KB/s]
+Downloaded: 3373 file(s) [attempted 3373/9211 = 36%, 27 KB/s]
+Downloaded: 3398 file(s) [attempted 3398/9211 = 36%, 146 KB/s]
+Downloaded: 3403 file(s) [attempted 3403/9211 = 36%, 86 KB/s]
+Downloaded: 3417 file(s) [attempted 3417/9211 = 37%, 267 KB/s]
+Downloaded: 3441 file(s) [attempted 3441/9211 = 37%, 89 KB/s]
+Downloaded: 3455 file(s) [attempted 3455/9211 = 37%, 218 KB/s]
+Downloaded: 3498 file(s) [attempted 3498/9211 = 37%, 306 KB/s]
+Downloaded: 3510 file(s) [attempted 3510/9211 = 38%, 179 KB/s]
+Downloaded: 3523 file(s) [attempted 3523/9211 = 38%, 111 KB/s]
+Downloaded: 3539 file(s) [attempted 3539/9211 = 38%, 429 KB/s]
+Downloaded: 3559 file(s) [attempted 3559/9211 = 38%, 74 KB/s]
+Downloaded: 3573 file(s) [attempted 3573/9211 = 38%, 72 KB/s]
+Downloaded: 3584 file(s) [attempted 3584/9211 = 38%, 188 KB/s]
+Downloaded: 3609 file(s) [attempted 3609/9211 = 39%, 150 KB/s]
+Downloaded: 3630 file(s) [attempted 3630/9211 = 39%, 75 KB/s]
+Downloaded: 3643 file(s) [attempted 3643/9211 = 39%, 195 KB/s]
+Downloaded: 3652 file(s) [attempted 3652/9211 = 39%, 23 KB/s]
+Downloaded: 3662 file(s) [attempted 3662/9211 = 39%, 34 KB/s]
+Downloaded: 3689 file(s) [attempted 3689/9211 = 40%, 130 KB/s]
+Downloaded: 3702 file(s) [attempted 3702/9211 = 40%, 229 KB/s]
+Downloaded: 3725 file(s) [attempted 3725/9211 = 40%, 269 KB/s]
+Downloaded: 3736 file(s) [attempted 3736/9211 = 40%, 155 KB/s]
+Downloaded: 3752 file(s) [attempted 3752/9211 = 40%, 181 KB/s]
+Downloaded: 3798 file(s) [attempted 3798/9211 = 41%, 226 KB/s]
+Downloaded: 3825 file(s) [attempted 3825/9211 = 41%, 755 KB/s]
+Downloaded: 3845 file(s) [attempted 3845/9211 = 41%, 1471 KB/s]
+Downloaded: 3897 file(s) [attempted 3897/9211 = 42%, 351 KB/s]
+Downloaded: 3907 file(s) [attempted 3907/9211 = 42%, 333 KB/s]
+Downloaded: 3932 file(s) [attempted 3932/9211 = 42%, 113 KB/s]
+Downloaded: 3951 file(s) [attempted 3951/9211 = 42%, 374 KB/s]
+Downloaded: 3961 file(s) [attempted 3961/9211 = 43%, 249 KB/s]
+Downloaded: 3975 file(s) [attempted 3975/9211 = 43%, 64 KB/s]
+Downloaded: 4020 file(s) [attempted 4020/9211 = 43%, 274 KB/s]
+Downloaded: 4029 file(s) [attempted 4029/9211 = 43%, 43 KB/s]
+Downloaded: 4047 file(s) [attempted 4047/9211 = 43%, 103 KB/s]
+Downloaded: 4060 file(s) [attempted 4060/9211 = 44%, 211 KB/s]
+Downloaded: 4068 file(s) [attempted 4068/9211 = 44%, 29 KB/s]
+Downloaded: 4089 file(s) [attempted 4089/9211 = 44%, 112 KB/s]
+Downloaded: 4106 file(s) [attempted 4106/9211 = 44%, 18 KB/s]
+Downloaded: 4122 file(s) [attempted 4122/9211 = 44%, 230 KB/s]
+Downloaded: 4152 file(s) [attempted 4152/9211 = 45%, 189 KB/s]
+Downloaded: 4201 file(s) [attempted 4201/9211 = 45%, 184 KB/s]
+Downloaded: 4206 file(s) [attempted 4206/9211 = 45%, 151 KB/s]
+Downloaded: 4245 file(s) [attempted 4245/9211 = 46%, 227 KB/s]
+Downloaded: 4246 file(s) [attempted 4246/9211 = 46%, 19 KB/s]
+Downloaded: 4254 file(s) [attempted 4254/9211 = 46%, 97 KB/s]
+Downloaded: 4276 file(s) [attempted 4276/9211 = 46%, 128 KB/s]
+Downloaded: 4299 file(s) [attempted 4299/9211 = 46%, 46 KB/s]
+Downloaded: 4304 file(s) [attempted 4304/9211 = 46%, 174 KB/s]
+Downloaded: 4324 file(s) [attempted 4324/9211 = 46%, 139 KB/s]
+Downloaded: 4333 file(s) [attempted 4333/9211 = 47%, 55 KB/s]
+Downloaded: 4347 file(s) [attempted 4347/9211 = 47%, 10 KB/s]
+Downloaded: 4351 file(s) [attempted 4351/9211 = 47%, 10 KB/s]
+Downloaded: 4353 file(s) [attempted 4353/9211 = 47%, 55 KB/s]
+Downloaded: 4378 file(s) [attempted 4378/9211 = 47%, 39 KB/s]
+Downloaded: 4385 file(s) [attempted 4385/9211 = 47%, 20 KB/s]
+Downloaded: 4399 file(s) [attempted 4399/9211 = 47%, 102 KB/s]
+Downloaded: 4440 file(s) [attempted 4440/9211 = 48%, 47 KB/s]
+Downloaded: 4442 file(s) [attempted 4442/9211 = 48%, 111 KB/s]
+Downloaded: 4453 file(s) [attempted 4453/9211 = 48%, 57 KB/s]
+Downloaded: 4478 file(s) [attempted 4478/9211 = 48%, 50 KB/s]
+Downloaded: 4506 file(s) [attempted 4506/9211 = 48%, 19 KB/s]
+Downloaded: 4528 file(s) [attempted 4528/9211 = 49%, 21 KB/s]
+Downloaded: 4540 file(s) [attempted 4540/9211 = 49%, 193 KB/s]
+Downloaded: 4553 file(s) [attempted 4553/9211 = 49%, 196 KB/s]
+Downloaded: 4555 file(s) [attempted 4555/9211 = 49%, 65 KB/s]
+Downloaded: 4564 file(s) [attempted 4564/9211 = 49%, 63 KB/s]
+Downloaded: 4574 file(s) [attempted 4574/9211 = 49%, 70 KB/s]
+Downloaded: 4589 file(s) [attempted 4589/9211 = 49%, 40 KB/s]
+Downloaded: 4608 file(s) [attempted 4608/9211 = 50%, 19 KB/s]
+Downloaded: 4635 file(s) [attempted 4635/9211 = 50%, 12 KB/s]
+Downloaded: 4637 file(s) [attempted 4637/9211 = 50%, 135 KB/s]
+Downloaded: 4687 file(s) [attempted 4687/9211 = 50%, 188 KB/s]
+Downloaded: 4698 file(s) [attempted 4698/9211 = 51%, 42 KB/s]
+Downloaded: 4712 file(s) [attempted 4712/9211 = 51%, 26 KB/s]
+Downloaded: 4743 file(s) [attempted 4743/9211 = 51%, 108 KB/s]
+Downloaded: 4760 file(s) [attempted 4760/9211 = 51%, 580 KB/s]
+Downloaded: 4791 file(s) [attempted 4791/9211 = 52%, 231 KB/s]
+Downloaded: 4809 file(s) [attempted 4809/9211 = 52%, 180 KB/s]
+Downloaded: 4828 file(s) [attempted 4828/9211 = 52%, 53 KB/s]
+Downloaded: 4855 file(s) [attempted 4855/9211 = 52%, 48 KB/s]
+Downloaded: 4868 file(s) [attempted 4868/9211 = 52%, 86 KB/s]
+Downloaded: 4891 file(s) [attempted 4891/9211 = 53%, 213 KB/s]
+Downloaded: 4914 file(s) [attempted 4914/9211 = 53%, 160 KB/s]
+Downloaded: 4923 file(s) [attempted 4923/9211 = 53%, 70 KB/s]
+Downloaded: 4946 file(s) [attempted 4946/9211 = 53%, 75 KB/s]
+Downloaded: 4968 file(s) [attempted 4968/9211 = 53%, 501 KB/s]
+Downloaded: 4974 file(s) [attempted 4974/9211 = 54%, 421 KB/s]
+Downloaded: 4982 file(s) [attempted 4982/9211 = 54%, 112 KB/s]
+Downloaded: 4993 file(s) [attempted 4993/9211 = 54%, 32 KB/s]
+Downloaded: 5011 file(s) [attempted 5011/9211 = 54%, 76 KB/s]
+Downloaded: 5039 file(s) [attempted 5039/9211 = 54%, 15 KB/s]
+Downloaded: 5052 file(s) [attempted 5052/9211 = 54%, 174 KB/s]
+Downloaded: 5068 file(s) [attempted 5068/9211 = 55%, 225 KB/s]
+Downloaded: 5102 file(s) [attempted 5102/9211 = 55%, 94 KB/s]
+Downloaded: 5118 file(s) [attempted 5118/9211 = 55%, 731 KB/s]
+Downloaded: 5125 file(s) [attempted 5125/9211 = 55%, 56 KB/s]
+Downloaded: 5129 file(s) [attempted 5129/9211 = 55%, 42 KB/s]
+Downloaded: 5156 file(s) [attempted 5156/9211 = 55%, 6 KB/s]
+Downloaded: 5166 file(s) [attempted 5166/9211 = 56%, 56 KB/s]
+Downloaded: 5216 file(s) [attempted 5216/9211 = 56%, 237 KB/s]
+Downloaded: 5231 file(s) [attempted 5231/9211 = 56%, 102 KB/s]
+Downloaded: 5261 file(s) [attempted 5261/9211 = 57%, 248 KB/s]
+Downloaded: 5279 file(s) [attempted 5279/9211 = 57%, 370 KB/s]
+Downloaded: 5315 file(s) [attempted 5315/9211 = 57%, 29 KB/s]
+Downloaded: 5322 file(s) [attempted 5322/9211 = 57%, 467 KB/s]
+Downloaded: 5338 file(s) [attempted 5338/9211 = 57%, 77 KB/s]
+Downloaded: 5343 file(s) [attempted 5343/9211 = 58%, 71 KB/s]
+Downloaded: 5365 file(s) [attempted 5365/9211 = 58%, 154 KB/s]
+Downloaded: 5378 file(s) [attempted 5378/9211 = 58%, 194 KB/s]
+Downloaded: 5400 file(s) [attempted 5400/9211 = 58%, 189 KB/s]
+Downloaded: 5411 file(s) [attempted 5411/9211 = 58%, 90 KB/s]
+Downloaded: 5417 file(s) [attempted 5417/9211 = 58%, 47 KB/s]
+Downloaded: 5467 file(s) [attempted 5467/9211 = 59%, 147 KB/s]
+Downloaded: 5497 file(s) [attempted 5497/9211 = 59%, 106 KB/s]
+Downloaded: 5515 file(s) [attempted 5515/9211 = 59%, 75 KB/s]
+Downloaded: 5531 file(s) [attempted 5531/9211 = 60%, 67 KB/s]
+Downloaded: 5535 file(s) [attempted 5535/9211 = 60%, 441 KB/s]
+Downloaded: 5540 file(s) [attempted 5540/9211 = 60%, 26 KB/s]
+Downloaded: 5556 file(s) [attempted 5556/9211 = 60%, 33 KB/s]
+Downloaded: 5573 file(s) [attempted 5573/9211 = 60%, 120 KB/s]
+Downloaded: 5597 file(s) [attempted 5597/9211 = 60%, 153 KB/s]
+Downloaded: 5613 file(s) [attempted 5613/9211 = 60%, 234 KB/s]
+Downloaded: 5619 file(s) [attempted 5619/9211 = 61%, 99 KB/s]
+Downloaded: 5638 file(s) [attempted 5638/9211 = 61%, 104 KB/s]
+Downloaded: 5658 file(s) [attempted 5658/9211 = 61%, 52 KB/s]
+Downloaded: 5667 file(s) [attempted 5667/9211 = 61%, 146 KB/s]
+Downloaded: 5681 file(s) [attempted 5681/9211 = 61%, 75 KB/s]
+Downloaded: 5697 file(s) [attempted 5697/9211 = 61%, 40 KB/s]
+Downloaded: 5707 file(s) [attempted 5707/9211 = 61%, 14 KB/s]
+Downloaded: 5708 file(s) [attempted 5708/9211 = 61%, 93 KB/s]
+Downloaded: 5726 file(s) [attempted 5726/9211 = 62%, 141 KB/s]
+Downloaded: 5746 file(s) [attempted 5746/9211 = 62%, 101 KB/s]
+Downloaded: 5749 file(s) [attempted 5749/9211 = 62%, 39 KB/s]
+Downloaded: 5765 file(s) [attempted 5765/9211 = 62%, 61 KB/s]
+Downloaded: 5771 file(s) [attempted 5771/9211 = 62%, 17 KB/s]
+Downloaded: 5786 file(s) [attempted 5786/9211 = 62%, 89 KB/s]
+Downloaded: 5803 file(s) [attempted 5803/9211 = 63%, 87 KB/s]
+Downloaded: 5805 file(s) [attempted 5805/9211 = 63%, 68 KB/s]
+Downloaded: 5812 file(s) [attempted 5812/9211 = 63%, 20 KB/s]
+Downloaded: 5815 file(s) [attempted 5815/9211 = 63%, 181 KB/s]
+Downloaded: 5835 file(s) [attempted 5835/9211 = 63%, 66 KB/s]
+Downloaded: 5858 file(s) [attempted 5858/9211 = 63%, 86 KB/s]
+Downloaded: 5860 file(s) [attempted 5860/9211 = 63%, 115 KB/s]
+Downloaded: 5886 file(s) [attempted 5886/9211 = 63%, 21 KB/s]
+Downloaded: 5892 file(s) [attempted 5892/9211 = 63%, 73 KB/s]
+Downloaded: 5894 file(s) [attempted 5894/9211 = 63%, 14 KB/s]
+Downloaded: 5895 file(s) [attempted 5895/9211 = 63%, 53 KB/s]
+Downloaded: 5905 file(s) [attempted 5905/9211 = 64%, 8 KB/s]
+Downloaded: 5935 file(s) [attempted 5935/9211 = 64%, 73 KB/s]
+Downloaded: 5940 file(s) [attempted 5940/9211 = 64%, 209 KB/s]
+Downloaded: 5948 file(s) [attempted 5948/9211 = 64%, 64 KB/s]
+Downloaded: 5957 file(s) [attempted 5957/9211 = 64%, 19 KB/s]
+Downloaded: 5967 file(s) [attempted 5967/9211 = 64%, 45 KB/s]
+Downloaded: 5994 file(s) [attempted 5994/9211 = 65%, 19 KB/s]
+Downloaded: 6005 file(s) [attempted 6005/9211 = 65%, 90 KB/s]
+Downloaded: 6021 file(s) [attempted 6021/9211 = 65%, 59 KB/s]
+Downloaded: 6051 file(s) [attempted 6051/9211 = 65%, 177 KB/s]
+Downloaded: 6073 file(s) [attempted 6073/9211 = 65%, 19 KB/s]
+Downloaded: 6080 file(s) [attempted 6080/9211 = 66%, 179 KB/s]
+Downloaded: 6112 file(s) [attempted 6112/9211 = 66%, 36 KB/s]
+Downloaded: 6130 file(s) [attempted 6130/9211 = 66%, 72 KB/s]
+Downloaded: 6132 file(s) [attempted 6132/9211 = 66%, 89 KB/s]
+Downloaded: 6155 file(s) [attempted 6155/9211 = 66%, 87 KB/s]
+Downloaded: 6157 file(s) [attempted 6157/9211 = 66%, 246 KB/s]
+Downloaded: 6178 file(s) [attempted 6178/9211 = 67%, 140 KB/s]
+Downloaded: 6182 file(s) [attempted 6182/9211 = 67%, 162 KB/s]
+Downloaded: 6184 file(s) [attempted 6184/9211 = 67%, 69 KB/s]
+Downloaded: 6230 file(s) [attempted 6230/9211 = 67%, 68 KB/s]
+Downloaded: 6232 file(s) [attempted 6232/9211 = 67%, 431 KB/s]
+Downloaded: 6237 file(s) [attempted 6237/9211 = 67%, 318 KB/s]
+Downloaded: 6241 file(s) [attempted 6241/9211 = 67%, 67 KB/s]
+Downloaded: 6242 file(s) [attempted 6242/9211 = 67%, 107 KB/s]
+Downloaded: 6293 file(s) [attempted 6293/9211 = 68%, 63 KB/s]
+Downloaded: 6318 file(s) [attempted 6318/9211 = 68%, 223 KB/s]
+Downloaded: 6334 file(s) [attempted 6334/9211 = 68%, 76 KB/s]
+Downloaded: 6345 file(s) [attempted 6345/9211 = 68%, 24 KB/s]
+Downloaded: 6370 file(s) [attempted 6370/9211 = 69%, 34 KB/s]
+Downloaded: 6384 file(s) [attempted 6384/9211 = 69%, 69 KB/s]
+Downloaded: 6404 file(s) [attempted 6404/9211 = 69%, 19 KB/s]
+Downloaded: 6432 file(s) [attempted 6432/9211 = 69%, 67 KB/s]
+Downloaded: 6454 file(s) [attempted 6454/9211 = 70%, 229 KB/s]
+Downloaded: 6466 file(s) [attempted 6466/9211 = 70%, 36 KB/s]
+Downloaded: 6475 file(s) [attempted 6475/9211 = 70%, 949 KB/s]
+Downloaded: 6502 file(s) [attempted 6502/9211 = 70%, 95 KB/s]
+Downloaded: 6518 file(s) [attempted 6518/9211 = 70%, 175 KB/s]
+Downloaded: 6541 file(s) [attempted 6541/9211 = 71%, 54 KB/s]
+Downloaded: 6550 file(s) [attempted 6550/9211 = 71%, 132 KB/s]
+Downloaded: 6567 file(s) [attempted 6567/9211 = 71%, 149 KB/s]
+Downloaded: 6579 file(s) [attempted 6579/9211 = 71%, 95 KB/s]
+Downloaded: 6622 file(s) [attempted 6622/9211 = 71%, 20 KB/s]
+Downloaded: 6629 file(s) [attempted 6629/9211 = 71%, 90 KB/s]
+Downloaded: 6631 file(s) [attempted 6631/9211 = 71%, 128 KB/s]
+Downloaded: 6634 file(s) [attempted 6634/9211 = 72%, 81 KB/s]
+Downloaded: 6659 file(s) [attempted 6659/9211 = 72%, 12 KB/s]
+Downloaded: 6677 file(s) [attempted 6677/9211 = 72%, 340 KB/s]
+Downloaded: 6679 file(s) [attempted 6679/9211 = 72%, 143 KB/s]
+Downloaded: 6722 file(s) [attempted 6722/9211 = 72%, 93 KB/s]
+Downloaded: 6735 file(s) [attempted 6735/9211 = 73%, 101 KB/s]
+Downloaded: 6742 file(s) [attempted 6742/9211 = 73%, 46 KB/s]
+Downloaded: 6774 file(s) [attempted 6774/9211 = 73%, 178 KB/s]
+Downloaded: 6790 file(s) [attempted 6790/9211 = 73%, 15 KB/s]
+Downloaded: 6792 file(s) [attempted 6792/9211 = 73%, 383 KB/s]
+Downloaded: 6804 file(s) [attempted 6804/9211 = 73%, 165 KB/s]
+Downloaded: 6829 file(s) [attempted 6829/9211 = 74%, 63 KB/s]
+Downloaded: 6851 file(s) [attempted 6851/9211 = 74%, 242 KB/s]
+Downloaded: 6855 file(s) [attempted 6855/9211 = 74%, 92 KB/s]
+Downloaded: 6881 file(s) [attempted 6881/9211 = 74%, 269 KB/s]
+Downloaded: 6897 file(s) [attempted 6897/9211 = 74%, 116 KB/s]
+Downloaded: 6919 file(s) [attempted 6919/9211 = 75%, 741 KB/s]
+Downloaded: 6931 file(s) [attempted 6931/9211 = 75%, 92 KB/s]
+Downloaded: 6944 file(s) [attempted 6944/9211 = 75%, 17 KB/s]
+Downloaded: 6958 file(s) [attempted 6958/9211 = 75%, 354 KB/s]
+Downloaded: 6967 file(s) [attempted 6967/9211 = 75%, 64 KB/s]
+Downloaded: 7006 file(s) [attempted 7006/9211 = 76%, 119 KB/s]
+Downloaded: 7012 file(s) [attempted 7012/9211 = 76%, 56 KB/s]
+Downloaded: 7040 file(s) [attempted 7040/9211 = 76%, 98 KB/s]
+Downloaded: 7048 file(s) [attempted 7048/9211 = 76%, 7 KB/s]
+Downloaded: 7054 file(s) [attempted 7054/9211 = 76%, 156 KB/s]
+Downloaded: 7065 file(s) [attempted 7065/9211 = 76%, 38 KB/s]
+Downloaded: 7096 file(s) [attempted 7096/9211 = 77%, 231 KB/s]
+Downloaded: 7105 file(s) [attempted 7105/9211 = 77%, 190 KB/s]
+Downloaded: 7117 file(s) [attempted 7117/9211 = 77%, 58 KB/s]
+Downloaded: 7124 file(s) [attempted 7124/9211 = 77%, 129 KB/s]
+Downloaded: 7153 file(s) [attempted 7153/9211 = 77%, 133 KB/s]
+Downloaded: 7162 file(s) [attempted 7162/9211 = 77%, 10 KB/s]
+Downloaded: 7185 file(s) [attempted 7185/9211 = 78%, 165 KB/s]
+Downloaded: 7208 file(s) [attempted 7208/9211 = 78%, 1207 KB/s]
+Downloaded: 7226 file(s) [attempted 7226/9211 = 78%, 227 KB/s]
+Downloaded: 7257 file(s) [attempted 7257/9211 = 78%, 451 KB/s]
+Downloaded: 7270 file(s) [attempted 7270/9211 = 78%, 381 KB/s]
+Downloaded: 7289 file(s) [attempted 7289/9211 = 79%, 189 KB/s]
+Downloaded: 7332 file(s) [attempted 7332/9211 = 79%, 113 KB/s]
+Downloaded: 7344 file(s) [attempted 7344/9211 = 79%, 303 KB/s]
+Downloaded: 7369 file(s) [attempted 7369/9211 = 80%, 42 KB/s]
+Downloaded: 7387 file(s) [attempted 7387/9211 = 80%, 647 KB/s]
+Downloaded: 7394 file(s) [attempted 7394/9211 = 80%, 309 KB/s]
+Downloaded: 7421 file(s) [attempted 7421/9211 = 80%, 195 KB/s]
+Downloaded: 7446 file(s) [attempted 7446/9211 = 80%, 96 KB/s]
+Downloaded: 7451 file(s) [attempted 7451/9211 = 80%, 128 KB/s]
+Downloaded: 7464 file(s) [attempted 7464/9211 = 81%, 89 KB/s]
+Downloaded: 7498 file(s) [attempted 7498/9211 = 81%, 206 KB/s]
+Downloaded: 7509 file(s) [attempted 7509/9211 = 81%, 162 KB/s]
+Downloaded: 7518 file(s) [attempted 7518/9211 = 81%, 9 KB/s]
+Downloaded: 7548 file(s) [attempted 7548/9211 = 81%, 38 KB/s]
+Downloaded: 7587 file(s) [attempted 7587/9211 = 82%, 69 KB/s]
+Downloaded: 7595 file(s) [attempted 7595/9211 = 82%, 287 KB/s]
+Downloaded: 7605 file(s) [attempted 7605/9211 = 82%, 62 KB/s]
+Downloaded: 7650 file(s) [attempted 7650/9211 = 83%, 279 KB/s]
+Downloaded: 7659 file(s) [attempted 7659/9211 = 83%, 277 KB/s]
+Downloaded: 7668 file(s) [attempted 7668/9211 = 83%, 173 KB/s]
+Downloaded: 7675 file(s) [attempted 7675/9211 = 83%, 48 KB/s]
+Downloaded: 7704 file(s) [attempted 7704/9211 = 83%, 154 KB/s]
+Downloaded: 7723 file(s) [attempted 7723/9211 = 83%, 237 KB/s]
+Downloaded: 7763 file(s) [attempted 7763/9211 = 84%, 236 KB/s]
+Downloaded: 7777 file(s) [attempted 7777/9211 = 84%, 1277 KB/s]
+Downloaded: 7788 file(s) [attempted 7788/9211 = 84%, 22 KB/s]
+Downloaded: 7806 file(s) [attempted 7806/9211 = 84%, 148 KB/s]
+Downloaded: 7813 file(s) [attempted 7813/9211 = 84%, 179 KB/s]
+Downloaded: 7829 file(s) [attempted 7829/9211 = 84%, 21 KB/s]
+Downloaded: 7843 file(s) [attempted 7843/9211 = 85%, 29 KB/s]
+Downloaded: 7847 file(s) [attempted 7847/9211 = 85%, 225 KB/s]
+Downloaded: 7863 file(s) [attempted 7863/9211 = 85%, 183 KB/s]
+Downloaded: 7872 file(s) [attempted 7872/9211 = 85%, 43 KB/s]
+Downloaded: 7904 file(s) [attempted 7904/9211 = 85%, 68 KB/s]
+Downloaded: 7906 file(s) [attempted 7906/9211 = 85%, 57 KB/s]
+Downloaded: 7924 file(s) [attempted 7924/9211 = 86%, 32 KB/s]
+Downloaded: 7929 file(s) [attempted 7929/9211 = 86%, 66 KB/s]
+Downloaded: 7951 file(s) [attempted 7951/9211 = 86%, 70 KB/s]
+Downloaded: 7965 file(s) [attempted 7965/9211 = 86%, 88 KB/s]
+Downloaded: 7983 file(s) [attempted 7983/9211 = 86%, 142 KB/s]
+Downloaded: 7990 file(s) [attempted 7990/9211 = 86%, 21 KB/s]
+Downloaded: 7995 file(s) [attempted 7995/9211 = 86%, 90 KB/s]
+Downloaded: 8015 file(s) [attempted 8015/9211 = 87%, 19 KB/s]
+Downloaded: 8033 file(s) [attempted 8033/9211 = 87%, 201 KB/s]
+Downloaded: 8076 file(s) [attempted 8076/9211 = 87%, 754 KB/s]
+Downloaded: 8084 file(s) [attempted 8084/9211 = 87%, 376 KB/s]
+Downloaded: 8101 file(s) [attempted 8101/9211 = 87%, 67 KB/s]
+Downloaded: 8117 file(s) [attempted 8117/9211 = 88%, 38 KB/s]
+Downloaded: 8135 file(s) [attempted 8135/9211 = 88%, 126 KB/s]
+Downloaded: 8143 file(s) [attempted 8143/9211 = 88%, 53 KB/s]
+Downloaded: 8154 file(s) [attempted 8154/9211 = 88%, 70 KB/s]
+Downloaded: 8172 file(s) [attempted 8172/9211 = 88%, 116 KB/s]
+Downloaded: 8181 file(s) [attempted 8181/9211 = 88%, 48 KB/s]
+Downloaded: 8204 file(s) [attempted 8204/9211 = 89%, 73 KB/s]
+Downloaded: 8216 file(s) [attempted 8216/9211 = 89%, 430 KB/s]
+Downloaded: 8233 file(s) [attempted 8233/9211 = 89%, 81 KB/s]
+Downloaded: 8244 file(s) [attempted 8244/9211 = 89%, 79 KB/s]
+Downloaded: 8274 file(s) [attempted 8274/9211 = 89%, 114 KB/s]
+Downloaded: 8290 file(s) [attempted 8290/9211 = 90%, 118 KB/s]
+Downloaded: 8308 file(s) [attempted 8308/9211 = 90%, 78 KB/s]
+Downloaded: 8317 file(s) [attempted 8317/9211 = 90%, 72 KB/s]
+Downloaded: 8344 file(s) [attempted 8344/9211 = 90%, 65 KB/s]
+Downloaded: 8378 file(s) [attempted 8378/9211 = 90%, 120 KB/s]
+Downloaded: 8396 file(s) [attempted 8396/9211 = 91%, 99 KB/s]
+Downloaded: 8439 file(s) [attempted 8439/9211 = 91%, 507 KB/s]
+Downloaded: 8449 file(s) [attempted 8449/9211 = 91%, 209 KB/s]
+Downloaded: 8450 file(s) [attempted 8450/9211 = 91%, 77 KB/s]
+Downloaded: 8474 file(s) [attempted 8474/9211 = 91%, 108 KB/s]
+Downloaded: 8498 file(s) [attempted 8498/9211 = 92%, 82 KB/s]
+Downloaded: 8501 file(s) [attempted 8501/9211 = 92%, 38 KB/s]
+Downloaded: 8514 file(s) [attempted 8514/9211 = 92%, 80 KB/s]
+Downloaded: 8532 file(s) [attempted 8532/9211 = 92%, 103 KB/s]
+Downloaded: 8542 file(s) [attempted 8542/9211 = 92%, 92 KB/s]
+Downloaded: 8546 file(s) [attempted 8546/9211 = 92%, 121 KB/s]
+Downloaded: 8571 file(s) [attempted 8571/9211 = 93%, 110 KB/s]
+Downloaded: 8576 file(s) [attempted 8576/9211 = 93%, 22 KB/s]
+Downloaded: 8589 file(s) [attempted 8589/9211 = 93%, 248 KB/s]
+Downloaded: 8598 file(s) [attempted 8598/9211 = 93%, 187 KB/s]
+Downloaded: 8610 file(s) [attempted 8610/9211 = 93%, 154 KB/s]
+Downloaded: 8630 file(s) [attempted 8630/9211 = 93%, 257 KB/s]
+Downloaded: 8631 file(s) [attempted 8631/9211 = 93%, 212 KB/s]
+Downloaded: 8635 file(s) [attempted 8635/9211 = 93%, 127 KB/s]
+Downloaded: 8646 file(s) [attempted 8646/9211 = 93%, 37 KB/s]
+Downloaded: 8650 file(s) [attempted 8650/9211 = 93%, 28 KB/s]
+Downloaded: 8662 file(s) [attempted 8662/9211 = 94%, 68 KB/s]
+Downloaded: 8669 file(s) [attempted 8669/9211 = 94%, 47 KB/s]
+Downloaded: 8675 file(s) [attempted 8675/9211 = 94%, 17 KB/s]
+Downloaded: 8689 file(s) [attempted 8689/9211 = 94%, 82 KB/s]
+Downloaded: 8695 file(s) [attempted 8695/9211 = 94%, 72 KB/s]
+Downloaded: 8698 file(s) [attempted 8698/9211 = 94%, 58 KB/s]
+Downloaded: 8722 file(s) [attempted 8722/9211 = 94%, 24 KB/s]
+Downloaded: 8741 file(s) [attempted 8741/9211 = 94%, 96 KB/s]
+Downloaded: 8748 file(s) [attempted 8748/9211 = 94%, 201 KB/s]
+Downloaded: 8759 file(s) [attempted 8759/9211 = 95%, 170 KB/s]
+Downloaded: 8798 file(s) [attempted 8798/9211 = 95%, 285 KB/s]
+Downloaded: 8812 file(s) [attempted 8812/9211 = 95%, 69 KB/s]
+Downloaded: 8818 file(s) [attempted 8818/9211 = 95%, 453 KB/s]
+Downloaded: 8857 file(s) [attempted 8857/9211 = 96%, 76 KB/s]
+Downloaded: 8877 file(s) [attempted 8877/9211 = 96%, 61 KB/s]
+Downloaded: 8889 file(s) [attempted 8889/9211 = 96%, 330 KB/s]
+Downloaded: 8905 file(s) [attempted 8905/9211 = 96%, 271 KB/s]
+Downloaded: 8927 file(s) [attempted 8927/9211 = 96%, 401 KB/s]
+Downloaded: 8932 file(s) [attempted 8932/9211 = 96%, 150 KB/s]
+Downloaded: 8936 file(s) [attempted 8936/9211 = 97%, 36 KB/s]
+Downloaded: 8950 file(s) [attempted 8950/9211 = 97%, 31 KB/s]
+Downloaded: 8966 file(s) [attempted 8966/9211 = 97%, 44 KB/s]
+Downloaded: 9009 file(s) [attempted 9009/9211 = 97%, 211 KB/s]
+Downloaded: 9011 file(s) [attempted 9011/9211 = 97%, 139 KB/s]
+Downloaded: 9016 file(s) [attempted 9016/9211 = 97%, 96 KB/s]
+Downloaded: 9036 file(s) [attempted 9036/9211 = 98%, 12 KB/s]
+Downloaded: 9038 file(s) [attempted 9038/9211 = 98%, 45 KB/s]
+Downloaded: 9088 file(s) [attempted 9088/9211 = 98%, 234 KB/s]
+Downloaded: 9100 file(s) [attempted 9100/9211 = 98%, 86 KB/s]
+Downloaded: 9116 file(s) [attempted 9116/9211 = 98%, 124 KB/s]
+Downloaded: 9131 file(s) [attempted 9131/9211 = 99%, 76 KB/s]
+Downloaded: 9152 file(s) [attempted 9152/9211 = 99%, 26 KB/s]
+Downloaded: 9177 file(s) [attempted 9177/9211 = 99%, 193 KB/s]
+Downloaded: 9209 file(s) [attempted 9209/9211 = 99%, 301 KB/s]
+Downloaded: 9211 file(s) [attempted 9211/9211 = 100%, 301 KB/s]
+Still decompressing downloaded files...
+Decompressed 9211 file(s)
+Already decompressed 9211 file(s)
+
+real	8m31.675s
+user	6m22.540s
+sys	11m44.742s
+cache exit=0
+END 2026-12-26T09:32:56+09:00
+== independent project build ==
+START 2026-12-26T09:32:56+09:00
+Mathlib cached .olean count: 8805
+Target project .olean count before build: 0
+$ lake build
+⚠ [18454/18477] Built PHYSICS_NOGO_C01_LEAN_R1_STATEMENT (55s)
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean:139:12: This simp argument is unused:
+  hcard'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean:293:12: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean:412:12: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [18455/18477] Ran PHYSICS_NOGO_C01_LEAN_R1_STATEMENT:irArts
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18457/18477] Built PHYSICS_NOGO_C01_LEAN_R1_LOCAL (192s)
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_LOCAL.lean:47:0: automatically included section variable(s) unused in theorem `KSProbe.InvolTable.exists_isKS`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18458/18477] Ran PHYSICS_NOGO_C01_LEAN_R1_LOCAL:irArts
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18460/18477] Built PHYSICS_NOGO_C01_LEAN_R1_TREE (38s)
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_TREE.lean:60:14: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PHYSICS_NOGO_C01_LEAN_R1_TREE.lean:64:14: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PHYSICS_NOGO_C01_LEAN_R1_TREE.lean:130:32: `SimpleGraph.Walk.map_isPath_of_injective` has been deprecated: Use `SimpleGraph.Walk.IsPath.map` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.map_isPath_of_injective` to `Walk.IsPath.map x`).
+
+Hint: Replace the deprecated name:
+  W̵a̵l̵k̵.̵m̵a̵p̵_̵i̵s̵P̵a̵t̵h̵_̵o̵f̵_̵i̵n̵j̵e̵c̵t̵i̵v̵e̵W̲a̲l̲k̲.̲I̲s̲P̲a̲t̲h̲.̲m̲a̲p̲
+warning: PHYSICS_NOGO_C01_LEAN_R1_TREE.lean:242:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PHYSICS_NOGO_C01_LEAN_R1_TREE.lean:331:18: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PHYSICS_NOGO_C01_LEAN_R1_TREE.lean:366:32: `SimpleGraph.Walk.map_isPath_of_injective` has been deprecated: Use `SimpleGraph.Walk.IsPath.map` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.map_isPath_of_injective` to `Walk.IsPath.map x`).
+
+Hint: Replace the deprecated name:
+  W̵a̵l̵k̵.̵m̵a̵p̵_̵i̵s̵P̵a̵t̵h̵_̵o̵f̵_̵i̵n̵j̵e̵c̵t̵i̵v̵e̵W̲a̲l̲k̲.̲I̲s̲P̲a̲t̲h̲.̲m̲a̲p̲
+warning: PHYSICS_NOGO_C01_LEAN_R1_TREE.lean:395:10: This simp argument is unused:
+  hcard'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PHYSICS_NOGO_C01_LEAN_R1_TREE.lean:582:4: Unused tactic linter: `change F (g⁻¹ * r * g : Gam) = _` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PHYSICS_NOGO_C01_LEAN_R1_TREE.lean:598:4: Unused tactic linter: `change F (g⁻¹ * r * g : Gam) = _` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PHYSICS_NOGO_C01_LEAN_R1_TREE.lean:610:40: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [18461/18477] Ran PHYSICS_NOGO_C01_LEAN_R1_TREE:irArts
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18463/18477] Built PHYSICS_NOGO_C01_LEAN_R1_CHECKS (16s)
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:102:0: 'KSProbe.isKS_iff_kleinFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:103:0: 'KSProbe.T1Statement_of_isKS_Gam' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:104:0: 'KSProbe.card_Octa' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:105:0: 'KSProbe.card_Kline' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:106:0: 'KSProbe.card_Dih' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:107:0: 'KSProbe.tableO' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:108:0: 'KSProbe.tableD' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:109:0: 'KSProbe.isKS_Octa_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:110:0: 'KSProbe.sK_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:111:0: 'KSProbe.invol_Kline_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:112:0: 'KSProbe.Octa_inf_Dih' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:113:0: 'KSProbe.lemma_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:114:0: 'KSProbe.lemma_4_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:115:0: 'KSProbe.lemma_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:116:0: 'KSProbe.extends_to_Octa_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:117:0: 'KSProbe.lemma_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:118:0: 'KSProbe.lemma_5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:119:0: 'KSProbe.lemma_5_2_bfs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:120:0: 'KSProbe.edgeGroup_eq' depends on axioms: [propext, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:121:0: 'KSProbe.prop_5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:122:0: 'KSProbe.prop_5_3_bfs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:123:0: 'KSProbe.global_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:124:0: 'KSProbe.kleinFour_fixes_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:125:0: 'KSProbe.ArithmeticTree.localData' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:126:0: 'KSProbe.isKS_Gam_of_arithmeticTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:127:0: 'KSProbe.T1Statement_of_arithmeticTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:128:0: 'KSProbe.Checks.not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:129:0: 'KSProbe.Checks.const_not_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean:130:0: 'KSProbe.Checks.lemma_4_7_needs_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18464/18477] Ran PHYSICS_NOGO_C01_LEAN_R1_CHECKS:irArts
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18466/18477] Built PHYSICS_NOGO_C01_LEAN_R2_HEIGHT (29s)
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R2_HEIGHT.lean:327:28: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [18467/18477] Ran PHYSICS_NOGO_C01_LEAN_R2_HEIGHT:irArts
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18469/18477] Built PHYSICS_NOGO_C01_LEAN_R2_COSETTREE (44s)
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R2_COSETTREE.lean:254:8: Unused tactic linter: `change
+  vh (.inr ((g * h' : Gam) : Gam ⧸ DG)) < vh (.inl (g : Gam ⧸ OG))` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PHYSICS_NOGO_C01_LEAN_R2_COSETTREE.lean:258:4: Unused tactic linter: `change
+  ∃ u, cosetGraph.Adj (.inr (g : Gam ⧸ DG)) u ∧ vh u < vh (.inr (g : Gam ⧸ DG))` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18470/18477] Ran PHYSICS_NOGO_C01_LEAN_R2_COSETTREE:irArts
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18472/18477] Built PHYSICS_NOGO_C01_LEAN_R2_MAIN (6.8s)
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:49:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:72:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:72:21: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:95:0: 'KSProbe.height_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:96:0: 'KSProbe.cosetGraph_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:97:0: 'KSProbe.arithmeticTree_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:98:0: 'KSProbe.T1_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:99:0: 'KSProbe.T1_full_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:100:0: 'KSProbe.T1_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:101:0: 'KSProbe.exists_intAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:102:0: 'KSProbe.old_neighbors_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:103:0: 'KSProbe.neighbors_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean:104:0: 'KSProbe.edgeGroup_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18473/18477] Ran PHYSICS_NOGO_C01_LEAN_R2_MAIN:irArts
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18475/18477] Built PHYSICS_NOGO_C01_LEAN_R2_CHECKS (13s)
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:202:18: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:202:30: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:202:42: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:304:37: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_comm, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:351:0: 'KSProbe.Checks2.S30_not_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:352:0: 'KSProbe.Checks2.all_directions_not_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:353:0: 'KSProbe.Checks2.S36_ne_S30' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:354:0: 'KSProbe.Checks2.not_all_higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:355:0: 'KSProbe.Checks2.not_always_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:356:0: 'KSProbe.Checks2.not_two_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:357:0: 'KSProbe.Checks2.descent_needs_nine' depends on axioms: [propext]
+info: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:358:0: 'KSProbe.Checks2.z_fixes_no_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean:359:0: 'KSProbe.Checks2.wrongGraph_not_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18476/18477] Ran PHYSICS_NOGO_C01_LEAN_R2_CHECKS:irArts
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18477 jobs).
+
+real	6m51.475s
+user	6m54.091s
+sys	1m22.322s
+lake build exit=0
+END 2026-12-26T09:39:48+09:00
+== post-build original input integrity ==
+POST-BUILD 2026-12-26T09:41:01+09:00
+BUILD_LOG.txt: OK
+CHECKER_LOG.txt: OK
+COMPILE_HISTORY.csv: OK
+PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean: OK
+PHYSICS_NOGO_C01_LEAN_R1_LOCAL.lean: OK
+PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: OK
+PHYSICS_NOGO_C01_LEAN_R1_TREE.lean: OK
+PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean: OK
+PHYSICS_NOGO_C01_LEAN_R2_COSETTREE.lean: OK
+PHYSICS_NOGO_C01_LEAN_R2_COST.md: OK
+PHYSICS_NOGO_C01_LEAN_R2_DECISION.md: OK
+PHYSICS_NOGO_C01_LEAN_R2_DEPENDENCIES.md: OK
+PHYSICS_NOGO_C01_LEAN_R2_FIDELITY.md: OK
+PHYSICS_NOGO_C01_LEAN_R2_HEIGHT.lean: OK
+PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean: OK
+PHYSICS_NOGO_C01_LEAN_R2_MATHEMATICAL_PROOF.md: OK
+PHYSICS_NOGO_C01_LEAN_R2_REPORT.md: OK
+REPRODUCTION.md: OK
+height_check.py: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+verify.sh: OK
+post-build checksum exit=0
+compiled target .olean files:
+PHYSICS_NOGO_C01_LEAN_R1_CHECKS.olean
+PHYSICS_NOGO_C01_LEAN_R1_LOCAL.olean
+PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.olean
+PHYSICS_NOGO_C01_LEAN_R1_TREE.olean
+PHYSICS_NOGO_C01_LEAN_R2_CHECKS.olean
+PHYSICS_NOGO_C01_LEAN_R2_COSETTREE.olean
+PHYSICS_NOGO_C01_LEAN_R2_HEIGHT.olean
+PHYSICS_NOGO_C01_LEAN_R2_MAIN.olean
+== Final original integrity 2026-12-26T09:48:12+09:00 ==
+BUILD_LOG.txt: OK
+CHECKER_LOG.txt: OK
+COMPILE_HISTORY.csv: OK
+PHYSICS_NOGO_C01_LEAN_R1_CHECKS.lean: OK
+PHYSICS_NOGO_C01_LEAN_R1_LOCAL.lean: OK
+PHYSICS_NOGO_C01_LEAN_R1_STATEMENT.lean: OK
+PHYSICS_NOGO_C01_LEAN_R1_TREE.lean: OK
+PHYSICS_NOGO_C01_LEAN_R2_CHECKS.lean: OK
+PHYSICS_NOGO_C01_LEAN_R2_COSETTREE.lean: OK
+PHYSICS_NOGO_C01_LEAN_R2_COST.md: OK
+PHYSICS_NOGO_C01_LEAN_R2_DECISION.md: OK
+PHYSICS_NOGO_C01_LEAN_R2_DEPENDENCIES.md: OK
+PHYSICS_NOGO_C01_LEAN_R2_FIDELITY.md: OK
+PHYSICS_NOGO_C01_LEAN_R2_HEIGHT.lean: OK
+PHYSICS_NOGO_C01_LEAN_R2_MAIN.lean: OK
+PHYSICS_NOGO_C01_LEAN_R2_MATHEMATICAL_PROOF.md: OK
+PHYSICS_NOGO_C01_LEAN_R2_REPORT.md: OK
+REPRODUCTION.md: OK
+height_check.py: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+verify.sh: OK
+final original checksum exit=0

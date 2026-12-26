@@ -1,0 +1,5 @@
+.lake/
+BUILD_LOG.txt
+CHECKER_LOG.txt
+!logs/**/BUILD_LOG.txt
+!logs/**/CHECKER_LOG.txt
