@@ -5,7 +5,7 @@ This repository contains a complete Lean 4 proof of the following theorem.
 > Let S₃(6) be the set of directions in ℚ³ spanned by primitive integer vectors v with v₁² + v₂² + v₃² = 2ᵃ3ᵇ for some a, b ≥ 0. There is a map c : S₃(6) → {0, 1} such that c(u) + c(v) + c(w) = 1 for any three pairwise orthogonal directions u, v, w in S₃(6).
 
 - **Author:** Tae Coshida, Independent Researcher, [ORCID 0009-0005-8592-8389](https://orcid.org/0009-0005-8592-8389)
-- **Paper:** *Kochen–Specker colorability of the rational directions of norm 2ᵃ3ᵇ* — link pending, to be added after publication
+- **Paper:** *Kochen–Specker colorability of the rational directions of norm 2ᵃ3ᵇ* — [hexagon:2612.08086v1](https://hexagonmath.org/2612.08086v1)
 - **Status:** preprint. No human expert has reviewed the paper or this development.
 - **AI use:** the proofs and the code were produced with generative AI. See [docs/AI_USE_AND_PROVENANCE.md](docs/AI_USE_AND_PROVENANCE.md).
 
