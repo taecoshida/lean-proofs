@@ -1,0 +1,9 @@
+# Rational quaternion lifts and the projective action
+
+This extends the [lattice comparison](../bruhat/) for [2612.08086v1](https://hexagonmath.org/2612.08086v1) to include the quaternion realization of the action in Appendix A. Run `bash verification/hamilton.sh` from the repository root.
+
+- [TwoTurns](TwoTurns.lean) factors every element of SO₃(ℚ) into two half turns. [QuaternionLift](QuaternionLift.lean) works in Mathlib's rational Hamilton quaternions. Theorems `half_turn`, `conjugation`, `lift_exists` and `lift_unique` give the conjugation formula for every rational vector, existence of a nonzero lift and uniqueness up to a nonzero rational multiple.
+- [QuaternionMatrix](QuaternionMatrix.lean) constructs the ℚ-algebra map into 2×2 matrices over ℚ₃. Adjugation agrees with quaternion conjugation and the determinant equals the quaternion norm. [QuaternionBasis](QuaternionBasis.lean) proves the integral basis assertion, the trace-zero version and isotropy over ℚ₃.
+- [RationalAction](RationalAction.lean) defines `rho` on the full SO₃(ℚ) with values in Mathlib's projective general linear group. [IntegralRepresentative](IntegralRepresentative.lean) clears denominators and connects any quaternion lift to the integral matrix equations. [ProjectiveComparison](ProjectiveComparison.lean) proves `KSProbe.BT.quaternion_comparison`. The action in the graph isomorphism agrees with the action of **any** matrix representing the projective class on **any** full lattices representing the two vertices.
+
+The graph comparison still uses the height argument. This does not supply a second height-independent proof of the tree theorem or a proof without choice. Code under [Apache 2.0](../kochen-specker-s3-6/LICENSE) and documentation under [CC BY 4.0](../kochen-specker-s3-6/LICENSE-DOCS.md). Adapted from the project by Tae Coshida with AI assistance.
