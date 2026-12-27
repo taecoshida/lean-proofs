@@ -1,0 +1,51 @@
+name: Hexagon proof replay
+on:
+  push:
+    branches: [verify/hexagon-20261227]
+    paths: ['.github/workflows/hexagon-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        project: [homotopy-types, kochen-specker-s3-6, pte-eleven, line-sum-palomar, kronecker-height]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build from source and inspect transitive axioms
+        env:
+          PROJECT: ${{ matrix.project }}
+          LEAN_NUM_THREADS: "3"
+        run: |
+          set -euo pipefail
+          if [ "$PROJECT" = line-sum-palomar ]; then
+            git clone --no-checkout https://github.com/taecoshida/line-sum-palomar.git line-sum-palomar
+            git -C line-sum-palomar checkout --detach fb7ded25601b8bc5f2be2f593c15c7d9a68a91cf
+          fi
+          cd "$PROJECT"
+          git rev-parse HEAD
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.37.1
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install leanprover/lean4:v4.37.1
+          lean --version
+          if [ "$PROJECT" != kronecker-height ]; then lake exe cache get; fi
+          case "$PROJECT" in
+            homotopy-types) root=Solution; keys="SimplicialRealization.realization_all_dimensions SimplicialRealization.many_homology_groups SimplicialRealization.realization_many_blocks SimplicialRealization.finite_abelian_groups_fixed_dimension";;
+            kochen-specker-s3-6) root=PHYSICS_NOGO_C01_LEAN_R2_CHECKS; keys="KSProbe.T1_full KSProbe.T1_full_explicit";;
+            pte-eleven) root=Solution; keys="PteEleven.dyadic_minimum PteEleven.triadic_minimum PteEleven.minima_at_five_and_seven PteEleven.integer_divisibility";;
+            line-sum-palomar) root=LRSolution; keys="LRPalomar.threshold_and_growth_D6 LRPalomar.ternary_sparse_dimension";;
+            kronecker-height) root=Solution; keys="KroneckerHeight.exact_extremal_height KroneckerHeight.square_height_spectrum";;
+          esac
+          lake build "$root"
+          echo "import $root" > ReplayCheck.lean
+          for k in $keys; do echo "#print axioms $k" >> ReplayCheck.lean; done
+          lake env lean ReplayCheck.lean | tee report.txt
+          ! grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' report.txt
