@@ -78,13 +78,14 @@ The original replay script predates these extensions. Each row below links to a 
 | [bernoulli](../bernoulli/) | 8 | [verification/bernoulli.sh](bernoulli.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52167933067/job/161315954587) |
 | [program](../program/) | 8 | [verification/program.sh](program.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52168806278/job/161318780881) |
 | [universal](../universal/) | 14 | [verification/universal.sh](universal.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52170758082/job/161325103078) |
+| [long](../long/) | 7 | [verification/long.sh](long.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52171303585/job/161326809634) |
 
 To rebuild all extensions in a fresh checkout, run the following from the repository root. Individual scripts can also be run separately.
 
 ```bash
 set -euo pipefail
 sha256sum -c verification/SHA256SUMS --quiet
-for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer direct directions nibble assembly powers tracks unpin links bruhat hamilton descent familycost eight nine enumerate bernoulli program universal; do
+for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer direct directions nibble assembly powers tracks unpin links bruhat hamilton descent familycost eight nine enumerate bernoulli program universal long; do
   bash "verification/$s.sh"
 done
 ```
