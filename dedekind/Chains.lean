@@ -37,7 +37,7 @@ theorem uniform {s t : V n} (h : s.card = t.card) : (hits t).card ≤ (hits s).c
     rw [h, ← hit.mp he (σ i), ← hs]
     simp
   · intro a _ b _ hab
-    ext i
+    apply Equiv.ext; intro i
     simpa using DFunLike.congr_fun hab (σ.symm i)
 
 theorem cover (s : V n) (hs : s.card < n) :
@@ -54,8 +54,8 @@ theorem cover (s : V n) (hs : s.card < n) :
     constructor
     · intro hi
       obtain ⟨j,hj,rfl⟩ := mem_map.mp hi
-      have hj' : j.val < s.card := mem_Iio.mp hj
-      simpa using hj'
+      have hj' : j < r := mem_Iio.mp hj
+      simpa using (show j.val < s.card from hj')
     · intro hi
       exact mem_map.mpr ⟨e i,mem_Iio.mpr hi,e.symm_apply_apply _⟩
   calc
@@ -102,7 +102,7 @@ theorem swap_bound (s t R : V n) (b : Fin n)
       tauto
     subst j
     have hef : e = f := by
-      ext a
+      apply Equiv.ext; intro a
       simpa using DFunLike.congr_fun eq (Equiv.swap i b a)
     subst f
     rfl
