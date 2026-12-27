@@ -57,13 +57,14 @@ The original replay script predates these extensions. Each row below links to a 
 | [slots](../slots/) | 10 | [verification/slots.sh](slots.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52136654346/job/161215731547) |
 | [simultaneous](../simultaneous/) | 19 | [verification/simultaneous.sh](simultaneous.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52139697438/job/161225513667) |
 | [ordered](../ordered/) | 12 | [verification/ordered.sh](ordered.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52141059475/job/161229890265) |
+| [transfer](../transfer/) | 5 | [verification/transfer.sh](transfer.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52141828473/job/161232343538) |
 
 To rebuild all extensions in a fresh checkout, run the following from the repository root. Individual scripts can also be run separately.
 
 ```bash
 set -euo pipefail
 sha256sum -c verification/SHA256SUMS --quiet
-for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered; do
+for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer; do
   bash "verification/$s.sh"
 done
 ```
