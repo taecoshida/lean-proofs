@@ -25,7 +25,7 @@ def IsGoodCover {Y : Type} [TopologicalSpace Y] (U : Fin n → Set Y) : Prop :=
 def stars (X : OnVertices n) (i : Fin n) : Set (points X) := {x | 0 < x.val i}
 
 theorem star_open (X : OnVertices n) (i : Fin n) : IsOpen (stars X i) :=
-  isOpen_lt continuous_const ((continuous_apply i).comp continuous_subtype_val)
+  isOpen_lt continuous_const ((continuous_apply i).comp continuous_subtypeVal)
 
 theorem stars_cover (X : OnVertices n) (x : points X) : ∃ i, x ∈ stars X i := by
   by_contra! h
@@ -52,11 +52,11 @@ theorem bary_mem {X : OnVertices n} {s : Finset (Fin n)} (hs : s.Nonempty)
   refine ⟨fun i => ?_, ?_, s, hF, fun i hi => by simp [bary,hi]⟩
   · unfold bary
     split <;> positivity
-  · simp [bary, ← Finset.sum_filter, hc.ne']
+  · simp [bary, hc.ne']
 
 theorem bary_pos {s : Finset (Fin n)} {i : Fin n} (hi : i ∈ s) : 0 < bary s i := by
   have hc := card_pos.mpr (show s.Nonempty from ⟨i,hi⟩)
-  rw [bary, if_pos hi]
+  simp only [bary, hi, ↓reduceIte]
   positivity
 
 theorem nerve_eq (hn : 1 ≤ n) (X : OnVertices n) : coverNerve (stars X) = X.val := by
@@ -115,7 +115,12 @@ theorem contract_star {X : OnVertices n} {s : Finset (Fin n)} (hs : s.Nonempty)
     apply continuous_pi
     intro i
     unfold mix
-    fun_prop
+    have ht : Continuous (fun p : I × ↥(meetSets (stars X) s) => (p.1:ℝ)) :=
+      continuous_subtypeVal.comp continuous_fst
+    have hx : Continuous (fun p : I × ↥(meetSets (stars X) s) => p.2.val.val i) :=
+      (continuous_apply i).comp
+        (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd))
+    exact ((continuous_const.sub ht).mul hx).add (ht.mul continuous_const)
   · intro x
     apply Subtype.ext
     apply Subtype.ext
