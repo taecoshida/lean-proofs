@@ -56,7 +56,10 @@ theorem count_weights (A : Fam n) :
       ∑ s ∈ A, ∑ _t ∈ nbr A s, weight s := by
     simp only [nbr, sum_filter]
     rw [sum_comm]
-    exact sum_congr rfl (fun i _ => sum_congr rfl fun j _ => by rw [edge_symm j i])
+    refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
+    by_cases h : edge j i
+    · simp [h, (edge_symm j i).mp h]
+    · simp [h, mt (edge_symm i j).mp h]
   simp only [sum_add_distrib]
   rw [sym,two_mul]
   simp

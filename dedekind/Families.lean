@@ -67,8 +67,8 @@ theorem branch {K δ r s d : ℝ} (hδ : 0 < δ) (hd : 0 ≤ d)
   have pay : exp (δ*d) + 1 ≤ exp (δ*d) * exp δ := by
     have h' := mul_le_mul_of_nonneg_left (add_one_le_exp δ) (exp_pos (δ*d)).le
     linarith
-  rw [show K + δ*(s+1) = (K + δ*r) + δ*d + δ by rw [hr]; ring,
-      show K + δ*s = (K + δ*r) + δ*d by rw [hr]; ring, exp_add, exp_add,
+  rw [show K + δ*(s+1) = K + δ*s + δ by ring, exp_add (K + δ*s) δ,
+      show K + δ*s = (K + δ*r) + δ*d by rw [hr]; ring, exp_add (K + δ*r) (δ*d),
       mul_assoc, ← mul_add_one]
   exact mul_le_mul_of_nonneg_left pay (exp_pos _).le
 
@@ -96,7 +96,7 @@ theorem containers (D : ℕ) (δ K : ℝ) (hδ : 0 < δ)
     apply e.trans ((add_le_add a b).trans _)
     have size := shrink_card hs
     have ae := card_erase_add_one hs
-    have d : (D:ℝ) + 1 ≤ (nbr A s).card := by exact_mod_cast hdeg
+    have d : (D:ℝ) + 1 ≤ (nbr A s).card := by exact_mod_cast (show D + 1 ≤ (nbr A s).card from hdeg)
     have g : (A.card:ℝ) = (A.erase s).card + (1:ℝ) := by exact_mod_cast ae.symm
     rw [g]
     refine branch (d := ((nbr A s).card:ℝ)) hδ (by positivity) (le_trans budget ?_) ?_

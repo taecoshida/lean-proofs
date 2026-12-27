@@ -27,9 +27,16 @@ jobs:
           lake exe cache get
           cp ../dedekind/*.lean .
           export LEAN_PATH="$PWD"
-          for f in Chains LowDegree Families Estimate; do
+          for f in Chains LowDegree Families Estimate Asymptotic; do
             if [ -f "$f.lean" ]; then
-              lake env lean -o "$f.olean" "$f.lean" | tee "$f.log"
+              if ! lake env lean -o "$f.olean" "$f.lean" | tee "$f.log"; then
+                grep -h '^import Mathlib' ../dedekind/*.lean | sort -u > Review.lean
+                for m in Chains LowDegree Families Estimate Asymptotic; do
+                  grep -v '^import ' "$m.lean" >> Review.lean
+                done
+                lake env lean Review.lean
+                exit 1
+              fi
               if grep -Eq 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' "$f.log"; then exit 1; fi
             fi
           done
