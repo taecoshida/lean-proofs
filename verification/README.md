@@ -80,13 +80,14 @@ The original replay script predates these extensions. Each row below links to a 
 | [universal](../universal/) | 14 | [verification/universal.sh](universal.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52170758082/job/161325103078) |
 | [long](../long/) | 7 | [verification/long.sh](long.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52171303585/job/161326809634) |
 | [multi](../multi/) | 17 | [verification/multi.sh](multi.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52173498160/job/161333868101) |
+| [panel](../panel/) | 5 | [verification/panel.sh](panel.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52175033476/job/161338876662) |
 
 To rebuild all extensions in a fresh checkout, run the following from the repository root. Individual scripts can also be run separately.
 
 ```bash
 set -euo pipefail
 sha256sum -c verification/SHA256SUMS --quiet
-for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer direct directions nibble assembly powers tracks unpin links bruhat hamilton descent familycost eight nine enumerate bernoulli program universal long multi; do
+for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer direct directions nibble assembly powers tracks unpin links bruhat hamilton descent familycost eight nine enumerate bernoulli program universal long multi panel; do
   bash "verification/$s.sh"
 done
 ```
