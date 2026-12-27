@@ -72,13 +72,14 @@ The original replay script predates these extensions. Each row below links to a 
 | [familycost](../familycost/) | 7 | [verification/familycost.sh](familycost.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52156677338/job/161279853155) |
 | [eight](../eight/) | 5 | [verification/eight.sh](eight.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52157490164/job/161282438122) |
 | [nine](../nine/) | 9 | [verification/nine.sh](nine.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52158237964/job/161284805397) |
+| [enumerate](../enumerate/) | 10 | [verification/enumerate.sh](enumerate.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52159348562/job/161288370244) |
 
 To rebuild all extensions in a fresh checkout, run the following from the repository root. Individual scripts can also be run separately.
 
 ```bash
 set -euo pipefail
 sha256sum -c verification/SHA256SUMS --quiet
-for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer direct directions nibble assembly powers tracks unpin links bruhat hamilton descent familycost eight nine; do
+for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer direct directions nibble assembly powers tracks unpin links bruhat hamilton descent familycost eight nine enumerate; do
   bash "verification/$s.sh"
 done
 ```
