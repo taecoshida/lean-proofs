@@ -129,3 +129,7 @@ Run `bash verification/pins.sh` to rebuild the zero-gap implication and the earl
 ## Separated roots
 
 Run `bash verification/lifting.sh` to rebuild the general lifting bound and the preceding Prouhet–Tarry–Escott results. [Clean build and axiom checks](https://github.com/taecoshida/lean-proofs/actions/runs/52129794557/job/161193691801).
+
+## The Newman threshold
+
+Run `bash verification/newman.sh` for all four parts of Remark 1.9, including both orders of limits, the low-dimensional obstruction and the counting implication. The script isolates two different modules named Uniform. [Clean build and axiom checks](https://github.com/taecoshida/lean-proofs/actions/runs/52130688123/job/161196581832).
