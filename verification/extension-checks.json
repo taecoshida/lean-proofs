@@ -1,0 +1,1985 @@
+{
+  "date": "2026-12-28",
+  "lean": "4.37.1",
+  "description": "Selected transitive axiom reports from the extension builds. Each name is matched to a #print axioms command. Paths identify the file requesting the check. Explicit mathematical hypotheses appear in the Lean statements and must be inspected separately. A successful build does not establish the full paper.",
+  "suites": 34,
+  "modules": 349,
+  "reports": 644,
+  "distinct_names": 644,
+  "jobs": [
+    {
+      "name": "exchange",
+      "modules": 19,
+      "script": "verification/extra.sh",
+      "run_commit": "30ed98b15b94dadadf3b7a1e15494cdeb26354cf",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52118748383/job/161158448210",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "exchange/Entropy.lean": [
+              "VertexCost.entropy"
+            ],
+            "exchange/Family.lean": [
+              "HomotopyTypes.Blocks.Setup.family"
+            ],
+            "exchange/GramBound.lean": [
+              "TorsionBound.index_bound"
+            ],
+            "exchange/Groups.lean": [
+              "HomotopyTypes.Blocks.central_groups"
+            ],
+            "exchange/Lattice.lean": [
+              "TorsionBound.torsion_representatives"
+            ],
+            "exchange/Minima.lean": [
+              "VertexCost.minima",
+              "VertexCost.vertex_lower_aux"
+            ],
+            "exchange/Normalize.lean": [
+              "VertexCost.large_groups",
+              "VertexCost.relative",
+              "VertexCost.rho_formula",
+              "VertexCost.sup_ratio"
+            ],
+            "exchange/Rational.lean": [
+              "HomotopyTypes.rational_acyclic"
+            ],
+            "exchange/RealizationV3.lean": [
+              "HomotopyTypes.Blocks.blocks_v3",
+              "HomotopyTypes.Blocks.exchange_track",
+              "HomotopyTypes.Blocks.realization_v3"
+            ],
+            "exchange/Room.lean": [
+              "VertexCost.capacity"
+            ],
+            "exchange/Shape.lean": [
+              "VertexCost.inverse",
+              "VertexCost.inverse_phi"
+            ],
+            "exchange/Torsion.lean": [
+              "HomotopyTypes.torsion_square",
+              "HomotopyTypes.torsion_upper"
+            ],
+            "exchange/Uniform.lean": [
+              "VertexCost.absolute_upper",
+              "VertexCost.two_sided",
+              "VertexCost.uniform_cost"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "magnitudes",
+      "modules": 15,
+      "script": "verification/magnitudes.sh",
+      "run_commit": "a84489e0d514dceb298452212066c428a067c172",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52120621518/job/161164403236",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "magnitudes/Advance.lean": [
+              "HexMin.Both.step"
+            ],
+            "magnitudes/AllPairs.lean": [
+              "HexMin.reduced_pair",
+              "HexMin.two_magnitudes"
+            ],
+            "magnitudes/Base14.lean": [
+              "HexMin.Base14.seed"
+            ],
+            "magnitudes/Base15.lean": [
+              "HexMin.Base15.seed"
+            ],
+            "magnitudes/Base23.lean": [
+              "HexMin.Base23.seed"
+            ],
+            "magnitudes/Base24.lean": [
+              "HexMin.Base24.seed"
+            ],
+            "magnitudes/CompactPair.lean": [
+              "HexMin.compact_pair"
+            ],
+            "magnitudes/Magnitude.lean": [
+              "HexMin.Duo.result"
+            ],
+            "magnitudes/MinimumSupport.lean": [
+              "GQ.CriticalSupport.support_interval",
+              "GQ.CriticalSupport.support_theta",
+              "HexMin.paper_pair"
+            ],
+            "magnitudes/Pad.lean": [
+              "HexMin.padPair"
+            ],
+            "magnitudes/PairBridge.lean": [
+              "HexMin.circuit_bridge",
+              "HexMin.compact_support"
+            ],
+            "magnitudes/Second.lean": [
+              "HexMin.Start.step"
+            ],
+            "magnitudes/SmallPairs.lean": [
+              "HexMin.Small4.witness"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "obstructions",
+      "modules": 9,
+      "script": "verification/obstructions.sh",
+      "run_commit": "2b6ba68eb0912925bd2240ba2f5e7209c8a6b641",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52121771309/job/161168069367",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "obstructions/AllPrimes.lean": [
+              "PteEleven.eight_minima",
+              "PteEleven.full_divisor",
+              "PteEleven.local_necessity"
+            ],
+            "obstructions/Center.lean": [
+              "PteEleven.no13",
+              "PteEleven.no17",
+              "PteEleven.no19"
+            ],
+            "obstructions/Eleven.lean": [
+              "PteEleven.no11"
+            ],
+            "obstructions/PowerTrace.lean": [
+              "PteEleven.moments"
+            ],
+            "obstructions/ProfileTests.lean": [
+              "PteEleven.check19"
+            ],
+            "obstructions/Residues.lean": [
+              "PteEleven.high_degree",
+              "PteEleven.small_weight"
+            ],
+            "obstructions/WeightCheck.lean": [
+              "PteEleven.reject"
+            ]
+          }
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "by_file": {
+            "obstructions/ShortTables.lean": [
+              "PteEleven.Tables.even19",
+              "PteEleven.Tables.odd19"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "prescribed",
+      "modules": 9,
+      "script": "verification/prescribed.sh",
+      "run_commit": "0886e8d4f28bf1699c988092e0f2bfdc93160a6b",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52122991936/job/161171982829",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "prescribed/AllPlaces.lean": [
+              "PteEleven.all_places"
+            ],
+            "prescribed/Distinct.lean": [
+              "PteEleven.distinct_partner"
+            ],
+            "prescribed/LargeValuations.lean": [
+              "PteEleven.large_lift"
+            ],
+            "prescribed/RealRoots.lean": [
+              "PteEleven.locate"
+            ],
+            "prescribed/Rescale.lean": [
+              "PteEleven.scale_unit"
+            ],
+            "prescribed/Scale.lean": [
+              "PteEleven.of_cert",
+              "PteEleven.scale_cert"
+            ],
+            "prescribed/Simultaneous.lean": [
+              "PteEleven.common_witness",
+              "PteEleven.prescribed_constant",
+              "PteEleven.repetitions_allowed",
+              "PteEleven.sufficiency"
+            ],
+            "prescribed/SmallValuations.lean": [
+              "PteEleven.good2",
+              "PteEleven.good3",
+              "PteEleven.good5",
+              "PteEleven.good7"
+            ],
+            "prescribed/SplitReal.lean": [
+              "PteEleven.real_places"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "fixed",
+      "modules": 19,
+      "script": "verification/fixed.sh",
+      "run_commit": "a01db25fd3026063d84d441429ccc1fa90c172ee",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52124913671/job/161178117068",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "fixed/BlocksRank.lean": [
+              "Pivot.active_card",
+              "Pivot.block_rank"
+            ],
+            "fixed/ChainMatrix.lean": [
+              "HomotopyTypes.matrix_rank"
+            ],
+            "fixed/Coker.lean": [
+              "HomotopyTypes.torsion_coker"
+            ],
+            "fixed/Deletion.lean": [
+              "Pivot.total_loss"
+            ],
+            "fixed/Elementary.lean": [
+              "HomotopyTypes.elementary_bound",
+              "HomotopyTypes.generator_bound",
+              "VertexCost.elementary_minima"
+            ],
+            "fixed/IncidenceLoss.lean": [
+              "HomotopyTypes.boundary_comparison"
+            ],
+            "fixed/MassBounds.lean": [
+              "Pivot.mass_average",
+              "Pivot.mass_lower"
+            ],
+            "fixed/PivotFactors.lean": [
+              "Pivot.const_mass",
+              "Pivot.g_mono"
+            ],
+            "fixed/PivotMass.lean": [
+              "Pivot.mass_rec"
+            ],
+            "fixed/PivotRank.lean": [
+              "Pivot.rank_pivots"
+            ],
+            "fixed/RankChange.lean": [
+              "RankChange.dimension_split"
+            ],
+            "fixed/RankLoss.lean": [
+              "HomotopyTypes.boundary_rank_loss",
+              "RankChange.rank_loss"
+            ],
+            "fixed/RootRank.lean": [
+              "HomotopyTypes.root_rank"
+            ],
+            "fixed/RowBounds.lean": [
+              "Pivot.affine_estimate",
+              "Pivot.row_estimate"
+            ],
+            "fixed/Selection.lean": [
+              "Pivot.choose_rows"
+            ],
+            "fixed/Seven.lean": [
+              "Pivot.seven"
+            ],
+            "fixed/Slow.lean": [
+              "VertexCost.elementary_normalized"
+            ],
+            "fixed/Sparse.lean": [
+              "Pivot.rectangular",
+              "Pivot.sparse_rank"
+            ],
+            "fixed/SparseGeneral.lean": [
+              "Pivot.compare_ranks"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "kalai",
+      "modules": 13,
+      "script": "verification/kalai.sh",
+      "run_commit": "87718f9471ead8c5b16234dfc7adb7ff188ed3e7",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52126359523/job/161182733651",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "kalai/Coordinates.lean": [
+              "Kalai.gram_act"
+            ],
+            "kalai/Fast.lean": [
+              "Kalai.high_order",
+              "Kalai.strict_gap"
+            ],
+            "kalai/GramIdentity.lean": [
+              "Kalai.gram_quad"
+            ],
+            "kalai/KalaiDet.lean": [
+              "Kalai.gram_det",
+              "Kalai.kalai_ordered"
+            ],
+            "kalai/Laplacian.lean": [
+              "Kalai.simplex_laplacian"
+            ],
+            "kalai/LargeGroups.lean": [
+              "Kalai.dense_trees"
+            ],
+            "kalai/LargeTree.lean": [
+              "Kalai.big_tree"
+            ],
+            "kalai/LogDensity.lean": [
+              "Kalai.log_density"
+            ],
+            "kalai/MaximalMinor.lean": [
+              "Kalai.order",
+              "Kalai.present"
+            ],
+            "kalai/MinorSum.lean": [
+              "Kalai.large_minor",
+              "Kalai.ordered_squares"
+            ],
+            "kalai/MinorTree.lean": [
+              "Kalai.minor_tree",
+              "Kalai.tree_acyclic"
+            ],
+            "kalai/NoLimit.lean": [
+              "Kalai.no_limit",
+              "Kalai.separation"
+            ],
+            "kalai/TwoRoots.lean": [
+              "Kalai.det_of_two_roots"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "layers",
+      "modules": 12,
+      "script": "verification/layers.sh",
+      "run_commit": "ee2b582877f7923a81b8076f2706c8f82465836c",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52127973254/job/161187866822",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "layers/AddedFaces.lean": [
+              "Layers.exact_faces",
+              "Layers.push_surj"
+            ],
+            "layers/Cube.lean": [
+              "Layers.cube_distance"
+            ],
+            "layers/CyclicEndpoint.lean": [
+              "Layers.kill_lower"
+            ],
+            "layers/FiniteSupport.lean": [
+              "Layers.genuine"
+            ],
+            "layers/Geodesics.lean": [
+              "Layers.sharp_subpaths",
+              "Layers.walk_faces",
+              "Layers.walking_bound"
+            ],
+            "layers/ModExact.lean": [
+              "Layers.dimension"
+            ],
+            "layers/Necessity.lean": [
+              "Layers.common_bound",
+              "Layers.face_difference",
+              "Layers.necessity"
+            ],
+            "layers/OptimalRemoval.lean": [
+              "Layers.minimal",
+              "Layers.optimal_removal"
+            ],
+            "layers/PowerLayers.lean": [
+              "Layers.width_equiv",
+              "Layers.width_free",
+              "Layers.width_prod"
+            ],
+            "layers/ProfileDistance.lean": [
+              "Layers.attained",
+              "Layers.diameter_lower",
+              "Layers.lower"
+            ],
+            "layers/TreeCube.lean": [
+              "Layers.tree_cube"
+            ],
+            "layers/WidthLoss.lean": [
+              "Layers.loss",
+              "Layers.necessary"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "extrema",
+      "modules": 6,
+      "script": "verification/extrema.sh",
+      "run_commit": "30ad8e3df7aa9236e21b27796cf6e6912bc2961d",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52128650525/job/161190033950",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "extrema/Completion.lean": [
+              "Kalai.completion"
+            ],
+            "extrema/DensityLimit.lean": [
+              "Kalai.lower_density",
+              "Kalai.pointwise"
+            ],
+            "extrema/MaximumTree.lean": [
+              "Kalai.maximum_minor",
+              "Kalai.maximum_tree"
+            ],
+            "extrema/Reduction.lean": [
+              "Kalai.dominates",
+              "Kalai.reduction",
+              "Kalai.torsion_order"
+            ],
+            "extrema/Sandwich.lean": [
+              "Kalai.sandwich",
+              "Kalai.sandwich_sq"
+            ],
+            "extrema/SharpAverage.lean": [
+              "Kalai.one_minor",
+              "Kalai.sharp_average"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "pins",
+      "modules": 5,
+      "script": "verification/pins.sh",
+      "run_commit": "e44005e30a355b6a81a51af8a6fbbb8547d537ae",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52129194378/job/161191789157",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "pins/Percolation.lean": [
+              "PinnedSource.finite_clusters"
+            ],
+            "pins/Permission.lean": [
+              "PinnedSource.finite_permissions",
+              "PinnedSource.permissions_ae"
+            ],
+            "pins/Vanishing.lean": [
+              "PinnedSource.mean_tends_zero",
+              "PinnedSource.measurable_allowed",
+              "PinnedSource.measurable_finite"
+            ],
+            "pins/Variational.lean": [
+              "PinnedSource.energy_nonneg",
+              "PinnedSource.finite_energy",
+              "PinnedSource.test_var"
+            ],
+            "pins/ZeroGap.lean": [
+              "PinnedSource.test_energy",
+              "PinnedSource.trial",
+              "PinnedSource.zero_gap"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "lifting",
+      "modules": 3,
+      "script": "verification/lifting.sh",
+      "run_commit": "41f846f3d62e0f37796486fcc5b866efbcda9236",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52129794557/job/161193691801",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "lifting/LinearLift.lean": [
+              "PteEleven.Lifting.affine_lift",
+              "PteEleven.Lifting.unit_product"
+            ],
+            "lifting/LocalBall.lean": [
+              "PteEleven.Lifting.ball"
+            ],
+            "lifting/SeparatedRoots.lean": [
+              "PteEleven.Lifting.disjoint_balls",
+              "PteEleven.Lifting.eleven",
+              "PteEleven.Lifting.separated_roots"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "newman",
+      "modules": 8,
+      "script": "verification/newman.sh",
+      "run_commit": "f56a312d6e2edf1f809aecf27541a45bff10a5f7",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52130688123/job/161196581832",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "newman/Crossover.lean": [
+              "Newman.corr_strict",
+              "Newman.threshold_iff",
+              "Newman.threshold_window"
+            ],
+            "newman/Iterated.lean": [
+              "Newman.iterated",
+              "Newman.order_interval",
+              "Newman.strict_improvement"
+            ],
+            "newman/LogConsequence.lean": [
+              "Newman.log_consequence"
+            ],
+            "newman/LogWindow.lean": [
+              "Newman.bracket",
+              "Newman.target_window"
+            ],
+            "newman/Reading.lean": [
+              "Newman.base_limit",
+              "Newman.enclose",
+              "Newman.proposal_iff"
+            ],
+            "newman/SmallDimensions.lean": [
+              "Newman.small_failure",
+              "Newman.upperLimit_lower"
+            ],
+            "newman/UniformReading.lean": [
+              "Newman.above",
+              "Newman.allowance_limit",
+              "Newman.at_or_above",
+              "Newman.below",
+              "Newman.fixed_failure",
+              "Newman.varying_failure"
+            ],
+            "newman/VertexFloor.lean": [
+              "Newman.floor_bound",
+              "Newman.simple_failure"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "removal",
+      "modules": 7,
+      "script": "verification/removal.sh",
+      "run_commit": "c0efb103962e7e49f41dc4d10c02f5c677b7960f",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52131602414/job/161199538131",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "removal/CommonPrime.lean": [
+              "Layers.common_prime",
+              "Layers.digit_budget"
+            ],
+            "removal/DirectSummand.lean": [
+              "Layers.construct",
+              "Layers.direct_summand",
+              "Layers.shortest",
+              "Layers.to_trivial"
+            ],
+            "removal/Endpoint.lean": [
+              "Layers.dist_summand",
+              "Layers.distance_left"
+            ],
+            "removal/PairMinimum.lean": [
+              "Layers.pair_bounds",
+              "Layers.pair_fixed",
+              "Layers.pair_uniform"
+            ],
+            "removal/PrimeSlots.lean": [
+              "Layers.combine",
+              "Layers.slots"
+            ],
+            "removal/ReindexTree.lean": [
+              "Layers.reindex",
+              "Layers.sized"
+            ],
+            "removal/TransposeSign.lean": [
+              "Complementary.squared",
+              "Complementary.transpose"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "seven",
+      "modules": 5,
+      "script": "verification/seven.sh",
+      "run_commit": "ab5337d167bb2407525b81a5003e6e069704980c",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52132799837/job/161203365939",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "seven/CheckedMatrices.lean": [
+              "SevenDeck.Case1.visible",
+              "SevenDeck.Case2.visible"
+            ],
+            "seven/MatrixCertificate.lean": [
+              "SevenDeck.readable"
+            ],
+            "seven/SevenResult.lean": [
+              "SevenDeck.explicit_pair",
+              "SevenDeck.layout",
+              "SevenDeck.realizes",
+              "SevenDeck.same_deck",
+              "SevenDeck.two_orders"
+            ],
+            "seven/SubsetPermutation.lean": [
+              "SevenDeck.correspondence"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "projections",
+      "modules": 5,
+      "script": "verification/projections.sh",
+      "run_commit": "060e8ee29e2d1fc4f1fd1a1f51d331c008e66b28",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52133311007/job/161205009778",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "projections/Atoms.lean": [
+              "KSProbe.Proj.three"
+            ],
+            "projections/MatrixColoring.lean": [
+              "KSProbe.Proj.of_group"
+            ],
+            "projections/ProjectionKS.lean": [
+              "KSProbe.Proj.projection_coloring",
+              "KSProbe.Proj.projection_explicit"
+            ],
+            "projections/Reflection.lean": [
+              "KSProbe.Proj.signs"
+            ],
+            "projections/Valuation.lean": [
+              "KSProbe.Proj.additive",
+              "KSProbe.Proj.finite_sum"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "alphabet",
+      "modules": 6,
+      "script": "verification/alphabet.sh",
+      "run_commit": "ffcebda551924aff49041d354eb6dd42cf822dbb",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52134180738/job/161207805215",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "alphabet/AllThresholds.lean": [
+              "GQ.Alphabet.theorem_one"
+            ],
+            "alphabet/MoreSymbols.lean": [
+              "GQ.Alphabet.transfer"
+            ],
+            "alphabet/Present.lean": [
+              "GQ.Alphabet.presented"
+            ],
+            "alphabet/SparseBound.lean": [
+              "GQ.Alphabet.binary_both",
+              "GQ.Alphabet.sparse_bound",
+              "GQ.Alphabet.theorem_nine",
+              "GQ.binary_coker_classification",
+              "GQ.fg_iff_incidence_D16",
+              "GQ.ternary_separation"
+            ],
+            "alphabet/TernaryPhase.lean": [
+              "GQ.Alphabet.ternary_strict"
+            ],
+            "alphabet/TernaryTheta.lean": [
+              "GQ.Alphabet.ternary_theta"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "slots",
+      "modules": 10,
+      "script": "verification/slots.sh",
+      "run_commit": "c6d9554730e7c4751eca2088a17e8b50d806d6af",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52136654346/job/161215731547",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "slots/CyclicWidths.lean": [
+              "SingleSlot.cyclic_width"
+            ],
+            "slots/FromProfile.lean": [
+              "SingleSlot.arrays",
+              "SingleSlot.no_slot"
+            ],
+            "slots/GroupFamily.lean": [
+              "SingleSlot.family_presentation"
+            ],
+            "slots/IndexedFactors.lean": [
+              "SingleSlot.compare",
+              "SingleSlot.indexed"
+            ],
+            "slots/InvariantFactors.lean": [
+              "SingleSlot.invariant_factors"
+            ],
+            "slots/Permanent.lean": [
+              "SingleSlot.base_coker",
+              "SingleSlot.base_independent"
+            ],
+            "slots/SlotGroup.lean": [
+              "SingleSlot.coker",
+              "SingleSlot.independent"
+            ],
+            "slots/SlotSmith.lean": [
+              "SingleSlot.factor",
+              "SingleSlot.smith"
+            ],
+            "slots/Transversal.lean": [
+              "SingleSlot.transversal",
+              "SingleSlot.unfilled"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "simultaneous",
+      "modules": 19,
+      "script": "verification/simultaneous.sh",
+      "run_commit": "6a480bda543992398162a53251b01787b5707456",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52139697438/job/161225513667",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "simultaneous/BooleanPaths.lean": [
+              "SingleSlot.cube",
+              "SingleSlot.path",
+              "SingleSlot.subpaths"
+            ],
+            "simultaneous/ColumnFaces.lean": [
+              "Triangular.column_faces",
+              "Triangular.columns_offset"
+            ],
+            "simultaneous/CommonFaces.lean": [
+              "SingleSlot.realization",
+              "SingleSlot.realization_offset"
+            ],
+            "simultaneous/Cones.lean": [
+              "Triangular.Net.fill"
+            ],
+            "simultaneous/Difference.lean": [
+              "Triangular.difference"
+            ],
+            "simultaneous/Elimination.lean": [
+              "Triangular.Net.homology",
+              "Triangular.Net.tree"
+            ],
+            "simultaneous/Eventual.lean": [
+              "SingleSlot.criterion",
+              "SingleSlot.simultaneous",
+              "SingleSlot.simultaneous_offset"
+            ],
+            "simultaneous/FixedFamily.lean": [
+              "SingleSlot.fixed_family_limit",
+              "SingleSlot.overhead",
+              "SingleSlot.vertex_ratio"
+            ],
+            "simultaneous/Intersection.lean": [
+              "SingleSlot.FamilyFrame.all_counts",
+              "SingleSlot.FamilyFrame.intersection",
+              "SingleSlot.FamilyFrame.rank",
+              "SingleSlot.required"
+            ],
+            "simultaneous/Meet.lean": [
+              "SingleSlot.gap_at",
+              "SingleSlot.meet_group"
+            ],
+            "simultaneous/OptimalFamily.lean": [
+              "SingleSlot.deficit_iff",
+              "SingleSlot.minimal_deficit",
+              "SingleSlot.optimal"
+            ],
+            "simultaneous/OptimalPair.lean": [
+              "SingleSlot.arbitrary_pair",
+              "SingleSlot.exact_distance"
+            ],
+            "simultaneous/Orientation.lean": [
+              "Triangular.orientation"
+            ],
+            "simultaneous/Presented.lean": [
+              "Triangular.computed",
+              "Triangular.is_tree"
+            ],
+            "simultaneous/SlotColumns.lean": [
+              "SingleSlot.chosen_span",
+              "SingleSlot.common_span"
+            ],
+            "simultaneous/Synthesis.lean": [
+              "Triangular.Net.outputs"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "ordered",
+      "modules": 12,
+      "script": "verification/ordered.sh",
+      "run_commit": "91221ef046c602de5f851905b84716ecd52e284d",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52141059475/job/161229890265",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "ordered/Averaging.lean": [
+              "Ordered.factor",
+              "Ordered.telescope"
+            ],
+            "ordered/BinaryLaw.lean": [
+              "Ordered.bernoulli_variance",
+              "Ordered.force_cost"
+            ],
+            "ordered/BoxMoves.lean": [
+              "Ordered.allowed_order",
+              "Ordered.closed_exterior"
+            ],
+            "ordered/Colors.lean": [
+              "Ordered.color_pair",
+              "Ordered.color_variance",
+              "Ordered.lattice_rule"
+            ],
+            "ordered/FiniteBox.lean": [
+              "Ordered.boxed_small",
+              "Ordered.finite_box",
+              "Ordered.poincare"
+            ],
+            "ordered/Forcing.lean": [
+              "Ordered.force_motion",
+              "Ordered.force_region",
+              "Ordered.force_step"
+            ],
+            "ordered/OrderedBound.lean": [
+              "Ordered.ordered",
+              "Ordered.ordered_lattice"
+            ],
+            "ordered/Orthogonality.lean": [
+              "Ordered.cauchy",
+              "Ordered.decompose",
+              "Ordered.failure",
+              "Ordered.same_color"
+            ],
+            "ordered/Pairing.lean": [
+              "Ordered.paired_sum"
+            ],
+            "ordered/ProductLaw.lean": [
+              "Ordered.mass_sum",
+              "Ordered.station"
+            ],
+            "ordered/Radial.lean": [
+              "Ordered.ordering"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "transfer",
+      "modules": 5,
+      "script": "verification/transfer.sh",
+      "run_commit": "6129e1d913fe1c9e816c4fb2d57bf3ed8e828778",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52141828473/job/161232343538",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "transfer/BoxLaw.lean": [
+              "BoxTransfer.average",
+              "BoxTransfer.distribution"
+            ],
+            "transfer/EnergyBound.lean": [
+              "BoxTransfer.all_terms",
+              "BoxTransfer.energy_le"
+            ],
+            "transfer/InfiniteTransfer.lean": [
+              "BoxTransfer.gap_bound",
+              "BoxTransfer.positive_of_boxes",
+              "BoxTransfer.support_bound",
+              "BoxTransfer.transfer"
+            ],
+            "transfer/Restriction.lean": [
+              "BoxTransfer.term_eq",
+              "BoxTransfer.variance_eq"
+            ],
+            "transfer/ShiftPaths.lean": [
+              "BoxTransfer.grants"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "direct",
+      "modules": 15,
+      "script": "verification/direct.sh",
+      "run_commit": "ce12826a5e03aa34ba717b6341e7ff7746833ddb",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52142747859/job/161235277002",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "direct/AddressSigns.lean": [
+              "GQ.Direct.hr_sign",
+              "GQ.Direct.hv_sign",
+              "GQ.Direct.vmeet_flip"
+            ],
+            "direct/DirectGlue.lean": [
+              "GQ.Direct.GlueData.assemble",
+              "GQ.Direct.GlueData.matched"
+            ],
+            "direct/DirectLayer.lean": [
+              "GQ.Direct.layer_circuit",
+              "GQ.Direct.layer_magnitudes"
+            ],
+            "direct/DirectMatch.lean": [
+              "GQ.Direct.separated_layer_circuit"
+            ],
+            "direct/LemmaEight.lean": [
+              "GQ.Direct.direct_growth",
+              "GQ.Direct.direct_lower",
+              "GQ.Direct.direct_realization",
+              "GQ.Direct.lemma_eight"
+            ],
+            "direct/ShortSeparate.lean": [
+              "GQ.Direct.concrete_fsep",
+              "GQ.Direct.concrete_hsep"
+            ],
+            "direct/ShortSpan.lean": [
+              "GQ.Direct.concrete_row_span",
+              "GQ.Direct.concrete_scale",
+              "GQ.Direct.concrete_var_span",
+              "GQ.Direct.concrete_wire_span"
+            ],
+            "direct/ShortValues.lean": [
+              "GQ.Direct.concrete_F_values",
+              "GQ.Direct.concrete_H_values",
+              "GQ.Direct.concrete_attain"
+            ],
+            "direct/SlotOverlap.lean": [
+              "GQ.Direct.concrete_overlap"
+            ],
+            "direct/SlotProbes.lean": [
+              "GQ.Direct.concrete_probe"
+            ],
+            "direct/SlotSigns.lean": [
+              "GQ.Direct.route_match"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "directions",
+      "modules": 10,
+      "script": "verification/directions.sh",
+      "run_commit": "2b71d2a5dfae738812d2d51534e12212cb1b1ced",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52144070444/job/161239492175",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "directions/CanonicalAxis.lean": [
+              "KSProbe.Axes.unique_axis"
+            ],
+            "directions/CosetDistance.lean": [
+              "KSProbe.Axes.bad_midpoint",
+              "KSProbe.Axes.distance",
+              "KSProbe.Axes.distance_old"
+            ],
+            "directions/Dictionary.lean": [
+              "KSProbe.Axes.bijection",
+              "KSProbe.Axes.commute"
+            ],
+            "directions/HalfTurns.lean": [
+              "KSProbe.Axes.axis_turn",
+              "KSProbe.Axes.fixed"
+            ],
+            "directions/IntegralDirections.lean": [
+              "KSProbe.Axes.exponent",
+              "KSProbe.Axes.integer_directions",
+              "KSProbe.Axes.norm_divides"
+            ],
+            "directions/KleinAxes.lean": [
+              "KSProbe.Axes.three_axes",
+              "KSProbe.Axes.triple_injective"
+            ],
+            "directions/KleinTriples.lean": [
+              "KSProbe.Axes.triple_equiv",
+              "KSProbe.Axes.triple_membership"
+            ],
+            "directions/OrthogonalColor.lean": [
+              "KSProbe.Axes.characterization",
+              "KSProbe.Axes.cross_closed",
+              "KSProbe.Axes.pair_rule"
+            ],
+            "directions/PrimitiveVector.lean": [
+              "KSProbe.Axes.bezout",
+              "KSProbe.Axes.integral_axis"
+            ],
+            "directions/SixNorm.lean": [
+              "KSProbe.Axes.norm_unit",
+              "KSProbe.Axes.recover"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "nibble",
+      "modules": 16,
+      "script": "verification/nibble.sh",
+      "run_commit": "96b9a9d247eb2972070e7351d802b037cb2ec0b6",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52146071372/job/161245884513",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "nibble/BlockWeights.lean": [
+              "Nibble.Blocks.packing",
+              "Nibble.Blocks.total"
+            ],
+            "nibble/Blocks.lean": [
+              "Nibble.Blocks.codegree",
+              "Nibble.Blocks.degree"
+            ],
+            "nibble/CollisionBound.lean": [
+              "Nibble.Packing.weighted"
+            ],
+            "nibble/DisjointMarks.lean": [
+              "Nibble.Packing.join"
+            ],
+            "nibble/EventMass.lean": [
+              "Nibble.Packing.bounds"
+            ],
+            "nibble/LoadError.lean": [
+              "Nibble.Packing.variance"
+            ],
+            "nibble/OneRound.lean": [
+              "Nibble.Packing.gain"
+            ],
+            "nibble/PoissonMarks.lean": [
+              "Nibble.choose_mean",
+              "Nibble.mean_clear"
+            ],
+            "nibble/Rodl.lean": [
+              "Nibble.Blocks.rodl"
+            ],
+            "nibble/RoundBounds.lean": [
+              "Nibble.Packing.rounds",
+              "Nibble.cutoff_pos"
+            ],
+            "nibble/Rounding.lean": [
+              "Nibble.rounding"
+            ],
+            "nibble/SecondMoment.lean": [
+              "Nibble.Packing.second"
+            ],
+            "nibble/Survival.lean": [
+              "Nibble.Packing.joint"
+            ],
+            "nibble/Trim.lean": [
+              "Nibble.Packing.step",
+              "Nibble.trim_cost"
+            ],
+            "nibble/TrimMean.lean": [
+              "Nibble.Packing.retained"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "assembly",
+      "modules": 4,
+      "script": "verification/assembly.sh",
+      "run_commit": "9b5c019f6e069a9a4a37a4877a6e816abf2c6799",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52146574022/job/161247509795",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "assembly/BlockMinor.lean": [
+              "Assembly.layout",
+              "Assembly.power_det",
+              "Assembly.replicate"
+            ],
+            "assembly/CopyEntries.lean": [
+              "Assembly.diagonal",
+              "Assembly.supported"
+            ],
+            "assembly/CopyRows.lean": [
+              "Assembly.place_inj"
+            ],
+            "assembly/PackedDensity.lean": [
+              "Assembly.packing_limits_a"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "powers",
+      "modules": 14,
+      "script": "verification/powers.sh",
+      "run_commit": "748475c1e889829eeee465c04423c8df96163714",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52147766380/job/161251337958",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "powers/BlockSums.lean": [
+              "PowerPack.independent_sum"
+            ],
+            "powers/CostModel.lean": [
+              "PowerPack.at_cost",
+              "PowerPack.cost_le",
+              "PowerPack.from_faces"
+            ],
+            "powers/GroupPowers.lean": [
+              "PowerPack.glue",
+              "PowerPack.many"
+            ],
+            "powers/MixedBlocks.lean": [
+              "PowerPack.loc_inj"
+            ],
+            "powers/PowerLimit.lean": [
+              "PowerPack.packing_limits_b"
+            ],
+            "powers/PowerLower.lean": [
+              "PowerPack.lower",
+              "PowerPack.near"
+            ],
+            "powers/PowerRates.lean": [
+              "PowerPack.bounds"
+            ],
+            "powers/PowerRoom.lean": [
+              "PowerPack.enough"
+            ],
+            "powers/PowerSeparation.lean": [
+              "PowerPack.separated_limits"
+            ],
+            "powers/ProductCoker.lean": [
+              "PowerPack.product_coker",
+              "PowerPack.tors_pi"
+            ],
+            "powers/Remainders.lean": [
+              "PowerPack.append",
+              "PowerPack.power_bound"
+            ],
+            "powers/RootCoker.lean": [
+              "PowerPack.full_eq",
+              "PowerPack.tor_eq"
+            ],
+            "powers/ShapeCoker.lean": [
+              "PowerPack.quotient_eq",
+              "PowerPack.rational"
+            ],
+            "powers/TreeColumns.lean": [
+              "PowerPack.independent"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "tracks",
+      "modules": 7,
+      "script": "verification/tracks.sh",
+      "run_commit": "698ea32ac033a2121a3178e0867df6af6d002313",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52148497835/job/161253675651",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "tracks/Avoidance.lean": [
+              "Registers.avoid_dense",
+              "Registers.avoid_sparse",
+              "Registers.shift_two"
+            ],
+            "tracks/ProgramSpace.lean": [
+              "Registers.positive",
+              "Registers.program_space"
+            ],
+            "tracks/SpaceEstimates.lean": [
+              "Registers.dense",
+              "Registers.sparse"
+            ],
+            "tracks/TrackInputs.lean": [
+              "Registers.prime"
+            ],
+            "tracks/UniformTrack.lean": [
+              "Registers.capacity",
+              "Registers.uniform"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "unpin",
+      "modules": 11,
+      "script": "verification/unpin.sh",
+      "run_commit": "8a91abb398cff9102ead745b66cd7973e2e358ad",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52149887704/job/161258101242",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "unpin/BillBound.lean": [
+              "Unpin.bill_bound",
+              "Unpin.congestion"
+            ],
+            "unpin/CompareRules.lean": [
+              "Unpin.compare_rules",
+              "Unpin.compare_site"
+            ],
+            "unpin/ConnectedMoves.lean": [
+              "Unpin.connection",
+              "Unpin.quiet"
+            ],
+            "unpin/Entrance.lean": [
+              "Unpin.first_entrance",
+              "Unpin.grant_of_touch"
+            ],
+            "unpin/GapTests.lean": [
+              "Unpin.certified_box",
+              "Unpin.gap_of_tests",
+              "Unpin.rate_pos",
+              "Unpin.uniform_gap"
+            ],
+            "unpin/LocalTests.lean": [
+              "Unpin.full_cost",
+              "Unpin.ordered_cost",
+              "Unpin.pinned_cost"
+            ],
+            "unpin/OpenSet.lean": [
+              "Unpin.opened_cost",
+              "Unpin.weighted"
+            ],
+            "unpin/Prefix.lean": [
+              "Unpin.restricted_energy"
+            ],
+            "unpin/PrefixCost.lean": [
+              "Unpin.motion",
+              "Unpin.unpin"
+            ],
+            "unpin/ProjectionLaw.lean": [
+              "Unpin.marginal_energy",
+              "Unpin.marginal_var",
+              "Unpin.test_box"
+            ],
+            "unpin/WalkCost.lean": [
+              "Unpin.accessible",
+              "Unpin.to_full"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "links",
+      "modules": 16,
+      "script": "verification/links.sh",
+      "run_commit": "8b99843e61e742f832a20ddb7e8119499c261952",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52151044959/job/161261793396",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "links/Clamp.lean": [
+              "Links.earlier",
+              "Links.side"
+            ],
+            "links/Clipped.lean": [
+              "Links.clipped"
+            ],
+            "links/CubeIndex.lean": [
+              "Links.capacity",
+              "Links.overlap"
+            ],
+            "links/FirstFailure.lean": [
+              "Links.parts",
+              "Links.support"
+            ],
+            "links/LargeComponent.lean": [
+              "Links.large_clip"
+            ],
+            "links/LinkProbability.lean": [
+              "Links.prob_mark",
+              "Links.union_bound"
+            ],
+            "links/LocalUniqueness.lean": [
+              "Links.links_of_S1",
+              "Links.local_uniqueness_gap",
+              "Links.pinned_source"
+            ],
+            "links/OrdinaryGap.lean": [
+              "Links.boxes",
+              "Links.gap_from_links",
+              "Links.radial_tests"
+            ],
+            "links/OrdinaryLink.lean": [
+              "Links.budget_sum",
+              "Links.linksAt_local"
+            ],
+            "links/PolynomialTail.lean": [
+              "Links.fit",
+              "Links.polynomial"
+            ],
+            "links/RadialChain.lean": [
+              "Links.chain",
+              "Links.enter"
+            ],
+            "links/RadialIndex.lean": [
+              "Links.early",
+              "Links.ranked"
+            ],
+            "links/Selection.lean": [
+              "Links.combine"
+            ],
+            "links/ShellRead.lean": [
+              "Links.earlier_test",
+              "Links.ordinary_test"
+            ],
+            "links/SourceReach.lean": [
+              "Links.preserved",
+              "Links.start_open"
+            ],
+            "links/TwoEvents.lean": [
+              "Links.rare"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "bruhat",
+      "modules": 22,
+      "script": "verification/bruhat.sh",
+      "run_commit": "1f5dc2be03e20758c4e7e418dd750e8f02e9223c",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52154382424/job/161272543319",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "bruhat/BruhatTree.lean": [
+              "KSProbe.BT.lattice_tree",
+              "KSProbe.BT.sphere_distance"
+            ],
+            "bruhat/Centralizer.lean": [
+              "KSProbe.BT.central"
+            ],
+            "bruhat/FieldClasses.lean": [
+              "KSProbe.BT.field_action",
+              "KSProbe.BT.field_class",
+              "KSProbe.BT.index_transfer"
+            ],
+            "bruhat/FieldLattices.lean": [
+              "KSProbe.BT.frame_of_full",
+              "KSProbe.BT.full_frame",
+              "KSProbe.BT.integral_rep"
+            ],
+            "bruhat/Frames.lean": [
+              "KSProbe.BT.coset",
+              "KSProbe.BT.proportional",
+              "KSProbe.BT.stabilizer"
+            ],
+            "bruhat/Homothetic.lean": [
+              "KSProbe.BT.full_model",
+              "KSProbe.BT.model_lattice"
+            ],
+            "bruhat/IndexFormula.lean": [
+              "KSProbe.BT.index_formula"
+            ],
+            "bruhat/IntegralLifts.lean": [
+              "KSProbe.BT.D_lift",
+              "KSProbe.BT.all_lift",
+              "KSProbe.BT.octa_lift"
+            ],
+            "bruhat/IntegralTest.lean": [
+              "KSProbe.BT.unit_integral"
+            ],
+            "bruhat/Intermediate.lean": [
+              "KSProbe.BT.adjacent_factor"
+            ],
+            "bruhat/Intertwine.lean": [
+              "KSProbe.BT.compose"
+            ],
+            "bruhat/LatticeBridge.lean": [
+              "KSProbe.BT.all_classes",
+              "KSProbe.BT.edges",
+              "KSProbe.BT.same_class"
+            ],
+            "bruhat/LatticeClass.lean": [
+              "KSProbe.BT.homothety",
+              "KSProbe.BT.vertex_eq"
+            ],
+            "bruhat/LatticeGraph.lean": [
+              "KSProbe.BT.four",
+              "KSProbe.BT.neighbor_iff"
+            ],
+            "bruhat/Midpoints.lean": [
+              "KSProbe.BT.midpoint_inj",
+              "KSProbe.BT.midpoint_surj"
+            ],
+            "bruhat/ModThree.lean": [
+              "KSProbe.BT.divisible",
+              "KSProbe.BT.rank_one"
+            ],
+            "bruhat/Neighbors.lean": [
+              "KSProbe.BT.first_factor",
+              "KSProbe.BT.generate"
+            ],
+            "bruhat/OldVertices.lean": [
+              "KSProbe.BT.act_mk",
+              "KSProbe.BT.injective",
+              "KSProbe.BT.onto"
+            ],
+            "bruhat/Rotor.lean": [
+              "KSProbe.BT.rotation"
+            ],
+            "bruhat/ThreeAdic.lean": [
+              "KSProbe.BT.pure_det",
+              "KSProbe.BT.root"
+            ],
+            "bruhat/ThreeCosets.lean": [
+              "KSProbe.BT.step_index"
+            ],
+            "bruhat/TreeComparison.lean": [
+              "KSProbe.BT.bruhat_tits",
+              "KSProbe.BT.subdivisionAction",
+              "KSProbe.BT.subdivision_tree"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "hamilton",
+      "modules": 7,
+      "script": "verification/hamilton.sh",
+      "run_commit": "0176b94a88149a61e05262638e5d82cebe4a7ab9",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52154742681/job/161273693824",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "hamilton/IntegralRepresentative.lean": [
+              "KSProbe.BT.integral_lift",
+              "KSProbe.BT.pgl_clear"
+            ],
+            "hamilton/ProjectiveComparison.lean": [
+              "KSProbe.BT.acts_on_lattices",
+              "KSProbe.BT.quaternion_comparison"
+            ],
+            "hamilton/QuaternionBasis.lean": [
+              "KSProbe.BT.isotropic",
+              "KSProbe.BT.pure_basis",
+              "KSProbe.BT.quaternion_basis"
+            ],
+            "hamilton/QuaternionLift.lean": [
+              "KSProbe.BT.half_turn",
+              "KSProbe.BT.lift_exists",
+              "KSProbe.BT.lift_unique"
+            ],
+            "hamilton/QuaternionMatrix.lean": [
+              "KSProbe.BT.adjoint",
+              "KSProbe.BT.formula",
+              "KSProbe.BT.integer_vec",
+              "KSProbe.BT.norm_det"
+            ],
+            "hamilton/RationalAction.lean": [
+              "KSProbe.BT.pg_equal",
+              "KSProbe.BT.pg_lift",
+              "KSProbe.BT.rho"
+            ],
+            "hamilton/TwoTurns.lean": [
+              "KSProbe.BT.two_turns"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "descent",
+      "modules": 9,
+      "script": "verification/descent.sh",
+      "run_commit": "2af1955e8de8788d452b1d0497e96965ab252e60",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52155636036/job/161276539287",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "descent/AnotherColoring.lean": [
+              "KSProbe.BT.Independent.coloring_by_lattices",
+              "KSProbe.BT.Independent.via_lattices"
+            ],
+            "descent/CosetDescent.lean": [
+              "KSProbe.BT.Independent.coset_is_tree"
+            ],
+            "descent/DeterminantDepth.lean": [
+              "KSProbe.BT.Independent.depth_primitive",
+              "KSProbe.BT.Independent.normalized"
+            ],
+            "descent/FlagUniqueness.lean": [
+              "KSProbe.BT.Independent.mid_sum",
+              "KSProbe.BT.Independent.one_mid"
+            ],
+            "descent/FreshCosets.lean": [
+              "KSProbe.BT.Independent.coset",
+              "KSProbe.BT.Independent.unit_integral"
+            ],
+            "descent/FreshVertices.lean": [
+              "KSProbe.BT.Independent.lattice_is_tree",
+              "KSProbe.BT.Independent.neighbor_iff",
+              "KSProbe.BT.Independent.phi"
+            ],
+            "descent/LatticeDescent.lean": [
+              "KSProbe.BT.Independent.by_lattices"
+            ],
+            "descent/LocalPredecessor.lean": [
+              "KSProbe.BT.Independent.next_iff",
+              "KSProbe.BT.Independent.prev"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "familycost",
+      "modules": 7,
+      "script": "verification/familycost.sh",
+      "run_commit": "0f9a2eb63f22afe167e988edab4a1f5bdadda9ab",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52156677338/job/161279853155",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "familycost/CostFloor.lean": [
+              "SingleSlot.Quantitative.diameter_size",
+              "SingleSlot.Quantitative.fixed_lower",
+              "SingleSlot.Quantitative.lower",
+              "SingleSlot.Quantitative.profile_size"
+            ],
+            "familycost/CostReduction.lean": [
+              "SingleSlot.Quantitative.order_bounds",
+              "SingleSlot.Quantitative.price_bound",
+              "SingleSlot.Quantitative.uniform"
+            ],
+            "familycost/FixedPair.lean": [
+              "SingleSlot.Quantitative.fixed_pair"
+            ],
+            "familycost/Inflate.lean": [
+              "SingleSlot.Quantitative.allowance_limit",
+              "SingleSlot.Quantitative.fit"
+            ],
+            "familycost/ProductFamilies.lean": [
+              "SingleSlot.Quantitative.bounds",
+              "SingleSlot.Quantitative.common_profile",
+              "SingleSlot.Quantitative.realize_deletions",
+              "SingleSlot.Quantitative.uniform_deletions"
+            ],
+            "familycost/TrackReduction.lean": [
+              "SingleSlot.Quantitative.fixed_criterion",
+              "SingleSlot.Quantitative.fixed_deficit",
+              "SingleSlot.Quantitative.from_tracks",
+              "SingleSlot.Quantitative.max_budget"
+            ],
+            "familycost/VaryingSlots.lean": [
+              "SingleSlot.Quantitative.lost"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "eight",
+      "modules": 5,
+      "script": "verification/eight.sh",
+      "run_commit": "b2b4ef42f5cec908765e8076313551fb3c2dcaa0",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52157490164/job/161282438122",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "eight/EightCards.lean": [
+              "EightDeck.To2.correspondence",
+              "EightDeck.To3.correspondence",
+              "EightDeck.To4.correspondence"
+            ],
+            "eight/EightChecks.lean": [
+              "EightDeck.Case1.visible",
+              "EightDeck.Case2.visible",
+              "EightDeck.Case3.visible",
+              "EightDeck.Case4.visible"
+            ],
+            "eight/EightMatrix.lean": [
+              "EightDeck.readable"
+            ],
+            "eight/EightResult.lean": [
+              "EightDeck.based",
+              "EightDeck.chain",
+              "EightDeck.explicit_family",
+              "EightDeck.four_orders",
+              "EightDeck.layout",
+              "EightDeck.realizes"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "nine",
+      "modules": 9,
+      "script": "verification/nine.sh",
+      "run_commit": "dcb0861ecdc6ae7e956b4d0aa2a70f2b1e143fcf",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52158237964/job/161284805397",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "nine/Labels.lean": [
+              "OB.face_test",
+              "OB.labelled",
+              "OB.recover"
+            ],
+            "nine/NineCards.lean": [
+              "NineDeck.To2.correspondence"
+            ],
+            "nine/NineChecks.lean": [
+              "NineDeck.Case1.visible",
+              "NineDeck.Case2.col_ok",
+              "NineDeck.Case2.cover",
+              "NineDeck.Case2.inv_ok"
+            ],
+            "nine/NineMatrix.lean": [
+              "NineDeck.readable"
+            ],
+            "nine/NineResult.lean": [
+              "NineDeck.cyclic",
+              "NineDeck.elementary",
+              "NineDeck.equal_order",
+              "NineDeck.fixed_order_exchange",
+              "NineDeck.nonisomorphic",
+              "NineDeck.same_deck"
+            ],
+            "nine/OrderTypes.lean": [
+              "OB.OrderTypes.distinguish",
+              "OB.OrderTypes.from_layout",
+              "OB.OrderTypes.kills",
+              "OB.OrderTypes.mono",
+              "OB.OrderTypes.same_order",
+              "OB.OrderTypes.size"
+            ],
+            "nine/Replacement.lean": [
+              "NineDeck.different",
+              "NineDeck.distinct_types",
+              "NineDeck.labelled_difference",
+              "NineDeck.one_exchange"
+            ],
+            "nine/TwoColumns.lean": [
+              "NineDeck.Case2.visible",
+              "NineDeck.pairReadable"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "enumerate",
+      "modules": 10,
+      "script": "verification/enumerate.sh",
+      "run_commit": "286739d92935e3bf2d0d30129ee1d361d6d31143",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52159348562/job/161288370244",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [],
+          "by_file": {
+            "enumerate/FiniteSearch.lean": [
+              "KSProbe.Search.earliest",
+              "KSProbe.Search.first_ok"
+            ]
+          }
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "enumerate/CosetLists.lean": [
+              "KSProbe.Search.lengths",
+              "KSProbe.Search.listing_exists",
+              "KSProbe.Search.orbits"
+            ],
+            "enumerate/CosetRules.lean": [
+              "KSProbe.Search.common_fixed",
+              "KSProbe.Search.direction_coloring",
+              "KSProbe.Search.enumerated",
+              "KSProbe.Search.one_fixed",
+              "KSProbe.Search.rules"
+            ],
+            "enumerate/FirstSuccess.lean": [
+              "KSProbe.T1Statement"
+            ]
+          }
+        },
+        {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "enumerate/FiniteSearch.lean": [
+              "KSProbe.Search.complete",
+              "KSProbe.Search.pick_ok"
+            ],
+            "enumerate/FirstColor.lean": [
+              "KSProbe.Search.Frame.agree",
+              "KSProbe.Search.Frame.main"
+            ],
+            "enumerate/FirstFixed.lean": [
+              "KSProbe.Search.global",
+              "KSProbe.Search.read_eq"
+            ],
+            "enumerate/FirstSuccess.lean": [
+              "KSProbe.Search.first_assignment"
+            ],
+            "enumerate/FirstTable.lean": [
+              "KSProbe.Search.Orbits.tableAt",
+              "KSProbe.Search.translate"
+            ],
+            "enumerate/GlueRules.lean": [
+              "KSProbe.Search.Rules.frame",
+              "KSProbe.Search.Rules.glue"
+            ],
+            "enumerate/LocalSearch.lean": [
+              "KSProbe.Search.next_ok",
+              "KSProbe.Search.start_ok"
+            ]
+          }
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "by_file": {
+            "enumerate/FirstSuccess.lean": [
+              "KSProbe.Search.prefix_rejected"
+            ],
+            "enumerate/FirstTable.lean": [
+              "KSProbe.Search.Orbits.pred_ok"
+            ],
+            "enumerate/GlueRules.lean": [
+              "KSProbe.Search.Rules.up_ok"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "proofs_commit": "70400ade666bde51f07fe6ea0234992dda361510"
+}

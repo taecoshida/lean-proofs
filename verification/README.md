@@ -35,6 +35,8 @@ The original manuscripts are preserved in the [versioned archive](https://github
 
 ## Additional proofs across the nine preprints
 
+[Download the extension checks](extension-checks.json) to look up the declarations, the files requesting the checks, the axioms reported by Lean, the exact build commits and the jobs below. The 34 suites cover 349 Lean files. The index lists 644 distinct names, including definitions and auxiliary results. Axiom reports do not show mathematical premises. See the [scope table](../README.md#hexagon) for the remaining hypotheses.
+
 The original replay script predates these extensions. Each row below links to a clean build of the indicated extension and its dependencies. The final column links to the build record on the verification branch. Only the proof sources, documentation and local replay scripts are included here.
 
 | Directory | Lean files | Script | Clean build |
