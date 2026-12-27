@@ -62,13 +62,14 @@ The original replay script predates these extensions. Each row below links to a 
 | [directions](../directions/) | 10 | [verification/directions.sh](directions.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52144070444/job/161239492175) |
 | [nibble](../nibble/) | 16 | [verification/nibble.sh](nibble.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52146071372/job/161245884513) |
 | [assembly](../assembly/) | 4 | [verification/assembly.sh](assembly.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52146574022/job/161247509795) |
+| [powers](../powers/) | 14 | [verification/powers.sh](powers.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52147766380/job/161251337958) |
 
 To rebuild all extensions in a fresh checkout, run the following from the repository root. Individual scripts can also be run separately.
 
 ```bash
 set -euo pipefail
 sha256sum -c verification/SHA256SUMS --quiet
-for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer direct directions nibble assembly; do
+for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer direct directions nibble assembly powers; do
   bash "verification/$s.sh"
 done
 ```
