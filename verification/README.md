@@ -33,6 +33,39 @@ The [recorded checks](checks.json) list the selected declarations and their tran
 
 The original manuscripts are preserved in the [versioned archive](https://github.com/taecoshida/mathematical-discoveries/tree/d41465a411821a388967da50e4f039fb5c3ae4da/hexagon). Source and PDF integrity are tested separately there.
 
+## Additional proofs across the nine preprints
+
+The original replay script predates these extensions. Each row below links to a clean build of the indicated extension and its dependencies. The final column links to the build record on the verification branch. Only the proof sources, documentation and local replay scripts are included here.
+
+| Directory | Lean files | Script | Clean build |
+|---|---:|---|---|
+| [exchange](../exchange/) | 19 | [verification/extra.sh](extra.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52118748383/job/161158448210) |
+| [magnitudes](../magnitudes/) | 15 | [verification/magnitudes.sh](magnitudes.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52120621518/job/161164403236) |
+| [obstructions](../obstructions/) | 9 | [verification/obstructions.sh](obstructions.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52121771309/job/161168069367) |
+| [prescribed](../prescribed/) | 9 | [verification/prescribed.sh](prescribed.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52122991936/job/161171982829) |
+| [fixed](../fixed/) | 19 | [verification/fixed.sh](fixed.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52124913671/job/161178117068) |
+| [kalai](../kalai/) | 13 | [verification/kalai.sh](kalai.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52126359523/job/161182733651) |
+| [layers](../layers/) | 12 | [verification/layers.sh](layers.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52127973254/job/161187866822) |
+| [extrema](../extrema/) | 6 | [verification/extrema.sh](extrema.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52128650525/job/161190033950) |
+| [pins](../pins/) | 5 | [verification/pins.sh](pins.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52129194378/job/161191789157) |
+| [lifting](../lifting/) | 3 | [verification/lifting.sh](lifting.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52129794557/job/161193691801) |
+| [newman](../newman/) | 8 | [verification/newman.sh](newman.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52130688123/job/161196581832) |
+| [removal](../removal/) | 7 | [verification/removal.sh](removal.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52131602414/job/161199538131) |
+| [seven](../seven/) | 5 | [verification/seven.sh](seven.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52132799837/job/161203365939) |
+| [projections](../projections/) | 5 | [verification/projections.sh](projections.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52133311007/job/161205009778) |
+| [alphabet](../alphabet/) | 6 | [verification/alphabet.sh](alphabet.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52134180738/job/161207805215) |
+| [slots](../slots/) | 10 | [verification/slots.sh](slots.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52136654346/job/161215731547) |
+
+To rebuild all extensions in a fresh checkout, run the following from the repository root. Individual scripts can also be run separately.
+
+```bash
+set -euo pipefail
+sha256sum -c verification/SHA256SUMS --quiet
+for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots; do
+  bash "verification/$s.sh"
+done
+```
+
 ## Replaying Theorem T from an empty kernel environment
 
 [Source snapshot](https://github.com/taecoshida/lean-proofs/tree/f92f904a4579bab13044c6495d18a524d35adf85) · [Theorem 1.1](../singular/Statement.lean) · [Original comparison](../singular/HomologyComparison.lean)
