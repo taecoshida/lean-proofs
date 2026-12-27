@@ -1,0 +1,4 @@
+name = "HexMin"
+defaultTargets = ["HexMin"]
+[[lean_lib]]
+name = "HexMin"
