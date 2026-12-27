@@ -11,7 +11,7 @@ The first command includes Theorem 1.1 and the new standalone profile, gap and l
 
 | Suite | Proof input | Checks |
 |---|---|---|
-| topology | [homotopy-types](../homotopy-types/) and [supplements](../supplements/), [Dedekind bound](../dedekind/), [counting](../connection/) | Build Solution, then compile the extra declarations and query their axioms |
+| topology | [homotopy-types](../homotopy-types/) and [supplements](../supplements/), [Dedekind bound](../dedekind/), [counting](../connection/), [integral comparison and Theorem 1.1](../comparison/) | Build Solution, then compile the extra declarations and query their axioms |
 | kronecker | [kronecker-height](../kronecker-height/) | Both main statements |
 | pte | [pte-eleven](../pte-eleven/) and [local-minima](../local-minima/) | Minima, integer divisibility and additional witnesses |
 | ks | [kochen-specker-s3-6](../kochen-specker-s3-6/) | R2 checks and the two versions of the main statement |
@@ -22,6 +22,8 @@ The first command includes Theorem 1.1 and the new standalone profile, gap and l
 
 The [eight-suite run](https://github.com/taecoshida/lean-proofs/actions/runs/52106074551) used the first version of the replay script. The [extended topology rerun](https://github.com/taecoshida/lean-proofs/actions/runs/52107373497) also checks the Dedekind estimate and its application. The [open-star run](https://github.com/taecoshida/lean-proofs/actions/runs/52108460531) adds the geometry of intersections and their acyclicity.
 
-The [recorded checks](checks.json) list the selected declarations and their transitive axiom reports from the successful project builds. A hypothesis quantified in a theorem statement does not appear in `#print axioms`. For example, inspect `Comparison`, `NerveComparison`, `VPlan` and `UPlan` in the sources. The [scope table](../README.md#hexagon) identifies open work. Challenge files are separate statement templates. The checks use the proof implementations.
+The [unconditional Theorem T run](https://github.com/taecoshida/lean-proofs/actions/runs/52111533762/job/161135452124) rebuilt the realization, counting, comparison and final theorem from source. Its verification branch uses the name `verification/counting.sh` for this version of the replay script. The final declaration is `VertexCounting.theorem_T`.
+
+The [recorded checks](checks.json) list the selected declarations and their transitive axiom reports from the successful project builds. A hypothesis quantified in a theorem statement does not appear in `#print axioms`. The separate conditional reductions use `Comparison` or `NerveComparison`. The final Theorem 1.1 does not use either input. For the deck project inspect `VPlan` and `UPlan`. The [scope table](../README.md#hexagon) identifies open work. Challenge files are separate statement templates. The checks use the proof implementations.
 
 The original manuscripts are preserved in the [versioned archive](https://github.com/taecoshida/mathematical-discoveries/tree/d41465a411821a388967da50e4f039fb5c3ae4da/hexagon). Source and PDF integrity are tested separately there.

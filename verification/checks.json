@@ -1344,6 +1344,88 @@
           ]
         }
       ]
+    },
+    {
+      "name": "unconditional-theorem-T",
+      "run_commit": "d3c1a275ed8e04b8ed0a9d912f7da412cdbb0693",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52111533762/job/161135452124",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "declarations": [
+            "BooleanChains.central_layer",
+            "BooleanChains.containers",
+            "BooleanChains.cover",
+            "BooleanChains.finite_estimate",
+            "BooleanChains.kleitman",
+            "BooleanChains.low_degree",
+            "BooleanChains.pair_bound",
+            "FaceExchange.common_iff",
+            "FaceExchange.geodesic",
+            "FaceExchange.interlace",
+            "PinnedSource.comparison",
+            "PinnedSource.error_bound",
+            "PinnedSource.palette_size",
+            "PinnedSource.separate",
+            "RankGap.pivot_values",
+            "RankGap.separation",
+            "RankGap.seven_rows",
+            "SimplicialRealization.finite_abelian_groups_fixed_dimension",
+            "SimplicialRealization.many_homology_groups",
+            "SimplicialRealization.realization_all_dimensions",
+            "SimplicialRealization.realization_many_blocks",
+            "VChain.Frame.Carrier.equal",
+            "VChain.Frame.Carrier.homotopy",
+            "VChain.Frame.Carrier.lift",
+            "VChain.cone_fills",
+            "VChain.contract_fine",
+            "VChain.del_del",
+            "VChain.push_map",
+            "VChain.simplex_fills",
+            "VChain.simplex_hom",
+            "VChain.time_maps",
+            "VertexCounting.acyclic_stars",
+            "VertexCounting.bits_lower",
+            "VertexCounting.bounds",
+            "VertexCounting.capacity_limit",
+            "VertexCounting.central_log",
+            "VertexCounting.central_sq",
+            "VertexCounting.comparison_of_nerve",
+            "VertexCounting.count_lower",
+            "VertexCounting.dedekind_limit",
+            "VertexCounting.double_log",
+            "VertexCounting.finer_injective",
+            "VertexCounting.finite_lower",
+            "VertexCounting.good_scale",
+            "VertexCounting.good_stars",
+            "VertexCounting.h_upper",
+            "VertexCounting.homology_card",
+            "VertexCounting.homology_embedding",
+            "VertexCounting.logarithmic_order",
+            "VertexCounting.logarithmic_order_of_comparison",
+            "VertexCounting.loglog_bound",
+            "VertexCounting.nerve_eq",
+            "VertexCounting.order_asymptotic_lower",
+            "VertexCounting.order_invariant",
+            "VertexCounting.order_lower",
+            "VertexCounting.orders_double_log",
+            "VertexCounting.orders_theta",
+            "VertexCounting.realize_order",
+            "VertexCounting.region_fills",
+            "VertexCounting.singularIso",
+            "VertexCounting.singular_invariant",
+            "VertexCounting.theorem_T",
+            "VertexCounting.theorem_T_of_comparison",
+            "VertexCounting.upper_limsup",
+            "VertexCounting.vietoris_comparison"
+          ]
+        }
+      ]
     }
   ]
 }
