@@ -113,3 +113,7 @@ Run `bash verification/fixed.sh`. [Clean build and axiom check](https://github.c
 ## Nonexistence of the fixed-dimensional limit
 
 Run `bash verification/kalai.sh`. [Clean build and axiom check](https://github.com/taecoshida/lean-proofs/actions/runs/52126359523/job/161182733651).
+
+## Face exchanges
+
+Run `bash verification/layers.sh` to rebuild the homology layers, necessary inequalities, distance bounds and shortest walks to the acyclic endpoint. [Clean build and axiom checks](https://github.com/taecoshida/lean-proofs/actions/runs/52127973254/job/161187866822).
