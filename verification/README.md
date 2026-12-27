@@ -69,13 +69,14 @@ The original replay script predates these extensions. Each row below links to a 
 | [bruhat](../bruhat/) | 22 | [verification/bruhat.sh](bruhat.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52154382424/job/161272543319) |
 | [hamilton](../hamilton/) | 7 | [verification/hamilton.sh](hamilton.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52154742681/job/161273693824) |
 | [descent](../descent/) | 9 | [verification/descent.sh](descent.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52155636036/job/161276539287) |
+| [familycost](../familycost/) | 7 | [verification/familycost.sh](familycost.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52156677338/job/161279853155) |
 
 To rebuild all extensions in a fresh checkout, run the following from the repository root. Individual scripts can also be run separately.
 
 ```bash
 set -euo pipefail
 sha256sum -c verification/SHA256SUMS --quiet
-for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer direct directions nibble assembly powers tracks unpin links bruhat hamilton descent; do
+for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer direct directions nibble assembly powers tracks unpin links bruhat hamilton descent familycost; do
   bash "verification/$s.sh"
 done
 ```
