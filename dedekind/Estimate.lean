@@ -29,7 +29,9 @@ theorem central_layer (n : ℕ) : 2 ^ B n ≤ M n := by
     exact Finset.coe_injective (congrArg Subtype.val e)
   have h' := Nat.card_le_card_of_injective f inj
   have hc : Nat.card ↥L.powerset = 2 ^ B n := by
-    simp [Nat.card_eq_fintype_card,L,B,card_powersetCard]
+    rw [Nat.card_eq_fintype_card, Fintype.card_coe, card_powerset]
+    unfold L B
+    rw [card_powersetCard, card_univ, Fintype.card_fin]
   rw [hc] at h'
   exact h'
 

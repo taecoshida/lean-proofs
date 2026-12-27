@@ -88,7 +88,7 @@ theorem containers (D : ℕ) (δ K : ℝ) (hδ : 0 < δ)
     push Not at h
     obtain ⟨s, hs, hdeg⟩ := h
     have E := erase_ssubset hs
-    have F : shrink A s ⊂ A := ssubset_of_subset_of_ssubset sdiff_subset E
+    have F : shrink A s ⊂ A := Finset.ssubset_of_subset_of_ssubset sdiff_subset E
     have a := ih _ E (fun t ht => proper _ (E.1 ht))
     have b := ih _ F (fun t ht => proper _ (F.1 ht))
     have e : ((ac A).card:ℝ) ≤ ((ac (A.erase s)).card:ℝ) + (ac (shrink A s)).card :=
