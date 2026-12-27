@@ -54,7 +54,6 @@ theorem separate {d k : ℕ} {x y : Site d}
     simp only [Pi.zero_apply, sub_zero] at h g
     dsimp at eq
     omega
-  · contradiction
   · refine ⟨hx, ?_⟩
     intro h
     apply ne
