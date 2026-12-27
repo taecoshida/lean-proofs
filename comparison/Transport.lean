@@ -88,7 +88,7 @@ theorem Carrier.equal (hp : A.Carrier K B L P) (hu : A.MapOn K B L u)
   | _ z =>
     change (Submodule.Quotient.mk (hu.cy k z) : B.Hom L k) =
       Submodule.Quotient.mk (hv.cy k z)
-    apply Submodule.Quotient.eq.mpr
+    apply (Submodule.Quotient.eq _).mpr
     exact hp.diff hu hv cu cv z.property.1 (LinearMap.mem_ker.mp z.property.2)
 
 end

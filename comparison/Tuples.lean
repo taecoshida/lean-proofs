@@ -4,7 +4,7 @@ import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 /-! Ordered tuples of points with repetitions, and alternating deletion.
 Prepending one point gives an integral cone operator. -/
 namespace VChain
-open Frame
+open VChain.Frame
 noncomputable section
 variable {X Y : Type}
 
@@ -80,7 +80,7 @@ theorem del_span (l : List X) : del X (letter l) ∈ tupleSpan l := by
         · simp only [List.length_cons,e]
       exact h ih
 
-def tuples (X : Type) : Frame where
+abbrev tuples (X : Type) : Frame where
   I := List X
   E := Words X
   b := Finsupp.basisSingleOne
@@ -124,7 +124,7 @@ theorem push_map {K : Set (List X)} {L : Set (List Y)} (f : X → Y)
   constructor
   · intro l hl
     rw [tuple_b,push_letter,← tuple_b]
-    exact gen (hf l hl) (List.length_map)
+    exact gen (hf l hl) (List.length_map f)
   · intro l _
     rw [tuple_b]
     exact push_del f l
