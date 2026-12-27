@@ -1,0 +1,10 @@
+# Exact magnitudes and minimum support
+
+Theorems 1B and 1C of [2612.05144v3](https://hexagonmath.org/2612.05144v3) extend [the core-only development of 1A](../companions/line-sum-hia/). This is a proof of the general parameter families. The independent assertions in the remainder of the preprint have their own coverage.
+
+Run `bash verification/magnitudes.sh` at the repository root. The script builds the original HexMin project and uses the [pinned line-sum project](https://github.com/taecoshida/line-sum-palomar/tree/fb7ded25601b8bc5f2be2f593c15c7d9a68a91cf) together with the [existing lower bound](../critical-support/CriticalSupport.lean). No externally computed rank is assumed.
+
+* [AllPairs](AllPairs.lean) proves `two_magnitudes` for all positive a ≤ b with a+b ≤ q, including q = 2. The magnitude set after division by the gcd is exact. Both values occur. [MinimumSupport](MinimumSupport.lean) gives `paper_pair` with rational minimality and the one-dimensional rational supported kernel.
+* The four base modules contain the signed base tables from the author's Appendix B data and elimination orders. The kernel checks their entries, line sums and rigidity. [SmallPairs](SmallPairs.lean) handles the binary cube and 1:2 and 1:3. The joint increment and the increment by two of the second parameter are in [Advance](Advance.lean) and [Second](Second.lean). They share the [local elimination proof](Eliminate.lean) adapted from HexMin.Family.
+* [CompactPair](CompactPair.lean) uses the separate 56-cell critical base. It removes both old markers before including the 38 new positions at each step. [PairBridge](PairBridge.lean) converts the list bound to a cardinality bound and passes from support minimality to the rational kernel formulation.
+* [MinimumSupport](MinimumSupport.lean) proves `support_interval` for the attained minimum over critical primitive circuits in dimension three, with 8r+4 ≤ minimum ≤ 36r−16 and r = ⌊(q−1)/2⌋. The explicit linear bounds 2q and 18q in `support_theta` apply for every q ≥ 5.
