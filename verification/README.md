@@ -117,3 +117,7 @@ Run `bash verification/kalai.sh`. [Clean build and axiom check](https://github.c
 ## Face exchanges
 
 Run `bash verification/layers.sh` to rebuild the homology layers, necessary inequalities, distance bounds and shortest walks to the acyclic endpoint. [Clean build and axiom checks](https://github.com/taecoshida/lean-proofs/actions/runs/52127973254/job/161187866822).
+
+## Extremal torsion
+
+Run `bash verification/extrema.sh` to include the sharp finite binomial estimate, general reduction to a rational tree, lower density and previous fixed-dimension checks. [Clean build and axiom checks](https://github.com/taecoshida/lean-proofs/actions/runs/52128650525/job/161190033950).
