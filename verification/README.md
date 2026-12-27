@@ -121,3 +121,7 @@ Run `bash verification/layers.sh` to rebuild the homology layers, necessary ineq
 ## Extremal torsion
 
 Run `bash verification/extrema.sh` to include the sharp finite binomial estimate, general reduction to a rational tree, lower density and previous fixed-dimension checks. [Clean build and axiom checks](https://github.com/taecoshida/lean-proofs/actions/runs/52128650525/job/161190033950).
+
+## Percolation and vanishing gap
+
+Run `bash verification/pins.sh` to rebuild the zero-gap implication and the earlier palette estimates. [Clean build and axiom checks](https://github.com/taecoshida/lean-proofs/actions/runs/52129194378/job/161191789157).

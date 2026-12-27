@@ -18,7 +18,7 @@ Snapshot of 27 December 2026. The table records specific verified statements. No
 | [08086v1](https://hexagonmath.org/2612.08086v1) · Kochen–Specker | [Main coloring theorem](kochen-specker-s3-6/) | Bruhat–Tits comparison, further remarks and a choice-free proof |
 | [08097v1](https://hexagonmath.org/2612.08097v1) · Fixed dimension | [All-dimensional strict numerical gap for d ≥ 6 and pivot constants](supplements/RankGap.lean), [sparse rank theorem, torsion identities and elementary abelian bounds](fixed/), [ordered Kalai formula, large torsion and nonexistence of both limits](kalai/), [sharp finite sandwich, tree reduction and lower density](extrema/) | Packing limits and their direct-power consequences |
 | [08098v1](https://hexagonmath.org/2612.08098v1) · Face exchanges | [Profile criterion, layer interlacing and equality on subpaths](supplements/Profiles.lean), [group layers, necessity, geodesics and the acyclic endpoint](layers/) | General simultaneous realization, arbitrary target pairs, uniform vertex cost |
-| [09049v1](https://hexagonmath.org/2612.09049v1) · Pinned source | [Lattice colouring, separation, norm and error estimates](supplements/PinnedSource.lean) | Probability, percolation estimates and uniform spectral gap |
+| [09049v1](https://hexagonmath.org/2612.09049v1) · Pinned source | [Lattice colouring, separation, norm and error estimates](supplements/PinnedSource.lean), [zero gap when θ(p) = 0](pins/) | Supercritical estimates and positive gap in finite and infinite volume |
 | [09051v1](https://hexagonmath.org/2612.09051v1) · Homology decks | [26 source modules and declaration checks](companions/homology-deck/) | Concrete geometric plans and the unconditional common-deck theorem |
 
 ### Exchange and uniform vertex bounds
