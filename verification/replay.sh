@@ -37,7 +37,7 @@ case "${1:-all}" in
         SimplicialRealization.finite_abelian_groups_fixed_dimension
     export LEAN_PATH="$work"
     cp "$root/supplements/"*.lean "$root/dedekind/"*.lean "$root/connection/"*.lean "$work/"
-    for unit in Counting Ratio TheoremT ZLogLog TopologyBridge Chains LowDegree Families Estimate Asymptotic CountingResult PinnedSource Profiles RankGap; do
+    for unit in Counting Ratio TheoremT ZLogLog TopologyBridge Chains LowDegree Families Estimate Asymptotic CountingResult Stars Nerve PinnedSource Profiles RankGap; do
       f="$work/$unit.lean"
       lake env lean -R "$work" -o "${f%.lean}.olean" "$f" | tee "$work/proof.log"
       check proof

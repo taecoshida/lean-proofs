@@ -1280,6 +1280,70 @@
           ]
         }
       ]
+    },
+    {
+      "name": "open-stars",
+      "run_commit": "6361d09f1b4ae01967fc74a466dd5503fafa123d",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52108460531/job/161125665364",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "declarations": [
+            "BooleanChains.central_layer",
+            "BooleanChains.containers",
+            "BooleanChains.cover",
+            "BooleanChains.finite_estimate",
+            "BooleanChains.kleitman",
+            "BooleanChains.low_degree",
+            "BooleanChains.pair_bound",
+            "FaceExchange.common_iff",
+            "FaceExchange.geodesic",
+            "FaceExchange.interlace",
+            "PinnedSource.comparison",
+            "PinnedSource.error_bound",
+            "PinnedSource.palette_size",
+            "PinnedSource.separate",
+            "RankGap.pivot_values",
+            "RankGap.separation",
+            "RankGap.seven_rows",
+            "SimplicialRealization.finite_abelian_groups_fixed_dimension",
+            "SimplicialRealization.many_homology_groups",
+            "SimplicialRealization.realization_all_dimensions",
+            "SimplicialRealization.realization_many_blocks",
+            "VertexCounting.acyclic_stars",
+            "VertexCounting.bits_lower",
+            "VertexCounting.bounds",
+            "VertexCounting.capacity_limit",
+            "VertexCounting.central_log",
+            "VertexCounting.central_sq",
+            "VertexCounting.comparison_of_nerve",
+            "VertexCounting.count_lower",
+            "VertexCounting.dedekind_limit",
+            "VertexCounting.double_log",
+            "VertexCounting.finite_lower",
+            "VertexCounting.good_stars",
+            "VertexCounting.h_upper",
+            "VertexCounting.logarithmic_order",
+            "VertexCounting.logarithmic_order_of_comparison",
+            "VertexCounting.loglog_bound",
+            "VertexCounting.nerve_eq",
+            "VertexCounting.order_asymptotic_lower",
+            "VertexCounting.order_lower",
+            "VertexCounting.orders_double_log",
+            "VertexCounting.orders_theta",
+            "VertexCounting.realize_order",
+            "VertexCounting.singularIso",
+            "VertexCounting.singular_invariant",
+            "VertexCounting.theorem_T_of_comparison",
+            "VertexCounting.upper_limsup"
+          ]
+        }
+      ]
     }
   ]
 }
