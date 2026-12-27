@@ -11,7 +11,7 @@ Snapshot of 27 December 2026. The table records specific verified statements. No
 
 | Paper | Lean coverage | Remaining scope |
 |---|---|---|
-| [07427v3](https://hexagonmath.org/2612.07427v3) · Homotopy types | [Realization](homotopy-types/), [counting](supplements/Counting.lean), [limit](supplements/Ratio.lean), [homotopy quotient](supplements/TheoremT.lean), [singular homology](supplements/TopologyBridge.lean), [double logarithm](supplements/ZLogLog.lean) | Theorem 1.1 still has the two inputs below. The full exchange, uniform asymptotic and other statements of the manuscript are also incomplete. |
+| [07427v3](https://hexagonmath.org/2612.07427v3) · Homotopy types | [Realization](homotopy-types/), [counting](supplements/Counting.lean), [limit](supplements/Ratio.lean), [homotopy quotient](supplements/TheoremT.lean), [singular homology](supplements/TopologyBridge.lean), [double logarithm](supplements/ZLogLog.lean), [Dedekind numbers](dedekind/), [counting results](connection/CountingResult.lean) | Theorem 1.1 still needs the comparison described below. The full exchange, uniform asymptotic and other statements of the manuscript are also incomplete. |
 | [03617v2](https://hexagonmath.org/2612.03617v2) · Kronecker height | [Both main theorems](kronecker-height/Solution.lean), including the square spectrum | No line-by-line certification of every intermediate result |
 | [03780v1](https://hexagonmath.org/2612.03780v1) · Prouhet–Tarry–Escott | [Minima at 2, 3, 5, 7](pte-eleven/Solution.lean). [Witnesses at 11, 13, 17, 19 and splitting for multiples](local-minima/LargePrimeWitnesses.lean) | Exclusion of valuation zero at the last four primes, full divisor and simultaneous criterion |
 | [05144v3](https://hexagonmath.org/2612.05144v3) · Line sums | [Selected threshold and growth results](https://github.com/taecoshida/line-sum-palomar/tree/fb7ded25601b8bc5f2be2f593c15c7d9a68a91cf), [1A](companions/line-sum-hia/), [1C critical line and lower bound](critical-support/CriticalSupport.lean) | General two-magnitude construction of 1B, upper support bound of 1C and unverified scope of the original manuscript |
@@ -25,12 +25,18 @@ Snapshot of 27 December 2026. The table records specific verified statements. No
 
 For every n ≥ 27, the complete interval of positive group orders through 2 raised to the version 3 capacity is realized. The capacity divided by the central binomial coefficient tends to 3/32768. Both statements are unconditional. The topology is the subspace topology on barycentric coordinates. The count h is the number of classes of the resulting spaces under continuous homotopy equivalence. The injection from complexes to their facet antichains gives h ≤ M, with M the Dedekind number.
 
-`VertexCounting.singularIso` gives invariance of integral singular homology under actual homotopy equivalence. The conclusion about the growth of h still uses two inputs.
+The [antichain argument](dedekind/) proves the classical Kleitman estimate for M. The following [counting statements](connection/CountingResult.lean) are now checked.
 
-1. `Comparison` identifies the order computed with the project's simplicial chains with the order given by Mathlib's singular homology in the relevant positive degree. This would imply `OrderInvariant`.
-2. `Kleitman` is the classical asymptotic estimate for the logarithm of the number of antichains.
+| Declaration | What is proved | Additional input |
+|---|---|---|
+| `dedekind_limit` | log₂ M divided by the central binomial coefficient tends to 1 | None |
+| `upper_limsup` | The corresponding limsup for h is at most 1 | None |
+| `orders_theta`, `orders_double_log` | Matching order and double-log estimate for the number of **distinct homology orders** | None |
+| `theorem_T_of_comparison` | The finite bound, both limits as inequalities, logarithmic order and double logarithm for **homotopy types** | `Comparison` |
 
-`bounds`, `logarithmic_order` and `double_log` give the consequences under these hypotheses. The double logarithm proof bounds the eventual absolute error by 17. The older [project notes](homotopy-types/README.md) describe that project in isolation.
+The remaining input `Comparison` identifies the order computed with the project's simplicial chains with the order given by Mathlib's singular homology in the relevant positive degree. `VertexCounting.singularIso` already proves invariance of integral singular homology under actual homotopy equivalence. These two facts together imply `OrderInvariant`. The axiom report for a conditional statement does not discharge its premise.
+
+The original [project notes](homotopy-types/README.md) describe that project in isolation. The formalization above concerns version 3.
 
 ## Original standalone projects
 

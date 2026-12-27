@@ -11,7 +11,7 @@ The first command includes Theorem 1.1 and the new standalone profile, gap and l
 
 | Suite | Proof input | Checks |
 |---|---|---|
-| topology | [homotopy-types](../homotopy-types/) and [supplements](../supplements/) | Build Solution, then compile the extra declarations and query their axioms |
+| topology | [homotopy-types](../homotopy-types/) and [supplements](../supplements/), [Dedekind bound](../dedekind/), [counting](../connection/) | Build Solution, then compile the extra declarations and query their axioms |
 | kronecker | [kronecker-height](../kronecker-height/) | Both main statements |
 | pte | [pte-eleven](../pte-eleven/) and [local-minima](../local-minima/) | Minima, integer divisibility and additional witnesses |
 | ks | [kochen-specker-s3-6](../kochen-specker-s3-6/) | R2 checks and the two versions of the main statement |
@@ -19,6 +19,8 @@ The first command includes Theorem 1.1 and the new standalone profile, gap and l
 | hia | [line-sum-hia](../companions/line-sum-hia/) | Least dimension and auxiliary checks |
 | original | [pinned original archive](https://github.com/taecoshida/mathematical-discoveries/tree/550708b0664a3758145c89a4d990b0cf3b3c3c8b/results/2026-12-21-line-sum-universality/lean) | Verify source hashes, build 161 modules, run the original audit |
 | deck | [homology-deck](../companions/homology-deck/) | Rebuild 26 files in dependency order, including Verify.lean |
+
+The [eight-suite run](https://github.com/taecoshida/lean-proofs/actions/runs/52106074551) used the first version of the replay script. The [extended topology rerun](https://github.com/taecoshida/lean-proofs/actions/runs/52107373497) also checks the Dedekind estimate and its application.
 
 The [recorded checks](checks.json) list the selected declarations and their transitive axiom reports from the successful project builds. A hypothesis quantified in a theorem statement does not appear in `#print axioms`. For example, inspect `Comparison`, `Kleitman`, `VPlan` and `UPlan` in the sources. The [scope table](../README.md#hexagon) identifies open work. Challenge files are separate statement templates. The checks use the proof implementations.
 
