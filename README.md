@@ -7,7 +7,7 @@ Lean 4 formalizations of results from preprints by Tae Coshida, most of them pre
 
 [Original PDFs and TeX for all nine preprints](https://github.com/taecoshida/mathematical-discoveries/tree/d41465a411821a388967da50e4f039fb5c3ae4da/hexagon) · [Rebuild instructions and checks](verification/)
 
-Snapshot of 27 December 2026. The table records specific verified statements. None of these rows certifies that every assertion of the paper is formalized. The new proofs and verification tooling were prepared with AI assistance. The original Palomar project files are unchanged.
+Snapshot of 28 December 2026. The table records specific verified statements. None of these rows certifies that every assertion of the paper is formalized. The new proofs and verification tooling were prepared with AI assistance. The original Palomar project files are unchanged.
 
 | Paper | Lean coverage | Remaining scope |
 |---|---|---|
@@ -17,7 +17,7 @@ Snapshot of 27 December 2026. The table records specific verified statements. No
 | [05144v3](https://hexagonmath.org/2612.05144v3) · Line sums | [Selected threshold and growth results](https://github.com/taecoshida/line-sum-palomar/tree/fb7ded25601b8bc5f2be2f593c15c7d9a68a91cf), [1A](companions/line-sum-hia/), [1B and 1C including the attained minimum](magnitudes/), [critical line](critical-support/CriticalSupport.lean) | Other unverified scope of the original manuscript |
 | [08086v1](https://hexagonmath.org/2612.08086v1) · Kochen–Specker | [Main coloring theorem](kochen-specker-s3-6/) | Bruhat–Tits comparison, further remarks and a choice-free proof |
 | [08097v1](https://hexagonmath.org/2612.08097v1) · Fixed dimension | [All-dimensional strict numerical gap for d ≥ 6 and pivot constants](supplements/RankGap.lean), [sparse rank theorem, torsion identities and elementary abelian bounds](fixed/), [ordered Kalai formula, large torsion and nonexistence of both limits](kalai/), [sharp finite sandwich, tree reduction and lower density](extrema/) | Packing limits and their direct-power consequences |
-| [08098v1](https://hexagonmath.org/2612.08098v1) · Face exchanges | [Profile criterion, layer interlacing and equality on subpaths](supplements/Profiles.lean), [group layers, necessity, geodesics and the acyclic endpoint](layers/) | General simultaneous realization, arbitrary target pairs, uniform vertex cost |
+| [08098v1](https://hexagonmath.org/2612.08098v1) · Face exchanges | [Profile criterion, layer interlacing and equality on subpaths](supplements/Profiles.lean), [group layers, necessity, geodesics and the acyclic endpoint](layers/), [direct summands, vertex bounds and signed transpose](removal/) | General simultaneous realization, arbitrary pairs and full fixed-size capacity |
 | [09049v1](https://hexagonmath.org/2612.09049v1) · Pinned source | [Lattice colouring, separation, norm and error estimates](supplements/PinnedSource.lean), [zero gap when θ(p) = 0](pins/) | Supercritical estimates and positive gap in finite and infinite volume |
 | [09051v1](https://hexagonmath.org/2612.09051v1) · Homology decks | [26 source modules and declaration checks](companions/homology-deck/) | Concrete geometric plans and the unconditional common-deck theorem |
 

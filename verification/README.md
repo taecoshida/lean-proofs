@@ -133,3 +133,7 @@ Run `bash verification/lifting.sh` to rebuild the general lifting bound and the 
 ## The Newman threshold
 
 Run `bash verification/newman.sh` for all four parts of Remark 1.9, including both orders of limits, the low-dimensional obstruction and the counting implication. The script isolates two different modules named Uniform. [Clean build and axiom checks](https://github.com/taecoshida/lean-proofs/actions/runs/52130688123/job/161196581832).
+
+## Removing direct summands
+
+Run `bash verification/removal.sh` for sharp paths with arbitrary preserved and removed summands, vertex estimates and the signed complement identity. [Clean build and axiom checks](https://github.com/taecoshida/lean-proofs/actions/runs/52131602414/job/161199538131).
