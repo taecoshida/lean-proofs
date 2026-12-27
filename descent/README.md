@@ -1,0 +1,12 @@
+# A second proof by lattice descent
+
+[AnotherColoring](AnotherColoring.lean) proves `KSProbe.BT.Independent.coloring_by_lattices : T1Statement`, the frozen statement of the main theorem of [2612.08086v1](https://hexagonmath.org/2612.08086v1). It uses the [rational quaternion lifts](../hamilton/) in place of the original height argument. The two proofs share the local coloring and gluing results, and both use classical choice. Run `bash verification/descent.sh` to build and check the two routes.
+
+1. [DeterminantDepth](DeterminantDepth.lean) uses the minimum 3-adic valuation of the determinant among all integral representatives of a lattice class. The minimum is attained precisely by the matrices that are nonzero modulo 3.
+2. [LocalPredecessor](LocalPredecessor.lean) shows that the four neighbors correspond to products with the four diagonal lifts. Exactly one product vanishes modulo 3 at a non-root class. [LatticeDescent](LatticeDescent.lean) proves the tree property from this local calculation.
+3. [FreshCosets](FreshCosets.lean) starts with the projective quaternion representation on all rational rotations. For a unimodular lift it eliminates powers of 3 from an arbitrary common denominator. [FreshVertices](FreshVertices.lean) identifies the old vertices with lattice classes and the common-midpoint relation with lattice adjacency.
+4. [FlagUniqueness](FlagUniqueness.lean) proves the two endpoints determine a midpoint using the finite octahedral group. [CosetDescent](CosetDescent.lean) assigns twice the determinant depth to each old vertex and the sum of endpoint depths to each midpoint. This gives the tree theorem for the actual coset graph and hence the coloring by the original local-to-global argument.
+
+[CheckRoute](CheckRoute.lean) follows the constants in the type and proof of the final declaration. It checks for the quaternion lift, denominator clearing, minimum valuation and predecessor steps. It fails on a dependency on the original height functions, their descent results, the previous lift by height descent, the original coset tree theorem or the original final proof. This check concerns the proof term, even though the original modules are also imported.
+
+The code adapts material by Tae Coshida with AI assistance, including the group action checks from PHYSICS_NOGO_C01_LEAN_R2_COSETTREE. [Apache 2.0 for code](../kochen-specker-s3-6/LICENSE) and [CC BY 4.0 for documentation](../kochen-specker-s3-6/LICENSE-DOCS.md).
