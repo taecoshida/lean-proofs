@@ -125,3 +125,7 @@ Run `bash verification/extrema.sh` to include the sharp finite binomial estimate
 ## Percolation and vanishing gap
 
 Run `bash verification/pins.sh` to rebuild the zero-gap implication and the earlier palette estimates. [Clean build and axiom checks](https://github.com/taecoshida/lean-proofs/actions/runs/52129194378/job/161191789157).
+
+## Separated roots
+
+Run `bash verification/lifting.sh` to rebuild the general lifting bound and the preceding Prouhet–Tarry–Escott results. [Clean build and axiom checks](https://github.com/taecoshida/lean-proofs/actions/runs/52129794557/job/161193691801).
