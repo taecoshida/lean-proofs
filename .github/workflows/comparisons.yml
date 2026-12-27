@@ -1,9 +1,9 @@
-name: Rebuild Theorem T with the integral comparison
+name: Theorem T and the simplicial–singular comparison
 on:
   workflow_dispatch:
   push:
     branches: [verify/hexagon-20261227]
-    paths: ['comparison/**', '.github/workflows/comparisons.yml']
+    paths: ['singular/**', '.github/workflows/comparisons.yml']
 permissions:
   contents: read
 jobs:

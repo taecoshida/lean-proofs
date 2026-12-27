@@ -36,12 +36,32 @@ case "${1:-all}" in
         SimplicialRealization.many_homology_groups SimplicialRealization.realization_many_blocks \
         SimplicialRealization.finite_abelian_groups_fixed_dimension
     export LEAN_PATH="$work"
-    cp "$root/supplements/"*.lean "$root/dedekind/"*.lean "$root/connection/"*.lean "$root/comparison/"*.lean "$work/"
-    for unit in Counting Ratio TheoremT ZLogLog TopologyBridge Chains LowDegree Families Estimate Asymptotic CountingResult Stars Nerve Carriers Transport Tuples Simplices Uniform Geometry Compare Invariance TheoremTFinal PinnedSource Profiles RankGap; do
+    cp "$root/supplements/"*.lean "$root/dedekind/"*.lean "$root/connection/"*.lean "$root/comparison/"*.lean "$root/singular/"*.lean "$work/"
+    for unit in Counting Ratio TheoremT ZLogLog TopologyBridge Chains LowDegree Families Estimate Asymptotic CountingResult Stars Nerve Carriers Transport Tuples Simplices Uniform Geometry Compare Invariance TheoremTFinal SingularFrame Integral Quotients Fill Boxes Mesh Universal Subdivision Small Polyhedron HomologyComparison Statement PinnedSource Profiles RankGap; do
       f="$work/$unit.lean"
       lake env lean -R "$work" -o "${f%.lean}.olean" "$f" | tee "$work/proof.log"
       check proof
-    done ;;
+      case "$unit" in
+        TheoremTFinal|HomologyComparison|Statement)
+          sed -n "/depends on axioms/p" "$work/proof.log" >> "$work/theorem-T.log" ;;
+      esac
+    done
+    python3 - "$work/theorem-T.log" <<'PYTHON'
+from pathlib import Path
+import re, sys
+expected = {"propext", "Classical.choice", "Quot.sound"}
+required = {"order_invariant", "theorem_T", "integral_comparison", "comparison",
+            "theorem_T_via_singular", "paper_via_singular", "paper_via_vietoris"}
+for line in Path(sys.argv[1]).read_text().splitlines():
+    match = re.fullmatch(r"'VertexCounting\.(\w+)' depends on axioms: \[(.*)\]", line)
+    if not match or not set(match[2].split(", ")).issubset(expected):
+        raise SystemExit("Unexpected axiom report: " + line)
+    required.discard(match[1])
+if required:
+    raise SystemExit(f"Missing axiom reports: {sorted(required)}")
+print("Theorem T: both proofs and the original singular comparison checked.")
+PYTHON
+    ;;
   pte)
     cd "$root/pte-eleven"
     audit "$PWD" Solution PteEleven.dyadic_minimum PteEleven.triadic_minimum \
