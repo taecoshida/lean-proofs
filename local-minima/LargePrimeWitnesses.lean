@@ -46,7 +46,9 @@ theorem prescribed {p : ℕ} [Fact p.Prime] (hp : p = 11 ∨ p = 13 ∨ p = 17 �
 theorem mod_eleven_contradiction (b t : ZMod 11) (hb : b ≠ 0)
     (e₂ : -b^2 / 2 - t*b = 0) (e₃ : -b^3 / 3 - t*b^2 = 0) : False := by
   have h : b^3 = 0 := by
-    linear_combination -6 * b * e₂ + 6 * e₃
+    have h₂ := (div_eq_iff (by decide : (2 : ZMod 11) ≠ 0)).mp (sub_eq_zero.mp e₂)
+    have h₃ := (div_eq_iff (by decide : (3 : ZMod 11) ≠ 0)).mp (sub_eq_zero.mp e₃)
+    linear_combination -3 * b * h₂ + 2 * h₃
   exact pow_ne_zero 3 hb h
 
 end PteEleven.LargePrimes
