@@ -137,3 +137,7 @@ Run `bash verification/newman.sh` for all four parts of Remark 1.9, including bo
 ## Removing direct summands
 
 Run `bash verification/removal.sh` for sharp paths with arbitrary preserved and removed summands, vertex estimates and the signed complement identity. [Clean build and axiom checks](https://github.com/taecoshida/lean-proofs/actions/runs/52131602414/job/161199538131).
+
+## A common proper deck on seven vertices
+
+Run `bash verification/seven.sh` to verify the two explicit complexes, all card matches, all integral identities and the conclusion `Many 7 2`. [Clean build and axiom checks](https://github.com/taecoshida/lean-proofs/actions/runs/52132799837/job/161203365939).

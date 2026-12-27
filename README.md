@@ -19,7 +19,7 @@ Snapshot of 28 December 2026. The table records specific verified statements. No
 | [08097v1](https://hexagonmath.org/2612.08097v1) · Fixed dimension | [All-dimensional strict numerical gap for d ≥ 6 and pivot constants](supplements/RankGap.lean), [sparse rank theorem, torsion identities and elementary abelian bounds](fixed/), [ordered Kalai formula, large torsion and nonexistence of both limits](kalai/), [sharp finite sandwich, tree reduction and lower density](extrema/) | Packing limits and their direct-power consequences |
 | [08098v1](https://hexagonmath.org/2612.08098v1) · Face exchanges | [Profile criterion, layer interlacing and equality on subpaths](supplements/Profiles.lean), [group layers, necessity, geodesics and the acyclic endpoint](layers/), [direct summands, vertex bounds and signed transpose](removal/) | General simultaneous realization, arbitrary pairs and full fixed-size capacity |
 | [09049v1](https://hexagonmath.org/2612.09049v1) · Pinned source | [Lattice colouring, separation, norm and error estimates](supplements/PinnedSource.lean), [zero gap when θ(p) = 0](pins/) | Supercritical estimates and positive gap in finite and infinite volume |
-| [09051v1](https://hexagonmath.org/2612.09051v1) · Homology decks | [26 source modules and declaration checks](companions/homology-deck/) | Concrete geometric plans and the unconditional common-deck theorem |
+| [09051v1](https://hexagonmath.org/2612.09051v1) · Homology decks | [26 source modules and declaration checks](companions/homology-deck/), [two distinct whole groups on one seven-vertex deck](seven/) | General geometric constructions for arbitrary lists and the quantitative and exponential bounds |
 
 ### Exchange and uniform vertex bounds
 
