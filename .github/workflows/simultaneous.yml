@@ -1,0 +1,31 @@
+name: Check simultaneous simplicial realization and exact distances for arbitrary groups
+on:
+  workflow_dispatch:
+  push:
+    branches: [verify/hexagon-20261227]
+    paths: ['simultaneous/**', 'verification/simultaneous.sh', '.github/workflows/simultaneous.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        suite: [simultaneous]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rebuild the selected proof sources
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install leanprover/lean4:v4.37.1
+          sha256sum simultaneous/*.lean simultaneous/README.md verification/simultaneous.sh
+          bash verification/simultaneous.sh "$SUITE"
