@@ -85,13 +85,14 @@ The original replay script predates these extensions. Each row below links to a 
 | [schedule](../schedule/) | 12 | [verification/schedule.sh](schedule.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52176677697/job/161344251193) |
 | [kernel](../kernel/) | 4 | [verification/kernel.sh](kernel.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52177030711/job/161345391813) |
 | [merger](../merger/) | 8 | [verification/merger.sh](merger.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52178319492/job/161349542238) |
+| [density](../density/) | 9 | [verification/density.sh](density.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52179276987/job/161352578573) |
 
 To rebuild all extensions in a fresh checkout, run the following from the repository root. Individual scripts can also be run separately.
 
 ```bash
 set -euo pipefail
 sha256sum -c verification/SHA256SUMS --quiet
-for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer direct directions nibble assembly powers tracks unpin links bruhat hamilton descent familycost eight nine enumerate bernoulli program universal long multi panel wire schedule kernel merger; do
+for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer direct directions nibble assembly powers tracks unpin links bruhat hamilton descent familycost eight nine enumerate bernoulli program universal long multi panel wire schedule kernel merger density; do
   bash "verification/$s.sh"
 done
 ```
