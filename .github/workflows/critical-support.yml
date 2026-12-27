@@ -1,0 +1,33 @@
+name: Critical support in fixed-alphabet line sums
+on:
+  push:
+    branches: [verify/hexagon-20261227]
+    paths: ['critical-support/**', '.github/workflows/critical-support.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rebuild the pinned line-sum dependencies and prove the support bound
+        env:
+          LEAN_NUM_THREADS: "3"
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install leanprover/lean4:v4.37.1
+          git clone --no-checkout https://github.com/taecoshida/line-sum-palomar.git lr
+          git -C lr checkout --detach fb7ded25601b8bc5f2be2f593c15c7d9a68a91cf
+          cd lr
+          lean --version
+          lake exe cache get
+          lake build GSupportLower
+          lake env lean ../critical-support/CriticalSupport.lean | tee report.txt
+          grep -F 'depends on axioms' report.txt
+          if grep -Eq 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' report.txt; then exit 1; fi
