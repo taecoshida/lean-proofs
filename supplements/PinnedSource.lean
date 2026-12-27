@@ -20,7 +20,7 @@ abbrev Palette (d k : ℕ) :=
 
 theorem palette_size (d k : ℕ) :
     Fintype.card (Palette d k) = (6*k+1)^d + (3*k+1)^d := by
-  simp [Palette, Fintype.card_fun]
+  simp [Palette]
 
 def near {d : ℕ} (x y : Site d) (k : ℕ) : Prop :=
   ∀ i, (x i - y i).natAbs ≤ 3*k
@@ -54,7 +54,6 @@ theorem separate {d k : ℕ} {x y : Site d}
     simp only [Pi.zero_apply, sub_zero] at h g
     dsimp at eq
     omega
-  · contradiction
   · contradiction
   · refine ⟨hx, ?_⟩
     intro h

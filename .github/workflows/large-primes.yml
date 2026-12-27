@@ -1,0 +1,31 @@
+name: Additional valuation witnesses
+on:
+  push:
+    branches: [verify/hexagon-20261227]
+    paths: ['local-minima/**', '.github/workflows/large-primes.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check large-prime Hensel certificates against the PTE development
+        working-directory: pte-eleven
+        env:
+          LEAN_NUM_THREADS: "3"
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install leanprover/lean4:v4.37.1
+          lean --version
+          lake exe cache get
+          lake build Solution
+          lake env lean ../local-minima/LargePrimeWitnesses.lean | tee report.txt
+          grep -F 'depends on axioms' report.txt
+          if grep -Eq 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' report.txt; then exit 1; fi

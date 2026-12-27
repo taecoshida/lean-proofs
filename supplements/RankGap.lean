@@ -38,7 +38,7 @@ theorem separation (d : ℕ) (hd : 6 ≤ d) :
       linarith only [h', exp_one_lt_d9]
     have hl := log_lt_log (by norm_num : (0:ℝ) < 4) h
     rw [show (4:ℝ) = 2^2 by norm_num, log_pow] at hl
-    have e : alpha (d+1) = 0 := by unfold alpha; split_ifs <;> omega
+    have e : alpha (d+1) = 0 := by unfold alpha; split_ifs <;> first | rfl | omega
     simpa [e] using hl
   rw [log_div (by positivity) (exp_pos 1).ne', log_exp]
   have up : d ≤ 9 := by omega
