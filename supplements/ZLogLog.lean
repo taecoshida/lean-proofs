@@ -21,7 +21,7 @@ private theorem even_sq (m : ℕ) :
     have step : ((m:ℝ)+1)*b (m+1) = 2*(2*(m:ℝ)+1)*b m := by
       unfold b
       exact_mod_cast Nat.succ_mul_centralBinom_succ m
-    rw [Nat.cast_succ, pow_succ]
+    rw [Nat.cast_succ, pow_succ (16:ℝ) m]
     have pos : (0:ℝ) < ((m:ℝ) + 1)^2 := by positivity
     constructor
     · apply le_of_mul_le_mul_left _ pos
@@ -29,11 +29,14 @@ private theorem even_sq (m : ℕ) :
         _ = (2*((m:ℝ)+1)+1) * (((m:ℝ)+1)*b (m+1))^2 := by ring
         _ = (2*((m:ℝ)+1)+1) * (2*(2*(m:ℝ)+1)*b m)^2 := by rw [step]
         _ ≤ ((m:ℝ)+1)^2 * ((2*(m:ℝ)+1) * b m ^ 2 * 16) := by
-          linear_combination 4 * (show 0 ≤ (2*(m:ℝ)+1) * b m^2 by positivity)
-        _ ≤ _ := by gcongr; exact ih.1
+          have hpos : 0 ≤ (2*(m:ℝ)+1) * b m^2 := by positivity
+          linear_combination 4 * hpos
+        _ ≤ _ := mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_right ih.1 (by norm_num)) pos.le
     · apply le_of_mul_le_mul_left _ pos
       calc
-        _ ≤ ((m:ℝ)+1)^2 * ((4*(m:ℝ)+1) * b m ^ 2 * 16) := by gcongr; exact ih.2
+        _ ≤ ((m:ℝ)+1)^2 * ((4*(m:ℝ)+1) * b m ^ 2 * 16) := mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_right ih.2 (by norm_num)) pos.le
         _ ≤ (4*((m:ℝ)+1)+1) * (2*(2*(m:ℝ)+1)*b m)^2 := by
           linear_combination 4 * sq_nonneg (b m)
         _ = (4*((m:ℝ)+1)+1) * (((m:ℝ)+1)*b (m+1))^2 := by rw [step]
@@ -81,7 +84,7 @@ theorem central_sq (n : ℕ) (hn : 1 ≤ n) :
     · calc
         _ ≤ (4*(m:ℝ)+1) * b m ^ 2 * 4 := by gcongr
         _ = (4 * (4*(m:ℝ)+1)) * b m ^ 2 := by ring
-        _ ≤ _ := by gcongr; linarith
+        _ ≤ _ := mul_le_mul (by linarith) (pow_le_pow_left₀ bp h1 2) (sq_nonneg _) (by positivity)
 
 theorem central_log (n : ℕ) (hn : 1 ≤ n) :
     2 * log (central n) + log n ≤ 2 * n * log 2 ∧

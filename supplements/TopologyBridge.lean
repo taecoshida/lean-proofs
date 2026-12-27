@@ -26,13 +26,15 @@ def singularIso {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
   hom := (integralHomology k).map (TopCat.ofHom e.toFun)
   inv := (integralHomology k).map (TopCat.ofHom e.invFun)
   hom_inv_id := by
-    rw [← Functor.map_comp, ← Functor.map_id]
+    rw [← Functor.map_comp, ← (integralHomology k).map_id (TopCat.of X)]
     obtain ⟨H⟩ := e.left_inv
-    exact singular_map_eq H k
+    apply singular_map_eq
+    exact H
   inv_hom_id := by
-    rw [← Functor.map_comp, ← Functor.map_id]
+    rw [← Functor.map_comp, ← (integralHomology k).map_id (TopCat.of Y)]
     obtain ⟨H⟩ := e.right_inv
-    exact singular_map_eq H k
+    apply singular_map_eq
+    exact H
 
 def singularOrder {n : ℕ} (X : OnVertices n) : ℕ :=
   Nat.card ((integralHomology (n / 2)).obj (TopCat.of (points X)))
