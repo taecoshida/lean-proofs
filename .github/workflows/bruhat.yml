@@ -1,4 +1,4 @@
-name: Verify the equivariant Bruhat Tits comparison over the 3 adic field
+name: Restrict simplification in the index three calculation
 on:
   workflow_dispatch:
   push:

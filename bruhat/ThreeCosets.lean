@@ -42,7 +42,7 @@ theorem line (i : Fin 4) :
     exact ⟨x,by change residues i x j = t; rw [reduce_vec,he,hv]⟩
   have he : residues i (x-y) = residues i x - residues i y := by
     funext u
-    simp [residues,mulVec_sub]
+    simp only [residues,mulVec_sub,Function.comp_apply,Pi.sub_apply,map_sub]
   rw [in_D,he,sub_eq_zero,reduce_vec,reduce_vec]
   constructor
   · intro h
