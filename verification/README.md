@@ -97,3 +97,7 @@ grep -F 'unpermitted axiom' "$work/control.log"
 ## Line sums, Theorems 1B and 1C
 
 Run `bash verification/magnitudes.sh` separately. [Sources and definitions](../magnitudes/) · [Clean build and axiom reports](https://github.com/taecoshida/lean-proofs/actions/runs/52120621518/job/161164403236).
+
+## Ideal pairs of size eleven
+
+Run `bash verification/obstructions.sh` separately. [Proof outline](../obstructions/) · [Clean build and axiom reports](https://github.com/taecoshida/lean-proofs/actions/runs/52121771309/job/161168069367).
