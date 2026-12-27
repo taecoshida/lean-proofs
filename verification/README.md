@@ -109,3 +109,7 @@ Run `bash verification/prescribed.sh` for the PTE project, large-prime witnesses
 ## Sparse rank and the elementary abelian bounds
 
 Run `bash verification/fixed.sh`. [Clean build and axiom check](https://github.com/taecoshida/lean-proofs/actions/runs/52124913671/job/161178117068).
+
+## Nonexistence of the fixed-dimensional limit
+
+Run `bash verification/kalai.sh`. [Clean build and axiom check](https://github.com/taecoshida/lean-proofs/actions/runs/52126359523/job/161182733651).
