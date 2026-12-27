@@ -141,3 +141,7 @@ Run `bash verification/removal.sh` for sharp paths with arbitrary preserved and 
 ## A common proper deck on seven vertices
 
 Run `bash verification/seven.sh` to verify the two explicit complexes, all card matches, all integral identities and the conclusion `Many 7 2`. [Clean build and axiom checks](https://github.com/taecoshida/lean-proofs/actions/runs/52132799837/job/161203365939).
+
+## Coloring projections
+
+Run `bash verification/projections.sh` to rebuild the original group theorem and the finite-additive coloring for symmetric idempotents over ℤ[1/6]. [Clean build and axiom checks](https://github.com/taecoshida/lean-proofs/actions/runs/52133311007/job/161205009778).
