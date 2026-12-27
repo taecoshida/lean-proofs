@@ -35,7 +35,7 @@ The original manuscripts are preserved in the [versioned archive](https://github
 
 ## Additional proofs across the nine preprints
 
-[Download the extension checks](extension-checks.json) to look up the declarations, the files requesting the checks, the axioms reported by Lean, the exact build commits and the jobs below. The 34 suites cover 349 Lean files. The index lists 644 distinct names, including definitions and auxiliary results. Axiom reports do not show mathematical premises. See the [scope table](../README.md#hexagon) for the remaining hypotheses.
+[Download the extension checks](extension-checks.json) to look up the declarations, the files requesting the checks, the axioms reported by Lean, the exact build commits and the jobs below. The original 34 suites in that index cover 349 Lean files. Later suites have direct job links below. The index lists 644 distinct names, including definitions and auxiliary results. Axiom reports do not show mathematical premises. See the [scope table](../README.md#hexagon) for the remaining hypotheses.
 
 The original replay script predates these extensions. Each row below links to a clean build of the indicated extension and its dependencies. The final column links to the build record on the verification branch. Only the proof sources, documentation and local replay scripts are included here.
 
@@ -75,13 +75,14 @@ The original replay script predates these extensions. Each row below links to a 
 | [eight](../eight/) | 5 | [verification/eight.sh](eight.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52157490164/job/161282438122) |
 | [nine](../nine/) | 9 | [verification/nine.sh](nine.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52158237964/job/161284805397) |
 | [enumerate](../enumerate/) | 10 | [verification/enumerate.sh](enumerate.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52159348562/job/161288370244) |
+| [bernoulli](../bernoulli/) | 8 | [verification/bernoulli.sh](bernoulli.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52167933067/job/161315954587) |
 
 To rebuild all extensions in a fresh checkout, run the following from the repository root. Individual scripts can also be run separately.
 
 ```bash
 set -euo pipefail
 sha256sum -c verification/SHA256SUMS --quiet
-for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer direct directions nibble assembly powers tracks unpin links bruhat hamilton descent familycost eight nine enumerate; do
+for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer direct directions nibble assembly powers tracks unpin links bruhat hamilton descent familycost eight nine enumerate bernoulli; do
   bash "verification/$s.sh"
 done
 ```
