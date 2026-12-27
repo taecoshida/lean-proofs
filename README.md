@@ -11,7 +11,7 @@ Snapshot of 27 December 2026. The table records specific verified statements. No
 
 | Paper | Lean coverage | Remaining scope |
 |---|---|---|
-| [07427v3](https://hexagonmath.org/2612.07427v3) · Homotopy types | [Realization](homotopy-types/), [counting](supplements/Counting.lean), [limit](supplements/Ratio.lean), [homotopy quotient](supplements/TheoremT.lean), [singular homology](supplements/TopologyBridge.lean), [double logarithm](supplements/ZLogLog.lean), [Dedekind numbers](dedekind/), [counting results](connection/CountingResult.lean), [open stars](connection/Stars.lean), [Vietoris comparison](comparison/Compare.lean), [integral simplicial–singular comparison](singular/), [unconditional Theorem 1.1](singular/Statement.lean) | The full exchange and uniform asymptotic results remain outside the scope of this proof. |
+| [07427v3](https://hexagonmath.org/2612.07427v3) · Homotopy types | [Realization](homotopy-types/), [counting](supplements/Counting.lean), [limit](supplements/Ratio.lean), [homotopy quotient](supplements/TheoremT.lean), [singular homology](supplements/TopologyBridge.lean), [double logarithm](supplements/ZLogLog.lean), [Dedekind numbers](dedekind/), [counting results](connection/CountingResult.lean), [open stars](connection/Stars.lean), [Vietoris comparison](comparison/Compare.lean), [integral simplicial–singular comparison](singular/), [unconditional Theorem 1.1](singular/Statement.lean), [Theorems 1.2–1.3 and 1.7, Lemma 1.5, Corollaries 1.4, 1.6 and 1.8](exchange/) | Numerical discussion in Remark 1.9 and line-by-line coverage of the intermediate arguments |
 | [03617v2](https://hexagonmath.org/2612.03617v2) · Kronecker height | [Both main theorems](kronecker-height/Solution.lean), including the square spectrum | No line-by-line certification of every intermediate result |
 | [03780v1](https://hexagonmath.org/2612.03780v1) · Prouhet–Tarry–Escott | [Minima at 2, 3, 5, 7](pte-eleven/Solution.lean). [Witnesses at 11, 13, 17, 19 and splitting for multiples](local-minima/LargePrimeWitnesses.lean) | Exclusion of valuation zero at the last four primes, full divisor and simultaneous criterion |
 | [05144v3](https://hexagonmath.org/2612.05144v3) · Line sums | [Selected threshold and growth results](https://github.com/taecoshida/line-sum-palomar/tree/fb7ded25601b8bc5f2be2f593c15c7d9a68a91cf), [1A](companions/line-sum-hia/), [1C critical line and lower bound](critical-support/CriticalSupport.lean) | General two-magnitude construction of 1B, upper support bound of 1C and unverified scope of the original manuscript |
@@ -20,6 +20,10 @@ Snapshot of 27 December 2026. The table records specific verified statements. No
 | [08098v1](https://hexagonmath.org/2612.08098v1) · Face exchanges | [Profile criterion, layer interlacing and equality on subpaths](supplements/Profiles.lean) | Group and simplicial realization, distance theorem for the constructed complexes |
 | [09049v1](https://hexagonmath.org/2612.09049v1) · Pinned source | [Lattice colouring, separation, norm and error estimates](supplements/PinnedSource.lean) | Probability, percolation estimates and uniform spectral gap |
 | [09051v1](https://hexagonmath.org/2612.09051v1) · Homology decks | [26 source modules and declaration checks](companions/homology-deck/) | Concrete geometric plans and the unconditional common-deck theorem |
+
+### Exchange and uniform vertex bounds
+
+[The new proofs](exchange/) give independent swaps for arbitrary subsets of the cyclic factors, the torsion bound for general complexes and the uniform vertex asymptotic for both minima. [The verification run](https://github.com/taecoshida/lean-proofs/actions/runs/52118748383) rebuilt the 19 extension files and checked 23 axiom reports.
 
 ### Theorem T (Theorem 1.1 of 2612.07427v3)
 

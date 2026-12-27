@@ -5,9 +5,10 @@ The working snapshot uses Lean 4.37.1. Use a fresh checkout with Git, Bash, Pyth
 ```sh
 bash verification/replay.sh topology
 bash verification/replay.sh all
+bash verification/extra.sh
 ```
 
-The first command includes Theorem 1.1 and the new standalone profile, gap and lattice lemmas. The second command runs all suites. Each suite can also be selected individually. [The manual workflow](../.github/workflows/hexagon-suite.yml) uses fresh standard Linux runners.
+The first command includes Theorem 1.1 and the new standalone profile, gap and lattice lemmas. The second command runs all suites of the original replay script. The third command separately compiles the [exchange and uniform vertex results](../exchange/) and checks 23 declarations. [Verified on GitHub](https://github.com/taecoshida/lean-proofs/actions/runs/52118748383/job/161158448210). Each suite can also be selected individually. [The manual workflow](../.github/workflows/hexagon-suite.yml) uses fresh standard Linux runners.
 
 | Suite | Proof input | Checks |
 |---|---|---|
