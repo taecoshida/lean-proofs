@@ -66,13 +66,14 @@ The original replay script predates these extensions. Each row below links to a 
 | [tracks](../tracks/) | 7 | [verification/tracks.sh](tracks.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52148497835/job/161253675651) |
 | [unpin](../unpin/) | 11 | [verification/unpin.sh](unpin.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52149887704/job/161258101242) |
 | [links](../links/) | 16 | [verification/links.sh](links.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52151044959/job/161261793396) |
+| [bruhat](../bruhat/) | 22 | [verification/bruhat.sh](bruhat.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52154382424/job/161272543319) |
 
 To rebuild all extensions in a fresh checkout, run the following from the repository root. Individual scripts can also be run separately.
 
 ```bash
 set -euo pipefail
 sha256sum -c verification/SHA256SUMS --quiet
-for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer direct directions nibble assembly powers tracks unpin links; do
+for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer direct directions nibble assembly powers tracks unpin links bruhat; do
   bash "verification/$s.sh"
 done
 ```
