@@ -1,8 +1,38 @@
 # Lean proofs
 
 Lean 4 formalizations of results from preprints by Tae Coshida, most of them prepared for the
-[Palomar](https://palomar-registry.org/) registry. Each folder is a separate Lean project with its
-own toolchain, statements and metadata.
+[Palomar](https://palomar-registry.org/) registry. The four original folders are standalone Lean projects. Additional files use the pinned projects described below.
+
+## Hexagon
+
+[Original PDFs and TeX for all nine preprints](https://github.com/taecoshida/mathematical-discoveries/tree/d41465a411821a388967da50e4f039fb5c3ae4da/hexagon) · [Rebuild instructions and checks](verification/)
+
+Snapshot of 27 December 2026. The table records specific verified statements. None of these rows certifies that every assertion of the paper is formalized. The new proofs and verification tooling were prepared with AI assistance. The original Palomar project files are unchanged.
+
+| Paper | Lean coverage | Remaining scope |
+|---|---|---|
+| [07427v3](https://hexagonmath.org/2612.07427v3) · Homotopy types | [Realization](homotopy-types/), [counting](supplements/Counting.lean), [limit](supplements/Ratio.lean), [homotopy quotient](supplements/TheoremT.lean), [singular homology](supplements/TopologyBridge.lean), [double logarithm](supplements/ZLogLog.lean) | Theorem 1.1 still has the two inputs below. The full exchange, uniform asymptotic and other statements of the manuscript are also incomplete. |
+| [03617v2](https://hexagonmath.org/2612.03617v2) · Kronecker height | [Both main theorems](kronecker-height/Solution.lean), including the square spectrum | No line-by-line certification of every intermediate result |
+| [03780v1](https://hexagonmath.org/2612.03780v1) · Prouhet–Tarry–Escott | [Minima at 2, 3, 5, 7](pte-eleven/Solution.lean). [Witnesses at 11, 13, 17, 19 and splitting for multiples](local-minima/LargePrimeWitnesses.lean) | Exclusion of valuation zero at the last four primes, full divisor and simultaneous criterion |
+| [05144v3](https://hexagonmath.org/2612.05144v3) · Line sums | [Selected threshold and growth results](https://github.com/taecoshida/line-sum-palomar/tree/fb7ded25601b8bc5f2be2f593c15c7d9a68a91cf), [1A](companions/line-sum-hia/), [1C critical line and lower bound](critical-support/CriticalSupport.lean) | General two-magnitude construction of 1B, upper support bound of 1C and unverified scope of the original manuscript |
+| [08086v1](https://hexagonmath.org/2612.08086v1) · Kochen–Specker | [Main coloring theorem](kochen-specker-s3-6/) | Bruhat–Tits comparison, further remarks and a choice-free proof |
+| [08097v1](https://hexagonmath.org/2612.08097v1) · Fixed dimension | [All-dimensional strict numerical gap for d ≥ 6 and pivot constants](supplements/RankGap.lean) | Sparse matrix rank proof, torsion bounds, packing and nonexistence theorem |
+| [08098v1](https://hexagonmath.org/2612.08098v1) · Face exchanges | [Profile criterion, layer interlacing and equality on subpaths](supplements/Profiles.lean) | Group and simplicial realization, distance theorem for the constructed complexes |
+| [09049v1](https://hexagonmath.org/2612.09049v1) · Pinned source | [Lattice colouring, separation, norm and error estimates](supplements/PinnedSource.lean) | Probability, percolation estimates and uniform spectral gap |
+| [09051v1](https://hexagonmath.org/2612.09051v1) · Homology decks | [26 source modules and declaration checks](companions/homology-deck/) | Concrete geometric plans and the unconditional common-deck theorem |
+
+### Theorem T (Theorem 1.1 of 2612.07427v3)
+
+For every n ≥ 27, the complete interval of positive group orders through 2 raised to the version 3 capacity is realized. The capacity divided by the central binomial coefficient tends to 3/32768. Both statements are unconditional. The topology is the subspace topology on barycentric coordinates. The count h is the number of classes of the resulting spaces under continuous homotopy equivalence. The injection from complexes to their facet antichains gives h ≤ M, with M the Dedekind number.
+
+`VertexCounting.singularIso` gives invariance of integral singular homology under actual homotopy equivalence. The conclusion about the growth of h still uses two inputs.
+
+1. `Comparison` identifies the order computed with the project's simplicial chains with the order given by Mathlib's singular homology in the relevant positive degree. This would imply `OrderInvariant`.
+2. `Kleitman` is the classical asymptotic estimate for the logarithm of the number of antichains.
+
+`bounds`, `logarithmic_order` and `double_log` give the consequences under these hypotheses. The double logarithm proof bounds the eventual absolute error by 17. The older [project notes](homotopy-types/README.md) describe that project in isolation.
+
+## Original standalone projects
 
 | Folder | Result | Preprint |
 | --- | --- | --- |
