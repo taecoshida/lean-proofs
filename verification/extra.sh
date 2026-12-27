@@ -13,13 +13,13 @@ lake exe cache get
 lake build Solution
 export LEAN_PATH="$work"
 cp "$root/exchange/"*.lean "$work/"
-for m in Wide Ports Propagation TopCount Switched Rational Family EndColors RealizationV3 Groups; do
+for m in Wide Ports Propagation TopCount Switched Rational Family EndColors RealizationV3 Groups GramBound Lattice Torsion; do
   lake env lean -DwarningAsError=true -R "$work" -o "$work/$m.olean" "$work/$m.lean" | tee -a "$work/log"
 done
 python3 - "$work/log" <<'PY'
 from pathlib import Path
 import re, sys
-needed = set("rational_acyclic family exchange_track realization_v3 blocks_v3 central_groups".split())
+needed = set("rational_acyclic family exchange_track realization_v3 blocks_v3 central_groups index_bound torsion_representatives torsion_square torsion_upper".split())
 for line in Path(sys.argv[1]).read_text().splitlines():
     m = re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]*)\]",line)
     if m:
