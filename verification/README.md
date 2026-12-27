@@ -101,3 +101,7 @@ Run `bash verification/magnitudes.sh` separately. [Sources and definitions](../m
 ## Ideal pairs of size eleven
 
 Run `bash verification/obstructions.sh` separately. [Proof outline](../obstructions/) · [Clean build and axiom reports](https://github.com/taecoshida/lean-proofs/actions/runs/52121771309/job/161168069367).
+
+## Prescribed constants
+
+Run `bash verification/prescribed.sh` for the PTE project, large-prime witnesses, obstructions and simultaneous local criterion. [Clean build and axiom check](https://github.com/taecoshida/lean-proofs/actions/runs/52122991936/job/161171982829).
