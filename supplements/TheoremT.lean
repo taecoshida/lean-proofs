@@ -106,12 +106,14 @@ theorem bounds (hi : OrderInvariant) (hk : Kleitman) :
   refine ⟨?_, liminf_le_limsup up lo, ?_⟩
   · apply le_of_forall_lt
     intro c hc
-    exact le_liminf_of_le up.isCoboundedUnder_ge
-      ((eventual_lower (h_lower hi) hc).mono fun _ e => e.le)
+    obtain ⟨a, ha, hb⟩ := exists_between hc
+    exact lt_of_lt_of_le ha (le_liminf_of_le up.isCoboundedUnder_ge
+      ((eventual_lower (h_lower hi) hb).mono fun _ e => e.le))
   · apply le_of_forall_gt
     intro c hc
-    exact limsup_le_of_le lo.isCoboundedUnder_le
-      ((upper_transfer hk hc).mono fun _ e => e.le)
+    obtain ⟨a, ha, hb⟩ := exists_between hc
+    exact lt_of_le_of_lt (limsup_le_of_le lo.isCoboundedUnder_le
+      ((upper_transfer hk ha).mono fun _ e => e.le)) hb
 
 theorem logarithmic_order (hi : OrderInvariant) (hk : Kleitman) :
     (fun n => bits (h n)) =Θ[atTop] central := by

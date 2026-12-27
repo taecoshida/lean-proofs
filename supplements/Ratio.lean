@@ -30,9 +30,8 @@ private theorem half_limit :
   have h : (n : ℝ) = ((n % 2 : ℕ) : ℝ) + 2 * ((n / 2 : ℕ) : ℝ) := by
     exact_mod_cast (Nat.mod_add_div n 2).symm
   have h0 : (n : ℝ) ≠ 0 := by exact_mod_cast (show n ≠ 0 by omega)
-  try dsimp
   field_simp
-  all_goals linarith
+  linarith
 
 private theorem step_limit (a b : ℕ) :
     Tendsto (fun n : ℕ => ((n / 2 : ℕ) - (b : ℝ)) / ((n : ℝ) - a))
@@ -45,7 +44,7 @@ private theorem step_limit (a b : ℕ) :
   filter_upwards [eventually_gt_atTop a] with n hn
   have h0 : (n : ℝ) ≠ 0 := by exact_mod_cast (show n ≠ 0 by omega)
   have ha : (n : ℝ) - a ≠ 0 := sub_ne_zero.mpr (ne_of_gt (by exact_mod_cast hn))
-  try dsimp
+  dsimp
   rw [← sub_div, show (1:ℝ) - a / n = ((n : ℝ) - a) / n by rw [sub_div,div_self h0]]
   field_simp
 
@@ -79,7 +78,7 @@ theorem shifted_limit (a b : ℕ) (hab : b ≤ a) :
       have hc := (central_pos n).ne'
       simp only [shifted, Nat.sub_zero, Nat.cast_zero, sub_zero]
       field_simp
-      all_goals linarith
+      linarith
     | succ b =>
       apply ((ih b (by omega)).mul (step_limit a b)).congr'
       filter_upwards [eventually_ge_atTop (2*a+4)] with n hn
@@ -92,7 +91,7 @@ theorem shifted_limit (a b : ℕ) (hab : b ≤ a) :
       have hc := (central_pos n).ne'
       simp only [shifted]
       field_simp
-      all_goals linarith
+      linarith
 
 theorem capacity_limit :
     Tendsto (fun n => (capacity n : ℝ) / central n) atTop (𝓝 (3 / 2^15 : ℝ)) := by
@@ -102,7 +101,7 @@ theorem capacity_limit :
   apply h.congr'
   filter_upwards [eventually_ge_atTop 27] with n hn
   simp only [shifted, capacity, Nat.cast_sub (two_le_sum hn), Nat.cast_add,
-    Nat.cast_ofNat, Function.comp_apply, sub_div, add_div]
+    Nat.cast_ofNat, sub_div, add_div]
 
 theorem eventual_lower {x : ℕ → ℕ} (hx : ∀ n, 27 ≤ n → 2 ^ capacity n ≤ x n)
     {c : ℝ} (hc : c < 3 / 2^15) :
