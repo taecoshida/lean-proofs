@@ -145,3 +145,7 @@ Run `bash verification/seven.sh` to verify the two explicit complexes, all card 
 ## Coloring projections
 
 Run `bash verification/projections.sh` to rebuild the original group theorem and the finite-additive coloring for symmetric idempotents over ℤ[1/6]. [Clean build and axiom checks](https://github.com/taecoshida/lean-proofs/actions/runs/52133311007/job/161205009778).
+
+## Line sums across alphabets
+
+Run `bash verification/alphabet.sh` for the extremal functions, the sparse dimension bound, the presentation and incidence statements, and the binary classification. [Clean build and axiom checks](https://github.com/taecoshida/lean-proofs/actions/runs/52134180738/job/161207805215).
