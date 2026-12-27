@@ -29,13 +29,13 @@ To verify the accompanying source files, run `sha256sum -c verification/SHA256SU
 
 The [combined rebuild](https://github.com/taecoshida/lean-proofs/actions/runs/52113851928/job/161142793170) uses the same topology sources as this snapshot. The tested script is [verification/counting.sh](https://github.com/taecoshida/lean-proofs/blob/6a3a3fd51ff6d858e1929b5fcf0b797beefd15aa/verification/counting.sh) on the verification branch. Its contents are identical to the current `verification/replay.sh`. The script requires the axiom reports for seven key declarations, allowing only `propext`, `Classical.choice` and `Quot.sound`. In particular it checks the new `comparison` proof and both versions of the explicit [paper statement](../singular/Statement.lean).
 
-The [recorded checks](checks.json) list the selected declarations and their transitive axiom reports from the successful project builds. A hypothesis quantified in a theorem statement does not appear in `#print axioms`. The original reduction takes `Comparison` as an input. The proof in `singular/HomologyComparison.lean` supplies it. Both final declarations have no additional premises. The earlier deck project exposes `VPlan` and `UPlan`. The later [common deck constructions](../multi/) discharge the geometric requirements by a different proof. For the pinned-source theorem see the [remaining local uniqueness estimate](../density/). The [scope table](../README.md#hexagon) identifies open work. Challenge files are separate statement templates. The checks use the proof implementations.
+The [recorded checks](checks.json) list the selected declarations and their transitive axiom reports from the successful project builds. A hypothesis quantified in a theorem statement does not appear in `#print axioms`. The original reduction takes `Comparison` as an input. The proof in `singular/HomologyComparison.lean` supplies it. Both final declarations have no additional premises. The earlier deck project exposes `VPlan` and `UPlan`. The later [common deck constructions](../multi/) discharge the geometric requirements by a different proof. For the pinned-source theorem see the [remaining local uniqueness estimate](../density/) and the [alternative finite test](../seeds/). The [scope table](../README.md#hexagon) identifies open work. Challenge files are separate statement templates. The checks use the proof implementations.
 
 The original manuscripts are preserved in the [versioned archive](https://github.com/taecoshida/mathematical-discoveries/tree/d41465a411821a388967da50e4f039fb5c3ae4da/hexagon). Source and PDF integrity are tested separately there.
 
 ## Additional proofs across the nine preprints
 
-[Download the extension checks](extension-checks.json) to look up the declarations, the files requesting the checks, the axioms reported by Lean, the exact build commits and the jobs below. The 45 suites in that index cover 450 Lean files. The index lists 816 distinct names, including definitions and auxiliary results. Axiom reports do not show mathematical premises. See the [scope table](../README.md#hexagon) for the remaining hypotheses.
+[Download the extension checks](extension-checks.json) to look up the declarations, the files requesting the checks, the axioms reported by Lean, the exact build commits and the jobs below. The 46 suites in that index cover 462 Lean files. The index lists 840 distinct names, including definitions and auxiliary results. Axiom reports do not show mathematical premises. See the [scope table](../README.md#hexagon) for the remaining hypotheses.
 
 The original replay script predates these extensions. Each row below links to a clean build of the indicated extension and its dependencies. The final column links to the build record on the verification branch. Only the proof sources, documentation and local replay scripts are included here.
 
@@ -86,30 +86,33 @@ The original replay script predates these extensions. Each row below links to a 
 | [kernel](../kernel/) | 4 | [verification/kernel.sh](kernel.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52177030711/job/161345391813) |
 | [merger](../merger/) | 8 | [verification/merger.sh](merger.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52178319492/job/161349542238) |
 | [density](../density/) | 9 | [verification/density.sh](density.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52179276987/job/161352578573) |
+| [seeds](../seeds/) | 12 | [verification/seeds.sh](seeds.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52181959745/job/161361303152) |
 
 To rebuild all extensions in a fresh checkout, run the following from the repository root. Individual scripts can also be run separately.
 
 ```bash
 set -euo pipefail
 sha256sum -c verification/SHA256SUMS --quiet
-for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer direct directions nibble assembly powers tracks unpin links bruhat hamilton descent familycost eight nine enumerate bernoulli program universal long multi panel wire schedule kernel merger density; do
+for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer direct directions nibble assembly powers tracks unpin links bruhat hamilton descent familycost eight nine enumerate bernoulli program universal long multi panel wire schedule kernel merger density seeds; do
   bash "verification/$s.sh"
 done
 ```
 
 ## Replaying the three December extensions
 
-[Proof sources on main](https://github.com/taecoshida/lean-proofs/tree/92f25e2bb96fee4b8166df7194b44c74b33d651c) · [Declaration index](extension-checks.json) · [Replay script](recheck-three.sh)
+[Proof sources on main](https://github.com/taecoshida/lean-proofs/tree/faa178321f2143bca91c049853d5785d4188a863) · [Declaration index](extension-checks.json) · [Replay script](recheck-three.sh)
 
-Eleven clean builds linked above cover 101 new Lean files. The three final builds also compile the preceding dependencies of each result. The table counts the new files and the requested declarations only. The exported terms include their transitive dependencies.
+Twelve clean builds linked above cover 113 new Lean files. The three final builds also compile the preceding dependencies of each result. The table counts the new files and the requested declarations only. The exported terms include their transitive dependencies.
 
 | Paper | New files | Theorems | Definitions | Last module | Scope |
 |---|---:|---:|---:|---|---|
 | [08098v1](../schedule/) | 38 | 60 | 1 | [AllSubsets](../kernel/AllSubsets.lean) | [C1–C3](../schedule/CompleteFamily.lean), including all subsets at positive deficit. The tracks are [constructed](../schedule/AllTracks.lean). |
 | [09051v1](../multi/) | 38 | 56 | 8 | [CommonFamily](../multi/CommonFamily.lean) | All three main statements. The simultaneous bound improves to 1 + 5s + 9B. Both [cyclic](../long/FullCyclic.lean) [ranges](../universal/CyclicDeck.lean) are included. |
-| [09049v1](../density/) | 25 | 44 | 3 | [DensityConclusion](../density/DensityConclusion.lean) | Zero gap at θ = 0, the [high-density bound](../bernoulli/BlockGap.lean) and [lifting to larger densities](../density/UniformLift.lean) are unconditional. **The full supercritical conclusion is conditional.** |
+| [09049v1](../seeds/) | 37 | 67 | 4 | [FiniteCrossing](../seeds/FiniteCrossing.lean) | Zero gap at θ = 0, the [high-density bound](../bernoulli/BlockGap.lean) and [lifting to larger densities](../density/UniformLift.lean) are unconditional. **The full supercritical conclusion is conditional.** |
 
-For 09049, it remains to bound the chance that two large open clusters in a box fail to connect in the doubled box. The [remaining inequality](../merger/Merger.lean) only requires one center and a dimension-dependent threshold at arbitrarily large scales. A sequence of densities tending to the critical point from above suffices. [OrdinaryEstimate](../density/OrdinaryEstimate.lean) translates a published estimate into this requirement. Its proof takes the estimate as a hypothesis. Neither the axiom list nor the independent checkers discharge hypotheses.
+For 09049, one route is to bound the chance that two large open clusters in a box fail to connect in the doubled box. The [remaining inequality](../merger/Merger.lean) only requires one center and a dimension-dependent threshold at arbitrarily large scales. A sequence of densities tending to the critical point from above suffices. [OrdinaryEstimate](../density/OrdinaryEstimate.lean) translates a published estimate into this requirement. Its proof takes the estimate as a hypothesis.
+
+Another route uses an [increasing connection event](../seeds/SeedSpan.lean) for a fixed group of small boxes. The [two-arm bound](../seeds/IntervalArms.lean) is proved in Lean. The [finite criterion](../seeds/SeedCriterion.lean) needs a sufficiently high probability of connections at a lower density. Both routes still have an open input. Neither the axiom list nor the independent checkers discharge mathematical hypotheses.
 
 ### Local proof replay on 28 December 2026
 
@@ -119,13 +122,13 @@ Lean 4.37.1 (Linux x86-64) exported three lists using leanexport 3.1.0. On each 
 |---|---:|---|
 | kernel | 400,126,563 | `1ba69bb0f2d1ec52593433cdfc965e284208eb1a5adb481a95bb67f259e89ea8` |
 | multi | 217,926,935 | `caf324ed32e1192c6db37cceba9120978006999d771ecc07808ca1e6178591af` |
-| density | 191,431,130 | `eebcc07efd967bdd6a771c3ef637c7dca68c0d6be90145d6de5cc271e847b823` |
+| seeds | 205,100,543 | `480d1c8a196fb08501adbb3f47719921e0a101318a5e504d5492c7553304a11d` |
 
 The hashes identify the files checked locally. Fresh names and build paths may affect serialization. To reproduce the checks, run the following from the repository root with the complete Lean toolchain. The export for each suite is held in a temporary directory and removed on exit.
 
 ```bash
 set -euo pipefail
-for suite in kernel multi density; do
+for suite in kernel multi seeds; do
   bash verification/recheck-three.sh "$suite"
 done
 ```

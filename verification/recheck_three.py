@@ -10,7 +10,7 @@ from pathlib import Path
 GROUPS = {
     "multi": ("CommonFamily", 64, "universal long multi"),
     "kernel": ("AllSubsets", 61, "program panel wire schedule kernel"),
-    "density": ("DensityConclusion", 47, "bernoulli merger density"),
+    "seeds": ("FiniteCrossing", 71, "bernoulli merger density seeds"),
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 

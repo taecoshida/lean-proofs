@@ -2,10 +2,10 @@
   "date": "2026-12-28",
   "lean": "4.37.1",
   "description": "Selected transitive axiom reports from the extension builds. Each name is matched to a #print axioms command. Paths identify the file requesting the check. Explicit mathematical hypotheses appear in the Lean statements and must be inspected separately. A successful build does not establish the full paper.",
-  "suites": 45,
-  "modules": 450,
-  "reports": 816,
-  "distinct_names": 816,
+  "suites": 46,
+  "modules": 462,
+  "reports": 840,
+  "distinct_names": 840,
   "jobs": [
     {
       "name": "exchange",
@@ -2571,7 +2571,74 @@
           }
         }
       ]
+    },
+    {
+      "name": "seeds",
+      "modules": 12,
+      "script": "verification/seeds.sh",
+      "run_commit": "57c99a4fcb2cbdc99213e62c0be3ecfece0f8119",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52181959745/job/161361303152",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "seeds/BoundaryLabels.lean": [
+              "Seeds.loses_label"
+            ],
+            "seeds/Bulk.lean": [
+              "Seeds.block_derivative"
+            ],
+            "seeds/Derivative.lean": [
+              "Seeds.russo",
+              "Seeds.small_total"
+            ],
+            "seeds/FiniteCrossing.lean": [
+              "Seeds.finite_law",
+              "Seeds.certified",
+              "Seeds.sufficient",
+              "Seeds.paper_from_crossings",
+              "Seeds.crossing_obstruction"
+            ],
+            "seeds/IntervalArms.lean": [
+              "Seeds.two_arms",
+              "Seeds.small_fork"
+            ],
+            "seeds/SeedArms.lean": [
+              "Seeds.exit_at",
+              "Seeds.reaches_edge"
+            ],
+            "seeds/SeedCriterion.lean": [
+              "Seeds.mesh_mass",
+              "Seeds.finite_span",
+              "Seeds.gap_of_corridors"
+            ],
+            "seeds/SeedDrop.lean": [
+              "Seeds.drop_if_fork",
+              "Seeds.score_fall"
+            ],
+            "seeds/SeedLaw.lean": [
+              "Seeds.risk_bound"
+            ],
+            "seeds/SeedMesh.lean": [
+              "Seeds.adjacent",
+              "Seeds.mesh"
+            ],
+            "seeds/SeedSpan.lean": [
+              "Seeds.missing_le",
+              "Seeds.chosen_long"
+            ],
+            "seeds/Surface.lean": [
+              "Seeds.bulk_cost"
+            ]
+          }
+        }
+      ]
     }
   ],
-  "proofs_commit": "92f25e2bb96fee4b8166df7194b44c74b33d651c"
+  "proofs_commit": "faa178321f2143bca91c049853d5785d4188a863"
 }
