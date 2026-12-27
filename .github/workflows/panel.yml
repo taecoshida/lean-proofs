@@ -1,4 +1,4 @@
-name: Read all subpresentations using a signed inverse and complementary faces
+name: Build the signed complement dependency before the response matrix
 on:
   workflow_dispatch:
   push:
