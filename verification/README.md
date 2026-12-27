@@ -105,3 +105,7 @@ Run `bash verification/obstructions.sh` separately. [Proof outline](../obstructi
 ## Prescribed constants
 
 Run `bash verification/prescribed.sh` for the PTE project, large-prime witnesses, obstructions and simultaneous local criterion. [Clean build and axiom check](https://github.com/taecoshida/lean-proofs/actions/runs/52122991936/job/161171982829).
+
+## Sparse rank and the elementary abelian bounds
+
+Run `bash verification/fixed.sh`. [Clean build and axiom check](https://github.com/taecoshida/lean-proofs/actions/runs/52124913671/job/161178117068).
