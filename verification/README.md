@@ -31,3 +31,64 @@ The [combined rebuild](https://github.com/taecoshida/lean-proofs/actions/runs/52
 The [recorded checks](checks.json) list the selected declarations and their transitive axiom reports from the successful project builds. A hypothesis quantified in a theorem statement does not appear in `#print axioms`. The original reduction takes `Comparison` as an input. The proof in `singular/HomologyComparison.lean` supplies it. Both final declarations have no additional premises. For the deck project inspect `VPlan` and `UPlan`. The [scope table](../README.md#hexagon) identifies open work. Challenge files are separate statement templates. The checks use the proof implementations.
 
 The original manuscripts are preserved in the [versioned archive](https://github.com/taecoshida/mathematical-discoveries/tree/d41465a411821a388967da50e4f039fb5c3ae4da/hexagon). Source and PDF integrity are tested separately there.
+
+## Replaying Theorem T from an empty kernel environment
+
+[Source snapshot](https://github.com/taecoshida/lean-proofs/tree/f92f904a4579bab13044c6495d18a524d35adf85) · [Theorem 1.1](../singular/Statement.lean) · [Original comparison](../singular/HomologyComparison.lean)
+
+The GitHub build above recompiles the project. A separate local check on 27 December 2026 used Lean 4.37.1 to export six declarations and their transitive dependencies. The two proofs share the counting and realization results and some chain constructions. The check covers the proof terms, with the interpretation of the formal statement documented in [the comparison notes](../singular/README.md).
+
+| Check | Local result |
+|---|---|
+| Export | All six named theorems present, 24,140 theorem records including dependencies |
+| Axiom declarations in the export | `propext`, `Classical.choice`, `Quot.sound` |
+| `leanchecker --from-export` | Accepted in an initially empty Lean kernel environment, exit 0 |
+| `nanoda_bin` | Accepted the same export with the three-axiom allowlist, exit 0 |
+| Negative control for nanoda | Empty allowlist rejected at `propext`, exit 1 |
+
+The local export contained 214,190,439 bytes. Its SHA-256 was `b34ee7229568a25e486e05b27e90218e1002986c7065ee4ac0859f354669f025`. This identifies the tested file. Build paths and fresh names may affect serialization. Recreate the export locally using the following Bash commands in a fresh checkout with the complete Linux toolchain. The temporary directory is removed on exit.
+
+```bash
+set -euo pipefail
+root="$PWD"
+sha256sum -c verification/SHA256SUMS --quiet
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+export ELAN_TOOLCHAIN=leanprover/lean4:v4.37.1
+cd "$root/homotopy-types"
+lake exe cache get
+lake build Solution
+export LEAN_PATH="$work"
+cp "$root"/{supplements,dedekind,connection,comparison,singular}/*.lean "$work/"
+for unit in Counting Ratio TheoremT ZLogLog TopologyBridge Chains LowDegree \
+    Families Estimate Asymptotic CountingResult Stars Nerve Carriers Transport \
+    Tuples Simplices Uniform Geometry Compare Invariance TheoremTFinal \
+    SingularFrame Integral Quotients Fill Boxes Mesh Universal Subdivision \
+    Small Polyhedron HomologyComparison Statement; do
+  lake env lean -R "$work" -o "$work/$unit.olean" "$work/$unit.lean"
+done
+lake env leanexport Statement -- \
+  VertexCounting.paper_via_singular VertexCounting.paper_via_vietoris \
+  VertexCounting.integral_comparison VertexCounting.comparison \
+  VertexCounting.theorem_T VertexCounting.theorem_T_via_singular > "$work/T.export"
+sha256sum "$work/T.export"
+lake env leanchecker --from-export "$work/T.export"
+python3 - "$work" <<'PY'
+import json, sys
+from pathlib import Path
+work = Path(sys.argv[1])
+config = dict(use_stdin=False, export_file_path=str((work / "T.export").resolve()),
+              permitted_axioms=["propext", "Classical.choice", "Quot.sound"],
+              unpermitted_axiom_hard_error=True, num_threads=3,
+              nat_extension=True, string_extension=True)
+(work / "nanoda.json").write_text(json.dumps(config))
+config["permitted_axioms"] = []
+(work / "control.json").write_text(json.dumps(config))
+PY
+lake env nanoda_bin "$work/nanoda.json"
+if lake env nanoda_bin "$work/control.json" >"$work/control.log" 2>&1; then
+  echo 'The negative control unexpectedly passed' >&2
+  exit 1
+fi
+grep -F 'unpermitted axiom' "$work/control.log"
+```
