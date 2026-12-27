@@ -1,0 +1,36 @@
+name: Vietoris comparison
+on:
+  push:
+    branches: [verify/hexagon-20261227]
+    paths: ['comparison/**', '.github/workflows/comparisons.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check the comparison lemmas
+        working-directory: homotopy-types
+        env:
+          LEAN_NUM_THREADS: "3"
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install leanprover/lean4:v4.37.1
+          lean --version
+          lake exe cache get
+          cp ../comparison/*.lean .
+          export LEAN_PATH="$PWD"
+          lake build HomotopyTypes.Homology
+          for f in Carriers Transport Tuples Simplices Uniform Geometry Compare; do
+            if [ -f "$f.lean" ]; then
+              lake env lean -o "$f.olean" "$f.lean" | tee "$f.log"
+              if grep -Eq 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' "$f.log"; then exit 1; fi
+            fi
+          done
