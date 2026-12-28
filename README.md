@@ -5,6 +5,29 @@ Lean 4 formalizations of results from preprints by Tae Coshida, most of them pre
 
 ## Hexagon
 
+[Preprints and TeX sources](https://github.com/taecoshida/mathematical-discoveries#hexagon) · [Reproduction instructions](verification/)
+
+Each link in the middle column opens a fixed snapshot. The scope column identifies selected results. For Knudsen–Weinberger, the [declaration map](https://github.com/taecoshida/knudsen-weinberger/blob/ae4328d10df43da376f1bd7a3606b97d65c523e7/lean/coverage.tsv) lives alongside the manuscript. Mathematical arguments outside the listed statements require separate review.
+
+<!-- papers:start -->
+
+| Hexagon | Lean entry point | Selected scope |
+|---|---|---|
+| [2612.07427v4](https://hexagonmath.org/2612.07427v4) | [Homotopy types of simplicial complexes](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/singular/Statement.lean) | Two proofs of Theorem 1.1 using singular homology and Vietoris comparison |
+| [2612.09681v1](https://hexagonmath.org/2612.09681v1) | [Regularization and the Knudsen–Weinberger conjecture](https://github.com/taecoshida/knudsen-weinberger/blob/ae4328d10df43da376f1bd7a3606b97d65c523e7/lean/CLAIMS.md) | Six formal statements. The correspondence with the literature and the examples are argued in the paper. |
+| [2612.08097v2](https://hexagonmath.org/2612.08097v2) | [Torsion realization in fixed dimension](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/powers/PowerLimit.lean) | Direct-power limits. The lower-envelope deduction is in the paper. |
+| [2612.08098v2](https://hexagonmath.org/2612.08098v2) | [Simultaneous realization and face exchanges](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/schedule/CompleteFamily.lean) | Joint realizations, profile criterion and distance with the stated size assumptions |
+| [2612.09051v2](https://hexagonmath.org/2612.09051v2) | [Common homology decks](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/multi/CommonFamily.lean) | Finite-family construction with a common deck of proper induced subcomplexes |
+| [2612.09049v2](https://hexagonmath.org/2612.09049v2) | [Poincaré inequality for a pinned source](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/shore/PinnedGap.lean) | Uniform gap in the strictly supercritical regime and vanishing when the percolation probability is zero |
+| [2612.08086v2](https://hexagonmath.org/2612.08086v2) | [Kochen–Specker coloring of rational directions](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/descent/AnotherColoring.lean) | Second coloring construction by lattice descent for the specified directions |
+| [2612.05144v4](https://hexagonmath.org/2612.05144v4) | [Line sums and sharp imbalance thresholds](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/alphabet/AllThresholds.lean) | Fixed-alphabet threshold theorem. See the coverage notes for the separate realization results. |
+| [2612.03780v2](https://hexagonmath.org/2612.03780v2) | [Local minima for the size-eleven Prouhet–Tarry–Escott problem](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/prescribed/Simultaneous.lean) | Prescribed constant and simultaneous local splitting. Global ideal solutions remain outside the claim. |
+| [2612.03617v2](https://hexagonmath.org/2612.03617v2) | [Integer kernel heights under Kronecker products](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/kronecker-height/Solution.lean) | Extremal heights and square spectrum |
+
+<!-- papers:end -->
+
+### Earlier editions and detailed verification notes
+
 [Original PDFs and TeX for all nine preprints](https://github.com/taecoshida/mathematical-discoveries/tree/d41465a411821a388967da50e4f039fb5c3ae4da/hexagon) · [Rebuild instructions and checks](verification/)
 
 Snapshot of 28 December 2026. The table records specific verified statements. None of these rows certifies that every assertion of the paper is formalized. The new proofs and verification tooling were prepared with AI assistance. The original Palomar project files are unchanged.
