@@ -8,9 +8,11 @@ This separate note gives another proof of the asymptotic order in [Theorem 1.1 o
 
 The note cites v3 of the original paper. See also [the original paper, v4](https://hexagonmath.org/2612.07427v4). [Manuscript checksums](paper/SHA256SUMS) cover the TeX submitted to Hexagon and the local PDF deposited on Zenodo.
 
+[Limit.lean](Limit.lean) derives `N.double_log_limit` from `N.neon`: the ratio of the base-two double logarithm of h(n) to n tends to 1. The [workflow](../.github/workflows/short-proof.yml) runs the same replay and prints the transitive axiom reports for both results. The original 49-file proof snapshot is unchanged apart from the replay instructions and manifest.
+
 ## Reproduce
 
-With Lean and Lake installed, run `bash replay.sh` in this directory. For an offline run set MATHLIB_ROOT to an absolute path to a built copy of mathlib at 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf. If needed set PACKAGES to the directory containing its dependencies. The script checks the hashes and builds all 49 Lean files in a temporary directory. Expect `Neon short proof PASS`. Gates.lean may take several minutes. To regenerate the finite tables run `python3 gates.py | diff - Gates.lean`.
+With Lean and Lake installed, run `bash replay.sh` in this directory. For an offline run set MATHLIB_ROOT to an absolute path to a built copy of mathlib at 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf. If needed set PACKAGES to the directory containing its dependencies. The script checks the hashes and builds all 50 Lean files in a temporary directory. Expect `Neon short proof PASS`. Gates.lean may take several minutes. To regenerate the finite tables run `python3 gates.py | diff - Gates.lean`.
 
 The actual homotopy quotient is used. For n ≥ 46 the proof constructs at least 2^(B(n−42)−1) types, where B(m) is the central binomial coefficient. N.neon gives the explicit logarithmic lower bound, the asymptotic order and the double logarithm estimate. Audit.lean checks the dependency graph and permits only propext, Classical.choice and Quot.sound. General homology, comparison and upper-bound material was adapted from [the earlier Lean development](https://github.com/taecoshida/lean-proofs/tree/003b60e982776fea652cf7a2a9f7adb146b3f813).
 

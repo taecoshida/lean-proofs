@@ -26,8 +26,17 @@ bash run HomotopyTypes/Homology Solution Counting Ratio TheoremT ZLogLog Topolog
   Chains LowDegree Families Estimate Asymptotic CountingResult Stars Nerve Carriers Transport \
   Tuples Simplices Uniform Geometry Compare SingularFrame Integral Quotients Fill Boxes Mesh \
   Universal Subdivision Small Polyhedron HomologyComparison Separation Recurrence Path Base \
-  Geo Link Seq Signs Charge Zero Gates Cyclic Bridge Readout Build Audit
-cat Audit.log
+  Geo Link Seq Signs Charge Zero Gates Cyclic Bridge Readout Build Audit Limit
+cat Audit.log Limit.log
+python3 - <<'PY'
+import re
+from pathlib import Path
+for module, name in [('Audit', 'N.neon'), ('Limit', 'N.double_log_limit')]:
+    report = Path(module + '.log').read_text()
+    match = re.search(re.escape("'" + name + "' depends on axioms: [") + r"([^\]]*)\]", report)
+    if not match or set(match[1].split(', ')) - {'propext', 'Classical.choice', 'Quot.sound'}:
+        raise SystemExit('Missing or unexpected axiom report for ' + name)
+PY
 grep -q '^PASS:' Audit.log
 if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler|uses .sorry.|error:|available: true' *.log HomotopyTypes/*.log; then exit 1; fi
 echo 'Neon short proof PASS'
