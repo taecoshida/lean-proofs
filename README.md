@@ -5,7 +5,7 @@ Lean 4 formalizations of results from preprints by Tae Coshida, most of them pre
 
 ## Hexagon
 
-[Preprints and TeX sources](https://github.com/taecoshida/mathematical-discoveries#hexagon) · [Reproduction instructions](verification/)
+[Research Timeline](https://github.com/taecoshida/mathematical-discoveries/blob/main/RESEARCH_TIMELINE.md) · [Preprints and TeX sources](https://github.com/taecoshida/mathematical-discoveries#hexagon) · [Reproduction instructions](verification/)
 
 Each link in the middle column opens a fixed snapshot. The scope column identifies selected results. For Knudsen–Weinberger, the [declaration map](https://github.com/taecoshida/knudsen-weinberger/blob/ae4328d10df43da376f1bd7a3606b97d65c523e7/lean/coverage.tsv) lives alongside the manuscript. Mathematical arguments outside the listed statements require separate review.
 
@@ -29,7 +29,7 @@ Each link in the middle column opens a fixed snapshot. The scope column identifi
 
 ### Earlier editions and detailed verification notes
 
-[Original PDFs and TeX for all nine preprints](https://github.com/taecoshida/mathematical-discoveries/tree/d41465a411821a388967da50e4f039fb5c3ae4da/hexagon) · [Rebuild instructions and checks](verification/)
+[Original PDFs and TeX for the nine-paper archive of 27 December](https://github.com/taecoshida/mathematical-discoveries/tree/d41465a411821a388967da50e4f039fb5c3ae4da/hexagon) · [Rebuild instructions and checks](verification/)
 
 Snapshot of 28 December 2026. The table records specific verified statements. None of these rows certifies that every assertion of the paper is formalized. The new proofs and verification tooling were prepared with AI assistance. The original Palomar project files are unchanged.
 
