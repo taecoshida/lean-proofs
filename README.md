@@ -23,6 +23,7 @@ Each link in the middle column opens a fixed snapshot. The scope column identifi
 | [2612.05144v4](https://hexagonmath.org/2612.05144v4) | [Line sums and sharp imbalance thresholds](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/alphabet/AllThresholds.lean) | Fixed-alphabet threshold theorem. See the coverage notes for the separate realization results. |
 | [2612.03780v2](https://hexagonmath.org/2612.03780v2) | [Local minima for the size-eleven Prouhet–Tarry–Escott problem](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/prescribed/Simultaneous.lean) | Prescribed constant and simultaneous local splitting. Global ideal solutions remain outside the claim. |
 | [2612.03617v2](https://hexagonmath.org/2612.03617v2) | [Integer kernel heights under Kronecker products](https://github.com/taecoshida/lean-proofs/blob/8d1852c504878a0e2e5295384e2ead429bdfee87/kronecker-height/Solution.lean) | Extremal heights and square spectrum |
+| [2612.09971v1](https://hexagonmath.org/2612.09971v1) | [Counting homotopy types by allowing interference](https://github.com/taecoshida/lean-proofs/blob/33fcba21a496a016e4835db60b280cd57bfa3af1/allowing-interference/Build.lean) | Two-rate construction and cyclic homology, explicit lower bound for n ≥ 46, logarithmic order and double logarithm |
 
 <!-- papers:end -->
 

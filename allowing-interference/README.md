@@ -2,9 +2,11 @@
 
 Tae Coshida · Lean 4.37.1 · mathlib v4.37.1 · proof snapshot R1c
 
-[Zenodo v1](https://doi.org/10.5281/zenodo.25704825) · [Two-page note](paper/CountingHomotopyTypes.pdf) · [TeX](paper/CountingHomotopyTypes.tex) · [Statement](Build.lean) · [Kernel dependency check](Audit.log)
+[Hexagon 2612.09971v1](https://hexagonmath.org/2612.09971v1) · [Zenodo v1](https://doi.org/10.5281/zenodo.25704825) · [Two-page note](paper/CountingHomotopyTypes.pdf) · [TeX](paper/CountingHomotopyTypes.tex) · [Statement](Build.lean) · [Kernel dependency check](Audit.log)
 
 This separate note gives another proof of the asymptotic order in [Theorem 1.1 of the earlier paper](https://hexagonmath.org/2612.07427v3). Two growth rates let the construction tolerate contributions from earlier layers. The numerical bound is weaker. The earlier realization theorem is not a dependency.
+
+The note cites v3 of the original paper. See also [the original paper, v4](https://hexagonmath.org/2612.07427v4). [Manuscript checksums](paper/SHA256SUMS) cover the TeX submitted to Hexagon and the local PDF deposited on Zenodo.
 
 ## Reproduce
 
