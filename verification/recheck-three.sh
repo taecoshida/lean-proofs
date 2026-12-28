@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Rebuild one of the three dependency trees, then replay the selected proofs.
+# Rebuild one of the dependency trees, then replay the selected proofs.
 set -euo pipefail
 case "${1-}" in
-  multi|kernel|seeds) suite="$1" ;;
-  *) echo "usage: bash verification/recheck-three.sh multi|kernel|seeds" >&2; exit 2 ;;
+  multi|kernel|seeds|shore) suite="$1" ;;
+  *) echo "usage: bash verification/recheck-three.sh multi|kernel|seeds|shore" >&2; exit 2 ;;
 esac
 here=$(cd "$(dirname "$0")" && pwd)
 (cd "$here/.." && sha256sum -c verification/SHA256SUMS --quiet)

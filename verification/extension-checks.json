@@ -2,10 +2,10 @@
   "date": "2026-12-28",
   "lean": "4.37.1",
   "description": "Selected transitive axiom reports from the extension builds. Each name is matched to a #print axioms command. Paths identify the file requesting the check. Explicit mathematical hypotheses appear in the Lean statements and must be inspected separately. A successful build does not establish the full paper.",
-  "suites": 46,
-  "modules": 462,
-  "reports": 840,
-  "distinct_names": 840,
+  "suites": 47,
+  "modules": 490,
+  "reports": 876,
+  "distinct_names": 876,
   "jobs": [
     {
       "name": "exchange",
@@ -2638,7 +2638,118 @@
           }
         }
       ]
+    },
+    {
+      "name": "shore",
+      "modules": 28,
+      "script": "verification/shore.sh",
+      "run_commit": "10165d7111a4663d87f9ab9f59d93b697fe7d911",
+      "job": "https://github.com/taecoshida/lean-proofs/actions/runs/52199662335/job/161418287410",
+      "conclusion": "success",
+      "reports": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "by_file": {
+            "shore/Advance.lean": [
+              "Shore.progress"
+            ],
+            "shore/Amplify.lean": [
+              "Shore.amplify"
+            ],
+            "shore/Array.lean": [
+              "Shore.good_pair"
+            ],
+            "shore/ConnectionScale.lean": [
+              "Shore.regular",
+              "Shore.supercritical_gap"
+            ],
+            "shore/Contact.lean": [
+              "Shore.many_contacts"
+            ],
+            "shore/Corridor.lean": [
+              "Shore.likely"
+            ],
+            "shore/Escape.lean": [
+              "Shore.escape"
+            ],
+            "shore/Growth.lean": [
+              "Shore.grow_step"
+            ],
+            "shore/Island.lean": [
+              "Shore.island_edge"
+            ],
+            "shore/Layers.lean": [
+              "Shore.dominate"
+            ],
+            "shore/Many.lean": [
+              "Shore.many"
+            ],
+            "shore/Midpoint.lean": [
+              "Shore.midpoint"
+            ],
+            "shore/Moment.lean": [
+              "Shore.at_sea"
+            ],
+            "shore/Ocean.lean": [
+              "Shore.access"
+            ],
+            "shore/OpenMass.lean": [
+              "Shore.abundant_paths",
+              "Shore.pigeon"
+            ],
+            "shore/PinnedGap.lean": [
+              "Shore.pinned_gap",
+              "Shore.uniform_bound"
+            ],
+            "shore/ReachSites.lean": [
+              "Shore.across",
+              "Shore.freeze_reach"
+            ],
+            "shore/Repeat.lean": [
+              "Shore.on_win",
+              "Shore.wager"
+            ],
+            "shore/Reseed.lean": [
+              "Shore.resample"
+            ],
+            "shore/Rim.lean": [
+              "Shore.rim_tail"
+            ],
+            "shore/Senders.lean": [
+              "Shore.enough"
+            ],
+            "shore/SplitTrial.lean": [
+              "Shore.harris",
+              "Shore.merged"
+            ],
+            "shore/SurfaceTail.lean": [
+              "Shore.tail"
+            ],
+            "shore/Trapped.lean": [
+              "Shore.high_price",
+              "Shore.low_price"
+            ],
+            "shore/Trials.lean": [
+              "Shore.step"
+            ],
+            "shore/TwoSides.lean": [
+              "Shore.dichotomy"
+            ],
+            "shore/Wide.lean": [
+              "Shore.wide_gap_of_corridors"
+            ],
+            "shore/Window.lean": [
+              "Shore.plenty",
+              "Shore.window"
+            ]
+          }
+        }
+      ]
     }
   ],
-  "proofs_commit": "faa178321f2143bca91c049853d5785d4188a863"
+  "proofs_commit": "8d1852c504878a0e2e5295384e2ead429bdfee87"
 }

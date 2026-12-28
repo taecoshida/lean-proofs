@@ -35,7 +35,7 @@ The original manuscripts are preserved in the [versioned archive](https://github
 
 ## Additional proofs across the nine preprints
 
-[Download the extension checks](extension-checks.json) to look up the declarations, the files requesting the checks, the axioms reported by Lean, the exact build commits and the jobs below. The 46 suites in that index cover 462 Lean files. The index lists 840 distinct names, including definitions and auxiliary results. Axiom reports do not show mathematical premises. See the [scope table](../README.md#hexagon) for the remaining hypotheses.
+[Download the extension checks](extension-checks.json) to look up the declarations, the files requesting the checks, the axioms reported by Lean, the exact build commits and the jobs below. The 47 suites in that index cover 490 Lean files. The index lists 876 distinct names, including definitions and auxiliary results. Axiom reports do not show mathematical premises. See the [scope table](../README.md#hexagon) for the precise scope of each formalization.
 
 The original replay script predates these extensions. Each row below links to a clean build of the indicated extension and its dependencies. The final column links to the build record on the verification branch. Only the proof sources, documentation and local replay scripts are included here.
 
@@ -87,18 +87,35 @@ The original replay script predates these extensions. Each row below links to a 
 | [merger](../merger/) | 8 | [verification/merger.sh](merger.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52178319492/job/161349542238) |
 | [density](../density/) | 9 | [verification/density.sh](density.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52179276987/job/161352578573) |
 | [seeds](../seeds/) | 12 | [verification/seeds.sh](seeds.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52181959745/job/161361303152) |
+| [shore](../shore/) | 28 | [verification/shore.sh](shore.sh) | [Pass](https://github.com/taecoshida/lean-proofs/actions/runs/52199662335/job/161418287410) |
 
 To rebuild all extensions in a fresh checkout, run the following from the repository root. Individual scripts can also be run separately.
 
 ```bash
 set -euo pipefail
 sha256sum -c verification/SHA256SUMS --quiet
-for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer direct directions nibble assembly powers tracks unpin links bruhat hamilton descent familycost eight nine enumerate bernoulli program universal long multi panel wire schedule kernel merger density seeds; do
+for s in extra magnitudes obstructions prescribed fixed kalai layers extrema pins lifting newman removal seven projections alphabet slots simultaneous ordered transfer direct directions nibble assembly powers tracks unpin links bruhat hamilton descent familycost eight nine enumerate bernoulli program universal long multi panel wire schedule kernel merger density seeds shore; do
   bash "verification/$s.sh"
 done
 ```
 
+## Full pinned-source theorem
+
+[Source snapshot](https://github.com/taecoshida/lean-proofs/tree/8d1852c504878a0e2e5295384e2ead429bdfee87) · [Proof guide](../shore/) · [GitHub clean build](https://github.com/taecoshida/lean-proofs/actions/runs/52199662335/job/161418287410)
+
+The [final Lean statement](../shore/PinnedGap.lean) has both implications of Hexagon 2612.09049v1 with the paper's own assumptions. It covers every strictly supercritical p < 1. An alternative proof controls connections through an enlarged window and uses density lifting. The earlier local uniqueness implication and the test at width 16r remain useful sufficient conditions.
+
+Run `bash verification/shore.sh` to compile all 115 project modules. This checks 214 distinct declarations, including 36 in the 28 new files. The external replay below covers the same 214 declarations and their dependencies, including the original four checks from the pinned-source supplement.
+
+```bash
+bash verification/recheck-three.sh shore
+```
+
+On 28 December 2026 the local export contained 209 requested theorems and 5 requested definitions, including `Shore.pinned_gap` and `Shore.uniform_bound`. Its only axioms were `propext`, `Classical.choice` and `Quot.sound`. Both Lean 4.37.1's `leanchecker --from-export` and nanoda accepted the export. The negative control with no axioms permitted failed as expected. The local export had 213,005,529 bytes and SHA-256 `dfac7783cb9c576f7375ec15996c8a12b56b693e2f8e86f976f6b01386ec8fc6`. Generated names can differ across machines.
+
 ## Replaying the three December extensions
+
+This historical replay predates [the full pinned-source proof](#full-pinned-source-theorem).
 
 [Proof sources on main](https://github.com/taecoshida/lean-proofs/tree/faa178321f2143bca91c049853d5785d4188a863) · [Declaration index](extension-checks.json) · [Replay script](recheck-three.sh)
 
@@ -108,11 +125,11 @@ Twelve clean builds linked above cover 113 new Lean files. The three final build
 |---|---:|---:|---:|---|---|
 | [08098v1](../schedule/) | 38 | 60 | 1 | [AllSubsets](../kernel/AllSubsets.lean) | [C1–C3](../schedule/CompleteFamily.lean), including all subsets at positive deficit. The tracks are [constructed](../schedule/AllTracks.lean). |
 | [09051v1](../multi/) | 38 | 56 | 8 | [CommonFamily](../multi/CommonFamily.lean) | All three main statements. The simultaneous bound improves to 1 + 5s + 9B. Both [cyclic](../long/FullCyclic.lean) [ranges](../universal/CyclicDeck.lean) are included. |
-| [09049v1](../seeds/) | 37 | 67 | 4 | [FiniteCrossing](../seeds/FiniteCrossing.lean) | Zero gap at θ = 0, the [high-density bound](../bernoulli/BlockGap.lean) and [lifting to larger densities](../density/UniformLift.lean) are unconditional. **The full supercritical conclusion is conditional.** |
+| [09049v1](../seeds/) | 37 | 67 | 4 | [FiniteCrossing](../seeds/FiniteCrossing.lean) | Zero gap at θ = 0, the [high-density bound](../bernoulli/BlockGap.lean) and [lifting to larger densities](../density/UniformLift.lean) are unconditional. The seed suite stops at a conditional criterion. The [subsequent proof](../shore/) obtains the full result. |
 
-For 09049, one route is to bound the chance that two large open clusters in a box fail to connect in the doubled box. The [remaining inequality](../merger/Merger.lean) only requires one center and a dimension-dependent threshold at arbitrarily large scales. A sequence of densities tending to the critical point from above suffices. [OrdinaryEstimate](../density/OrdinaryEstimate.lean) translates a published estimate into this requirement. Its proof takes the estimate as a hypothesis.
+For 09049, one route is to bound the chance that two large open clusters in a box fail to connect in the doubled box. The [sufficient inequality](../merger/Merger.lean) only requires one center and a dimension-dependent threshold at arbitrarily large scales. A sequence of densities tending to the critical point from above suffices. [OrdinaryEstimate](../density/OrdinaryEstimate.lean) translates a published estimate into this requirement. Its proof takes the estimate as a hypothesis.
 
-Another route uses an [increasing connection event](../seeds/SeedSpan.lean) for a fixed group of small boxes. The [two-arm bound](../seeds/IntervalArms.lean) is proved in Lean. The [finite criterion](../seeds/SeedCriterion.lean) needs a sufficiently high probability of connections at a lower density. Both routes still have an open input. Neither the axiom list nor the independent checkers discharge mathematical hypotheses.
+Another route uses an [increasing connection event](../seeds/SeedSpan.lean) for a fixed group of small boxes. The [two-arm bound](../seeds/IntervalArms.lean) is proved in Lean. The [finite criterion](../seeds/SeedCriterion.lean) needs a sufficiently high probability of connections at a lower density. The [wider connection criterion](../shore/Wide.lean) can now be applied using [a proved probability bound](../shore/ConnectionScale.lean).
 
 ### Local proof replay on 28 December 2026
 

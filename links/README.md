@@ -1,6 +1,6 @@
 # A reduction to ordinary local uniqueness
 
-For [2612.09049v1](https://hexagonmath.org/2612.09049v1), the remaining percolation input is [stated explicitly](LocalUniqueness.lean) as `Links.bernoulli_input`. The Lean proof of `Links.pinned_source` uses that hypothesis. The zero-gap theorem [requires no such input](../pins/ZeroGap.lean). Run `bash verification/links.sh`.
+For [2612.09049v1](https://hexagonmath.org/2612.09049v1), the remaining percolation input is [stated explicitly](LocalUniqueness.lean) as `Links.bernoulli_input`. The Lean proof of `Links.pinned_source` uses that hypothesis. The [full gap theorem](../shore/PinnedGap.lean) now follows from a separate site exploration argument. The zero-gap theorem [requires no such input](../pins/ZeroGap.lean). Run `bash verification/links.sh`.
 
 For the ordinary iid Bernoulli field let H(s) consist of sites whose full open cluster has ℓ¹ diameter at least s. The input S1 at p requires both probabilities below to decay faster than every inverse power of r, uniformly in the center u.
 

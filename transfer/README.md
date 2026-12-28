@@ -10,4 +10,4 @@ This extension for [2612.09049v1](https://hexagonmath.org/2612.09049v1) connects
 
 For any cylinder function and any enclosing cube of radius at least one centered at a pin, `BoxTransfer.support_bound` gives the variance inequality with constant p^m/m, where m is the number of noncentral sites. This bound depends on the support. For 0 < p < 1 and positive dimension, `BoxTransfer.gap_bound` transfers **any common lower bound** on the one-pin box gaps along arbitrarily large radii to the infinite lattice, for every nonempty finite set of pins. The set need not be connected. No loss in the constant occurs.
 
-The hypothesis of `positive_of_boxes` is explicit. A uniform positive lower bound in the supercritical regime still needs a proof. The bound p^m/m alone tends to zero as the radius grows.
+The hypothesis of `positive_of_boxes` is explicit. The [full gap theorem](../shore/PinnedGap.lean) now follows from a separate site exploration argument. The bound p^m/m alone tends to zero as the radius grows.

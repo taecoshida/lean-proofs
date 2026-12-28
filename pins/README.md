@@ -9,4 +9,4 @@
 - [Vanishing](Vanishing.lean) proves measurability of the path tests and applies dominated convergence as the site leaves every finite set.
 - [Variational](Variational.lean) defines the gap via the infimum of energy divided by variance over real cylinder functions of positive variance. The sum for the energy has finite support. The trial function is the unnormalized indicator at one free site. Its variance cancels the identical factor in the energy.
 
-This proof does not require a critical nonpercolation theorem. The supercritical finite-volume and infinite-volume lower bounds remain open in this formalization.
+This proof does not require a critical nonpercolation theorem. The [full gap theorem](../shore/PinnedGap.lean) now follows from a separate site exploration argument.

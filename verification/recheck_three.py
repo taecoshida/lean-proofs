@@ -11,6 +11,7 @@ GROUPS = {
     "multi": ("CommonFamily", 64, "universal long multi"),
     "kernel": ("AllSubsets", 61, "program panel wire schedule kernel"),
     "seeds": ("FiniteCrossing", 71, "bernoulli merger density seeds"),
+    "shore": ("PinnedGap", 214, "pins ordered transfer unpin links bernoulli merger density seeds shore"),
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -21,6 +22,10 @@ def targets(suite):
     jobs = {j["name"]: j for j in index["jobs"]}
     names = [name for g in group.split() for report in jobs[g]["reports"]
              for ns in report["by_file"].values() for name in ns]
+    if suite == "shore":
+        # The original supplement predates the extension index.
+        names.extend(["PinnedSource.palette_size", "PinnedSource.separate",
+                      "PinnedSource.error_bound", "PinnedSource.comparison"])
     if len(names) != total or len(set(names)) != total:
         raise ValueError(f"Expected {total} distinct targets for {suite}")
     return module, sorted(names)

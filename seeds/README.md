@@ -1,6 +1,6 @@
 # A finite increasing connection test
 
-This gives a second route to the supercritical direction of [2612.09049v1](https://hexagonmath.org/2612.09049v1). Run `bash verification/seeds.sh` for the clean build. The two-arm estimate is unconditional. The full supercritical result still requires a crossing probability estimate or, alternatively, the [previous local uniqueness estimate](../density/).
+This gives a second route to the supercritical direction of [2612.09049v1](https://hexagonmath.org/2612.09049v1). Run `bash verification/seeds.sh` for the clean build. The two-arm estimate is unconditional. [The full result](../shore/) uses the two-arm estimate from this directory with a more flexible path radius.
 
 ## Statement
 
@@ -13,7 +13,7 @@ Fix d ≥ 2 and densities 0 < p < u < 1. Take integers 1 ≤ r and 0 ≤ s ≤ r
 * r · (u−p) · p^M ≥ K · 3^d · M, and
 * the chance at p that the event fails is at most 1/K.
 
-A single successful test suffices. In particular the same conclusion holds if, for one fixed s, the event has the required probability at arbitrarily large r. The [full paper implication](FiniteCrossing.lean) takes the existence of certificates for every strictly supercritical u as a hypothesis. Establishing this for the entire interval above the critical point remains open here. No uniqueness or percolation assumption enters the proof of the finite test itself.
+A single successful test suffices. In particular the same conclusion holds if, for one fixed s, the event has the required probability at arbitrarily large r. The [full paper implication](FiniteCrossing.lean) takes the existence of certificates for every strictly supercritical u as a hypothesis. The proof in [Wide](../shore/Wide.lean) allows a larger fixed multiple of r in place of 16r. [ConnectionScale](../shore/ConnectionScale.lean) verifies this version. No uniqueness or percolation assumption enters the proof of the finite test itself.
 
 ## Why the starting points can differ
 
