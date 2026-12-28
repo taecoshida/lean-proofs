@@ -12,7 +12,7 @@ theorem double_log_limit :
   have hn : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
   have small : (fun _ : ℕ => (1 : ℝ)) =o[atTop] (fun n : ℕ => (n : ℝ)) :=
     (isLittleO_const_id_atTop (1 : ℝ)).comp_tendsto hn
-  have err : Tendsto (fun n : ℕ => residual h n / (n : ℝ)) atTop (𝓝 0) :=
+  have err : Tendsto (fun n : ℕ => VertexCounting.residual h n / (n : ℝ)) atTop (𝓝 0) :=
     (neon.2.2.trans_isLittleO small).tendsto_div_nhds_zero
   have logs : Tendsto (fun n : ℕ => Real.log (n : ℝ) / (n : ℝ)) atTop (𝓝 0) :=
     Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero.comp hn
@@ -23,7 +23,11 @@ theorem double_log_limit :
   apply key.congr'
   filter_upwards [eventually_ge_atTop 1] with n hn'
   have nz : (n : ℝ) ≠ 0 := by exact_mod_cast (show n ≠ 0 by omega)
-  simp only [residual, bits, sub_div, div_self nz]
+  change (Real.log (VertexCounting.bits (h n)) / Real.log 2 -
+    ((n : ℝ) - VertexCounting.bits n / 2)) / (n : ℝ) +
+    (1 - Real.log (n : ℝ) / (n : ℝ) / Real.log 2 / 2) = _
+  rw [sub_div, sub_div (n : ℝ), div_self nz]
+  unfold VertexCounting.bits
   ring
 
 end N
