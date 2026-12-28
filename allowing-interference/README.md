@@ -2,7 +2,7 @@
 
 Tae Coshida · Lean 4.37.1 · mathlib v4.37.1 · proof snapshot R1c
 
-[Two-page note](paper/CountingHomotopyTypes.pdf) · [TeX](paper/CountingHomotopyTypes.tex) · [Statement](Build.lean) · [Kernel dependency check](Audit.log)
+[Zenodo v1](https://doi.org/10.5281/zenodo.25704825) · [Two-page note](paper/CountingHomotopyTypes.pdf) · [TeX](paper/CountingHomotopyTypes.tex) · [Statement](Build.lean) · [Kernel dependency check](Audit.log)
 
 This separate note gives another proof of the asymptotic order in [Theorem 1.1 of the earlier paper](https://hexagonmath.org/2612.07427v3). Two growth rates let the construction tolerate contributions from earlier layers. The numerical bound is weaker. The earlier realization theorem is not a dependency.
 
@@ -15,6 +15,7 @@ The actual homotopy quotient is used. For n ≥ 46 the proof constructs at least
 ## Manuscript and code
 
 The text was primarily AI-generated. AI tools contributed to the proof search, manuscript and formalization. Human checking and understanding cover part of the contribution. The formal verification concerns the Lean statements. It does not certify novelty or peer review. The manuscript files in paper/ are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 | R2 | R1c files and scope |
 |---|---|
 | Theorem | Build.lean, N.strong and N.neon. The antichain bound uses h_upper and dedekind_limit. |
