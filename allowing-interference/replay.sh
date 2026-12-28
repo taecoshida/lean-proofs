@@ -19,7 +19,7 @@ lean --version | grep -F '4.37.1'
 D=$(mktemp -d)
 echo "Isolated build: $D"
 mkdir -p "$D/HomotopyTypes"
-cp *.lean run "$D"
+cp *.lean run lean-toolchain "$D"
 cp HomotopyTypes/Homology.lean "$D/HomotopyTypes"
 cd "$D"
 bash run HomotopyTypes/Homology Solution Counting Ratio TheoremT ZLogLog TopologyBridge \
