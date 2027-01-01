@@ -15,7 +15,7 @@ public import Mathlib.Tactic
 @[expose] public section
 open MeasureTheory ProbabilityTheory Filter
 open scoped Classical
-namespace PinTest
+namespace PinnedSource
 noncomputable section
 variable {d : ℕ}
 abbrev Site (d : ℕ) := Fin d → ℤ
@@ -56,11 +56,16 @@ def energy (S : Finset (Site d)) (p : unitInterval) (f : Config d → ℝ) :=
 def quotients (S : Finset (Site d)) (p : unitInterval) : Set ℝ :=
   {r | ∃ f : Config d → ℝ, Cylinder f ∧ 0 < variance S p f ∧ energy S p f / variance S p f = r}
 def gap (S : Finset (Site d)) (p : unitInterval) := sInf (quotients S p)
+end
+end PinnedSource
+open PinnedSource
+namespace Links
+noncomputable section
 def critical (d : ℕ) : ℝ :=
   sInf {x : ℝ | ∃ q : unitInterval, x = (q:ℝ) ∧ 0 < theta d q}
 end
-end PinTest
-open PinTest
+end Links
+open Links
 
 theorem PinTest.infiniteGap (d : ℕ) (p : unitInterval) (hd : 2 ≤ d) (hp : 0 < p.val) (hu : p.val < 1) :
     (critical d < p.val → ∃ a : ℝ, 0 < a ∧
