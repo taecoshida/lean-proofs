@@ -1,0 +1,158 @@
+name = "Palomar09971"
+version = "0.1.0"
+defaultTargets = ["Claim", "Proof"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Asymptotic"
+
+[[lean_lib]]
+name = "Base"
+
+[[lean_lib]]
+name = "Boxes"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "Build"
+
+[[lean_lib]]
+name = "Carriers"
+
+[[lean_lib]]
+name = "Chains"
+
+[[lean_lib]]
+name = "Charge"
+
+[[lean_lib]]
+name = "Claim"
+
+[[lean_lib]]
+name = "Compare"
+
+[[lean_lib]]
+name = "Counting"
+
+[[lean_lib]]
+name = "CountingResult"
+
+[[lean_lib]]
+name = "Cyclic"
+
+[[lean_lib]]
+name = "Estimate"
+
+[[lean_lib]]
+name = "Families"
+
+[[lean_lib]]
+name = "Fill"
+
+[[lean_lib]]
+name = "Gates"
+
+[[lean_lib]]
+name = "Geo"
+
+[[lean_lib]]
+name = "Geometry"
+
+[[lean_lib]]
+name = "HomologyComparison"
+
+[[lean_lib]]
+name = "HomotopyTypes"
+
+[[lean_lib]]
+name = "Integral"
+
+[[lean_lib]]
+name = "Link"
+
+[[lean_lib]]
+name = "LowDegree"
+
+[[lean_lib]]
+name = "Mesh"
+
+[[lean_lib]]
+name = "Nerve"
+
+[[lean_lib]]
+name = "Path"
+
+[[lean_lib]]
+name = "Polyhedron"
+
+[[lean_lib]]
+name = "Proof"
+
+[[lean_lib]]
+name = "Quotients"
+
+[[lean_lib]]
+name = "Ratio"
+
+[[lean_lib]]
+name = "Readout"
+
+[[lean_lib]]
+name = "Recurrence"
+
+[[lean_lib]]
+name = "Separation"
+
+[[lean_lib]]
+name = "Seq"
+
+[[lean_lib]]
+name = "Signs"
+
+[[lean_lib]]
+name = "Simplices"
+
+[[lean_lib]]
+name = "SingularFrame"
+
+[[lean_lib]]
+name = "Small"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Stars"
+
+[[lean_lib]]
+name = "Subdivision"
+
+[[lean_lib]]
+name = "TheoremT"
+
+[[lean_lib]]
+name = "TopologyBridge"
+
+[[lean_lib]]
+name = "Transport"
+
+[[lean_lib]]
+name = "Tuples"
+
+[[lean_lib]]
+name = "Uniform"
+
+[[lean_lib]]
+name = "Universal"
+
+[[lean_lib]]
+name = "ZLogLog"
+
+[[lean_lib]]
+name = "Zero"

@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: Counting homotopy types by allowing interference
+  description: For n ≥ 46, log₂ h(n) is at least the central binomial coefficient
+    divided by 2^43. The same coefficient gives the order of log₂ h(n), and the double
+    logarithm differs from n − (log₂ n)/2 by a bounded term. The count uses homotopy
+    equivalence of realizations. This proof via interference overlaps the asymptotic
+    conclusions of 2612.07427 and has a weaker finite bound. It is not a claim of
+    a new asymptotic rate.
+  authors: &id001
+  - Tae Coshida
+  responsible_maintainers: *id001
+  license: MIT
+classification:
+  arxiv:
+  - math.AT
+sources:
+- type: paper
+  title: Counting homotopy types by allowing interference
+  authors: *id001
+  id: hexagon:2612.09971
+  location: https://hexagonmath.org/2612.09971
+  relationship: formalizes
+  note: Selected result only. See the linked source and the pinned source file for
+    scope.
+status:
+  scope: For n ≥ 46, log₂ h(n) is at least the central binomial coefficient divided
+    by 2^43. The same coefficient gives the order of log₂ h(n), and the double logarithm
+    differs from n − (log₂ n)/2 by a bounded term. The count uses homotopy equivalence
+    of realizations. This proof via interference overlaps the asymptotic conclusions
+    of 2612.07427 and has a weaker finite bound. It is not a claim of a new asymptotic
+    rate.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT
+    tool_setup: AI prepared the module port, standalone statement and proof entry
+      point from the existing AI-assisted Lean development. The complete historical
+      model attribution is not established here.
+  notes: Project directed by Tae Coshida. No claim of complete human proof checking.
+fidelity:
+  divergences: For n ≥ 46, log₂ h(n) is at least the central binomial coefficient
+    divided by 2^43. The same coefficient gives the order of log₂ h(n), and the double
+    logarithm differs from n − (log₂ n)/2 by a bounded term. The count uses homotopy
+    equivalence of realizations. This proof via interference overlaps the asymptotic
+    conclusions of 2612.07427 and has a weaker finite bound. It is not a claim of
+    a new asymptotic rate.
+review:
+  status: unchecked
+  notes: No independent review of this package or peer review is claimed. Local checks
+    do not establish equivalence with informal conventions.
+alignment:
+  namespace: ShortCount
+  statements:
+  - source: Hexagon 2612.09971 selected result
+    lean: ShortCount.interference
+    module: Claim
+    status: proved
+    note: For n ≥ 46, log₂ h(n) is at least the central binomial coefficient divided
+      by 2^43. The same coefficient gives the order of log₂ h(n), and the double logarithm
+      differs from n − (log₂ n)/2 by a bounded term. The count uses homotopy equivalence
+      of realizations. This proof via interference overlaps the asymptotic conclusions
+      of 2612.07427 and has a weaker finite bound. It is not a claim of a new asymptotic
+      rate.
+related_formalizations:
+- id: https://github.com/taecoshida/lean-proofs/blob/98f62ba729ab26ae601b9d91b8ba8b816223e2cd/allowing-interference/Build.lean
+  relationship: adapts
+  note: Existing proof development by the same project. Proof dependencies are included
+    in this snapshot.
