@@ -1,0 +1,359 @@
+name = "Palomar09049"
+version = "0.1.0"
+defaultTargets = ["Claim", "Proof"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Abundance"
+
+[[lean_lib]]
+name = "Advance"
+
+[[lean_lib]]
+name = "Amplify"
+
+[[lean_lib]]
+name = "Array"
+
+[[lean_lib]]
+name = "Averaging"
+
+[[lean_lib]]
+name = "BillBound"
+
+[[lean_lib]]
+name = "BinaryLaw"
+
+[[lean_lib]]
+name = "BlockBypass"
+
+[[lean_lib]]
+name = "BlockDecay"
+
+[[lean_lib]]
+name = "BlockGap"
+
+[[lean_lib]]
+name = "BlockProbability"
+
+[[lean_lib]]
+name = "BlockStep"
+
+[[lean_lib]]
+name = "BlockTower"
+
+[[lean_lib]]
+name = "BoundaryLabels"
+
+[[lean_lib]]
+name = "BoxLaw"
+
+[[lean_lib]]
+name = "BoxMoves"
+
+[[lean_lib]]
+name = "Bulk"
+
+[[lean_lib]]
+name = "Claim"
+
+[[lean_lib]]
+name = "Clamp"
+
+[[lean_lib]]
+name = "Clipped"
+
+[[lean_lib]]
+name = "CoarseGrid"
+
+[[lean_lib]]
+name = "Colors"
+
+[[lean_lib]]
+name = "CompareRules"
+
+[[lean_lib]]
+name = "ConnectedMoves"
+
+[[lean_lib]]
+name = "ConnectionScale"
+
+[[lean_lib]]
+name = "Contact"
+
+[[lean_lib]]
+name = "Corridor"
+
+[[lean_lib]]
+name = "CubeIndex"
+
+[[lean_lib]]
+name = "DensityConclusion"
+
+[[lean_lib]]
+name = "Derivative"
+
+[[lean_lib]]
+name = "EnergyBound"
+
+[[lean_lib]]
+name = "EnergyLift"
+
+[[lean_lib]]
+name = "Entrance"
+
+[[lean_lib]]
+name = "Escape"
+
+[[lean_lib]]
+name = "FiniteBox"
+
+[[lean_lib]]
+name = "FiniteCrossing"
+
+[[lean_lib]]
+name = "FiniteMean"
+
+[[lean_lib]]
+name = "FirstFailure"
+
+[[lean_lib]]
+name = "Forcing"
+
+[[lean_lib]]
+name = "GapTests"
+
+[[lean_lib]]
+name = "Growth"
+
+[[lean_lib]]
+name = "InfiniteArms"
+
+[[lean_lib]]
+name = "InfiniteTransfer"
+
+[[lean_lib]]
+name = "IntervalArms"
+
+[[lean_lib]]
+name = "IntervalEstimate"
+
+[[lean_lib]]
+name = "Island"
+
+[[lean_lib]]
+name = "LargeComponent"
+
+[[lean_lib]]
+name = "Layers"
+
+[[lean_lib]]
+name = "LegalSite"
+
+[[lean_lib]]
+name = "LinkProbability"
+
+[[lean_lib]]
+name = "LocalTests"
+
+[[lean_lib]]
+name = "LocalUniqueness"
+
+[[lean_lib]]
+name = "Many"
+
+[[lean_lib]]
+name = "MassStep"
+
+[[lean_lib]]
+name = "Merger"
+
+[[lean_lib]]
+name = "Midpoint"
+
+[[lean_lib]]
+name = "Moment"
+
+[[lean_lib]]
+name = "Ocean"
+
+[[lean_lib]]
+name = "OpenMass"
+
+[[lean_lib]]
+name = "OpenSet"
+
+[[lean_lib]]
+name = "OrderedBound"
+
+[[lean_lib]]
+name = "OrdinaryEstimate"
+
+[[lean_lib]]
+name = "OrdinaryGap"
+
+[[lean_lib]]
+name = "OrdinaryLink"
+
+[[lean_lib]]
+name = "OriginTest"
+
+[[lean_lib]]
+name = "Orthogonality"
+
+[[lean_lib]]
+name = "Overlay"
+
+[[lean_lib]]
+name = "Pairing"
+
+[[lean_lib]]
+name = "Percolation"
+
+[[lean_lib]]
+name = "Permission"
+
+[[lean_lib]]
+name = "PinnedGap"
+
+[[lean_lib]]
+name = "PinnedSource"
+
+[[lean_lib]]
+name = "PolynomialTail"
+
+[[lean_lib]]
+name = "Prefix"
+
+[[lean_lib]]
+name = "PrefixCost"
+
+[[lean_lib]]
+name = "ProductLaw"
+
+[[lean_lib]]
+name = "ProjectionLaw"
+
+[[lean_lib]]
+name = "Proof"
+
+[[lean_lib]]
+name = "Radial"
+
+[[lean_lib]]
+name = "RadialChain"
+
+[[lean_lib]]
+name = "RadialIndex"
+
+[[lean_lib]]
+name = "ReachSites"
+
+[[lean_lib]]
+name = "Repeat"
+
+[[lean_lib]]
+name = "Resampling"
+
+[[lean_lib]]
+name = "Reseed"
+
+[[lean_lib]]
+name = "Restriction"
+
+[[lean_lib]]
+name = "Rim"
+
+[[lean_lib]]
+name = "ScaleFree"
+
+[[lean_lib]]
+name = "SeedArms"
+
+[[lean_lib]]
+name = "SeedCriterion"
+
+[[lean_lib]]
+name = "SeedDrop"
+
+[[lean_lib]]
+name = "SeedLaw"
+
+[[lean_lib]]
+name = "SeedMesh"
+
+[[lean_lib]]
+name = "SeedSpan"
+
+[[lean_lib]]
+name = "Selection"
+
+[[lean_lib]]
+name = "Senders"
+
+[[lean_lib]]
+name = "ShellRead"
+
+[[lean_lib]]
+name = "ShiftPaths"
+
+[[lean_lib]]
+name = "SingleBox"
+
+[[lean_lib]]
+name = "SiteCoupling"
+
+[[lean_lib]]
+name = "SourceReach"
+
+[[lean_lib]]
+name = "SplitTrial"
+
+[[lean_lib]]
+name = "Supercritical"
+
+[[lean_lib]]
+name = "Surface"
+
+[[lean_lib]]
+name = "SurfaceTail"
+
+[[lean_lib]]
+name = "Trapped"
+
+[[lean_lib]]
+name = "Trials"
+
+[[lean_lib]]
+name = "TwoEvents"
+
+[[lean_lib]]
+name = "TwoSides"
+
+[[lean_lib]]
+name = "UniformLift"
+
+[[lean_lib]]
+name = "Vanishing"
+
+[[lean_lib]]
+name = "VarianceLift"
+
+[[lean_lib]]
+name = "Variational"
+
+[[lean_lib]]
+name = "WalkCost"
+
+[[lean_lib]]
+name = "Wide"
+
+[[lean_lib]]
+name = "Window"
+
+[[lean_lib]]
+name = "ZeroGap"

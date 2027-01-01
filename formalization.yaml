@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: Infinite-volume spectral gap for a pinned source
+  description: In dimension d ≥ 2 with 0 < p < 1, above the site percolation threshold
+    a single positive lower bound on the variational gap works for every nonempty
+    finite pin set. If the probability of an infinite open cluster at the origin is
+    zero, each such gap vanishes. The test functions are cylinders and pin values
+    are overwritten. The finite-box assertion is omitted, and this does not decide
+    critical percolation.
+  authors: &id001
+  - Tae Coshida
+  responsible_maintainers: *id001
+  license: MIT
+classification:
+  arxiv:
+  - math.PR
+sources:
+- type: paper
+  title: Infinite-volume spectral gap for a pinned source
+  authors: *id001
+  id: hexagon:2612.09049
+  location: https://hexagonmath.org/2612.09049
+  relationship: formalizes
+  note: Selected result only. See the linked source and the pinned source file for
+    scope.
+status:
+  scope: In dimension d ≥ 2 with 0 < p < 1, above the site percolation threshold a
+    single positive lower bound on the variational gap works for every nonempty finite
+    pin set. If the probability of an infinite open cluster at the origin is zero,
+    each such gap vanishes. The test functions are cylinders and pin values are overwritten.
+    The finite-box assertion is omitted, and this does not decide critical percolation.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT
+    tool_setup: AI prepared the module port, standalone statement and proof entry
+      point from the existing AI-assisted Lean development. The complete historical
+      model attribution is not established here.
+  notes: Project directed by Tae Coshida. No claim of complete human proof checking.
+fidelity:
+  divergences: In dimension d ≥ 2 with 0 < p < 1, above the site percolation threshold
+    a single positive lower bound on the variational gap works for every nonempty
+    finite pin set. If the probability of an infinite open cluster at the origin is
+    zero, each such gap vanishes. The test functions are cylinders and pin values
+    are overwritten. The finite-box assertion is omitted, and this does not decide
+    critical percolation.
+review:
+  status: unchecked
+  notes: No independent review of this package or peer review is claimed. Local checks
+    do not establish equivalence with informal conventions.
+alignment:
+  namespace: PinTest
+  statements:
+  - source: Hexagon 2612.09049 selected result
+    lean: PinTest.infiniteGap
+    module: Claim
+    status: proved
+    note: In dimension d ≥ 2 with 0 < p < 1, above the site percolation threshold
+      a single positive lower bound on the variational gap works for every nonempty
+      finite pin set. If the probability of an infinite open cluster at the origin
+      is zero, each such gap vanishes. The test functions are cylinders and pin values
+      are overwritten. The finite-box assertion is omitted, and this does not decide
+      critical percolation.
+related_formalizations:
+- id: https://github.com/taecoshida/lean-proofs/blob/98f62ba729ab26ae601b9d91b8ba8b816223e2cd/shore/PinnedGap.lean
+  relationship: adapts
+  note: Existing proof development by the same project. Proof dependencies are included
+    in this snapshot.
