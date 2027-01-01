@@ -1,7 +1,0 @@
-#!/bin/bash
-set -eu
-export LEAN_PATH="$PWD:$LEAN_PATH"
-for m in "$@"; do
- echo "$(date +%T) $m"
- lean -j 3 -o "$m.olean" "$m.lean" > "$m.log" 2>&1 || { tail -45 "$m.log"; exit 1; }
-done

@@ -1,0 +1,77 @@
+version: v0.4
+project:
+  name: Analog and distributional category and sequential complexity
+  description: For a metric space X the two normalized category costs agree at every
+    basepoint, and the sequential motion costs agree for every r at least two. The
+    costs take values in Option ℕ, with none for no finite bound. The quotient side
+    uses the final topology of weighted lists. The other side uses the two-sided enlargement
+    test on finite laws. This selects KW.knudsen_weinberger in the formal model. Identification
+    with all conventions in the literature, examples and further generalizations are
+    outside this claim.
+  authors: &id001
+  - Tae Coshida
+  responsible_maintainers: *id001
+  license: MIT
+classification:
+  arxiv:
+  - math.AT
+sources:
+- type: paper
+  title: Analog and distributional category and sequential complexity
+  authors: *id001
+  id: hexagon:2612.09681
+  location: https://hexagonmath.org/2612.09681
+  relationship: formalizes
+  note: Selected result only. See the linked source and the pinned source file for
+    scope.
+status:
+  scope: For a metric space X the two normalized category costs agree at every basepoint,
+    and the sequential motion costs agree for every r at least two. The costs take
+    values in Option ℕ, with none for no finite bound. The quotient side uses the
+    final topology of weighted lists. The other side uses the two-sided enlargement
+    test on finite laws. This selects KW.knudsen_weinberger in the formal model. Identification
+    with all conventions in the literature, examples and further generalizations are
+    outside this claim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT
+    tool_setup: AI prepared the module port, standalone statement and proof entry
+      point from the existing AI-assisted Lean development. The complete historical
+      model attribution is not established here.
+  notes: Project directed by Tae Coshida. No claim of complete human proof checking.
+fidelity:
+  divergences: For a metric space X the two normalized category costs agree at every
+    basepoint, and the sequential motion costs agree for every r at least two. The
+    costs take values in Option ℕ, with none for no finite bound. The quotient side
+    uses the final topology of weighted lists. The other side uses the two-sided enlargement
+    test on finite laws. This selects KW.knudsen_weinberger in the formal model. Identification
+    with all conventions in the literature, examples and further generalizations are
+    outside this claim.
+review:
+  status: unchecked
+  notes: No independent review of this package or peer review is claimed. Local checks
+    do not establish equivalence with informal conventions.
+alignment:
+  namespace: PalomarKW
+  statements:
+  - source: Hexagon 2612.09681 selected result
+    lean: PalomarKW.comparePaths
+    module: Claim
+    status: proved
+    note: For a metric space X the two normalized category costs agree at every basepoint,
+      and the sequential motion costs agree for every r at least two. The costs take
+      values in Option ℕ, with none for no finite bound. The quotient side uses the
+      final topology of weighted lists. The other side uses the two-sided enlargement
+      test on finite laws. This selects KW.knudsen_weinberger in the formal model.
+      Identification with all conventions in the literature, examples and further
+      generalizations are outside this claim.
+related_formalizations:
+- id: https://github.com/taecoshida/knudsen-weinberger/blob/ddc04c0cf9cdc3ca6eab1bf033ce9af7708ec797/lean/KWComplete.lean
+  relationship: adapts
+  note: Existing proof development by the same project. Proof dependencies are included
+    in this snapshot.
