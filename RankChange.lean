@@ -1,4 +1,5 @@
 module
+public import Mathlib.RingTheory.TensorProduct.Finite
 public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.Algebra.Module.Torsion.Basic
