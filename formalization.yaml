@@ -1,0 +1,105 @@
+version: v0.4
+project:
+  name: The logarithmic order of the number of homotopy types of simplicial complexes
+    (Theorem 1.1)
+  description: For the number h(n) of homotopy types of finite simplicial complexes
+    on exactly n vertices, the main theorem gives its explicit logarithmic lower bound
+    starting at n=27, lower and upper normalized limit bounds, logarithmic asymptotic
+    order and bounded double-logarithmic error.
+  authors:
+  - Tae Coshida
+  responsible_maintainers:
+  - Tae Coshida
+  license: MIT
+classification:
+  arxiv:
+  - math.AT
+  - math.CO
+  msc2020:
+  - 05E45
+  - 05A16
+  - 55U10
+sources:
+- title: The logarithmic order of the number of homotopy types of simplicial complexes
+  authors:
+  - Tae Coshida
+  type: paper
+  id: hexagon:2612.07427v5
+  location: https://hexagonmath.org/pdf/2612.07427v5
+  relationship: formalizes
+  note: Theorem 1.1 only; version 5 PDF labels manuscript Version 4, 28 December 2026.
+    Section 1.6 cites the two proof routes.
+- title: How fast does the number of homotopy types of simplicial complexes on n vertices
+    grow?
+  type: web post
+  contributors:
+  - name: Vidit Nanda
+    role: problem proposer
+  id: MathOverflow 102587
+  location: https://mathoverflow.net/questions/102587
+  relationship: background
+- title: A lower bound on the number of homotopy types of simplicial complexes on
+    n vertices
+  authors:
+  - Andrew Newman
+  type: paper
+  id: arXiv:1804.06787v2
+  location: https://arxiv.org/abs/1804.06787v2
+  relationship: background
+related_formalizations:
+- id: https://github.com/taecoshida/lean-proofs/tree/98f62ba729ab26ae601b9d91b8ba8b816223e2cd
+  relationship: adapts
+  note: Contained source closure, original proofs reused. Original CI 52113851928
+    at 6a3a3fd; selected 59 source blobs are identical at the two commits and at 8d1852c
+    cited by the paper. Local module port rebuilt with Lean 4.37.1.
+status:
+  scope: The selected theorem covers the four conclusions of Theorem 1.1; other realization
+    and exchange theorems, uniform torsion estimates and novelty are outside this
+    registration candidate. The new module port built locally, both proof routes were
+    checked, and Comparator statement/axiom comparison of exact exports passed. Integrated
+    Comparator kernels could not start under this cloud sandbox. Separate local Lean
+    checker and NanoDa executions of the exact Comparator solution export both exited
+    0; NanoDa checked 35,691 declarations without typechecker errors (one pretty-printer
+    warning). No Palomar registration or independent human meaning audit claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Anthropic Claude
+    - OpenAI GPT
+    - Google Gemini
+    tool_setup: Existing AI-assisted source and manuscript provenance as reported
+      in the source paper and public repository. ten prepared a private module conversion
+      and comparator wrapper; no new mathematical proof is claimed.
+  notes: Tae Coshida directed the project. No complete human verification or peer
+    review is claimed. A local build and comparator export statement/axiom comparison
+    of the new candidate passed; separate Lean checker and NanoDa kernel replay passed
+    with exit 0 on the identical full export. Integrated Comparator has an environment
+    blocker, not a successful full run.
+fidelity:
+  divergences: Only Theorem 1.1 selected. Exact n labelled vertices with all singletons
+    present; quotient uses continuous homotopy equivalence of geometric realizations.
+    Four original conclusions copied, not a weaker count of group orders. New namespace
+    and module packaging only; both source proof invocations compiled, and the Challenge/Solution
+    export statements and transitive definition comparison passed.
+review:
+  status: agent-reviewed
+  notes: Prior original proofs were read by AI; VibeMathed curator examined PaperStatement
+    and definitions but labels it Lean-checked, statement unaudited. No human expert
+    peer review or independent statement approval claimed. Current wrapper was rebuilt
+    and related mechanical checks passed as described above; a separate independent
+    meaning audit and a full integrated Comparator run are pending.
+alignment:
+  namespace: PalomarT
+  statements:
+  - source: Hexagon 2612.07427v5 Theorem 1.1
+    lean: PalomarT.theorem_1_1
+    module: TChallenge
+    status: proved
+    note: New wrapper passed local Lean build; two existing proof routes instantiate
+      the same four-part proposition. Comparator export statement and axiom steps
+      passed. Full integrated Comparator blocked by cloud sandbox; no Palomar registration
+      or semantic audit claimed.

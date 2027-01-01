@@ -1,0 +1,14 @@
+{
+  "challenge_module": "TChallenge",
+  "solution_module": "TSolution",
+  "theorem_names": [
+    "PalomarT.theorem_1_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true
+}

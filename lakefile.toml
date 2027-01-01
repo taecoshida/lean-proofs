@@ -1,0 +1,160 @@
+name = "TheoremTPalomar"
+version = "0.1.0"
+defaultTargets = ["TChallenge", "TSolution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Asymptotic"
+roots = ["Asymptotic"]
+
+[[lean_lib]]
+name = "Boxes"
+roots = ["Boxes"]
+
+[[lean_lib]]
+name = "Carriers"
+roots = ["Carriers"]
+
+[[lean_lib]]
+name = "Chains"
+roots = ["Chains"]
+
+[[lean_lib]]
+name = "Compare"
+roots = ["Compare"]
+
+[[lean_lib]]
+name = "Counting"
+roots = ["Counting"]
+
+[[lean_lib]]
+name = "CountingResult"
+roots = ["CountingResult"]
+
+[[lean_lib]]
+name = "Estimate"
+roots = ["Estimate"]
+
+[[lean_lib]]
+name = "Families"
+roots = ["Families"]
+
+[[lean_lib]]
+name = "Fill"
+roots = ["Fill"]
+
+[[lean_lib]]
+name = "Geometry"
+roots = ["Geometry"]
+
+[[lean_lib]]
+name = "HomologyComparison"
+roots = ["HomologyComparison"]
+
+[[lean_lib]]
+name = "HomotopyTypes"
+roots = ["HomotopyTypes"]
+
+[[lean_lib]]
+name = "Integral"
+roots = ["Integral"]
+
+[[lean_lib]]
+name = "Invariance"
+roots = ["Invariance"]
+
+[[lean_lib]]
+name = "LowDegree"
+roots = ["LowDegree"]
+
+[[lean_lib]]
+name = "Mesh"
+roots = ["Mesh"]
+
+[[lean_lib]]
+name = "Nerve"
+roots = ["Nerve"]
+
+[[lean_lib]]
+name = "Polyhedron"
+roots = ["Polyhedron"]
+
+[[lean_lib]]
+name = "Quotients"
+roots = ["Quotients"]
+
+[[lean_lib]]
+name = "Ratio"
+roots = ["Ratio"]
+
+[[lean_lib]]
+name = "Simplices"
+roots = ["Simplices"]
+
+[[lean_lib]]
+name = "SingularFrame"
+roots = ["SingularFrame"]
+
+[[lean_lib]]
+name = "Small"
+roots = ["Small"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "Stars"
+roots = ["Stars"]
+
+[[lean_lib]]
+name = "Statement"
+roots = ["Statement"]
+
+[[lean_lib]]
+name = "Subdivision"
+roots = ["Subdivision"]
+
+[[lean_lib]]
+name = "TChallenge"
+roots = ["TChallenge"]
+
+[[lean_lib]]
+name = "TSolution"
+roots = ["TSolution"]
+
+[[lean_lib]]
+name = "TheoremT"
+roots = ["TheoremT"]
+
+[[lean_lib]]
+name = "TheoremTFinal"
+roots = ["TheoremTFinal"]
+
+[[lean_lib]]
+name = "TopologyBridge"
+roots = ["TopologyBridge"]
+
+[[lean_lib]]
+name = "Transport"
+roots = ["Transport"]
+
+[[lean_lib]]
+name = "Tuples"
+roots = ["Tuples"]
+
+[[lean_lib]]
+name = "Uniform"
+roots = ["Uniform"]
+
+[[lean_lib]]
+name = "Universal"
+roots = ["Universal"]
+
+[[lean_lib]]
+name = "ZLogLog"
+roots = ["ZLogLog"]

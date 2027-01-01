@@ -1,0 +1,357 @@
+{
+  "commit": "98f62ba729ab26ae601b9d91b8ba8b816223e2cd",
+  "prior_verified_commit": "6a3a3fd51ff6d858e1929b5fcf0b797beefd15aa",
+  "prior_ci_run": 52113851928,
+  "files": [
+    {
+      "module": "Carriers",
+      "source": "comparison/Carriers.lean",
+      "original_sha256": "6a9f0a89a15efc741d52cca8ea8b7cf14c712f1d2a24a3698519f3915aecd823",
+      "draft_sha256": "ba1ad560e48a0d1d82f08353fad415d8f1f5d2b64e19215130d454c926c15d40",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Transport",
+      "source": "comparison/Transport.lean",
+      "original_sha256": "317cc33600b3b7814312883b04b8cead65a6d1e88700de38a4efdf16b069dda9",
+      "draft_sha256": "c9e463a1b330718ba8e907edaa3b91b22995977876674bf3469525243980a7c1",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "SingularFrame",
+      "source": "singular/SingularFrame.lean",
+      "original_sha256": "8b2068efb882753ad4effdf1a1fe641a56d3b8835d72eb9c2945a2f4d40256db",
+      "draft_sha256": "5f1aea0be4689e642d1420e16952b581a8929caae55ef3c2aea8ab1cb22ff703",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "HomotopyTypes.Homology",
+      "source": "homotopy-types/HomotopyTypes/Homology.lean",
+      "original_sha256": "b5565e30d40787cda9649e21e1ed751f6263ff77317dc633eda97aafc3e9135c",
+      "draft_sha256": "b5565e30d40787cda9649e21e1ed751f6263ff77317dc633eda97aafc3e9135c",
+      "change": "byte-identical"
+    },
+    {
+      "module": "HomotopyTypes.Words",
+      "source": "homotopy-types/HomotopyTypes/Words.lean",
+      "original_sha256": "283cb6887d724434e03bb27d7f81ab85d1f7756bd459a024cb3b2e198fb12def",
+      "draft_sha256": "283cb6887d724434e03bb27d7f81ab85d1f7756bd459a024cb3b2e198fb12def",
+      "change": "byte-identical"
+    },
+    {
+      "module": "HomotopyTypes.Gadget",
+      "source": "homotopy-types/HomotopyTypes/Gadget.lean",
+      "original_sha256": "656d7ff2ba7d397bc92eb8d1074d4033f1a8832cad9be4bd0fd53de02e8158df",
+      "draft_sha256": "656d7ff2ba7d397bc92eb8d1074d4033f1a8832cad9be4bd0fd53de02e8158df",
+      "change": "byte-identical"
+    },
+    {
+      "module": "HomotopyTypes.Faces",
+      "source": "homotopy-types/HomotopyTypes/Faces.lean",
+      "original_sha256": "46a5b5ae4e58ce9da3937db5b59c755bc9844abed0b2418fc241be94e08131c5",
+      "draft_sha256": "46a5b5ae4e58ce9da3937db5b59c755bc9844abed0b2418fc241be94e08131c5",
+      "change": "byte-identical"
+    },
+    {
+      "module": "HomotopyTypes.Layout",
+      "source": "homotopy-types/HomotopyTypes/Layout.lean",
+      "original_sha256": "16025d09ec075e67edc7b6234ed5c497cf865fd1fb0ac6bb874bbc57413b24f9",
+      "draft_sha256": "16025d09ec075e67edc7b6234ed5c497cf865fd1fb0ac6bb874bbc57413b24f9",
+      "change": "byte-identical"
+    },
+    {
+      "module": "HomotopyTypes.Realization",
+      "source": "homotopy-types/HomotopyTypes/Realization.lean",
+      "original_sha256": "1904a8e44d02330e5b0cf72b9e5bb6f059b92bec801cb99ad6c715a89c789c23",
+      "draft_sha256": "1904a8e44d02330e5b0cf72b9e5bb6f059b92bec801cb99ad6c715a89c789c23",
+      "change": "byte-identical"
+    },
+    {
+      "module": "HomotopyTypes.Main",
+      "source": "homotopy-types/HomotopyTypes/Main.lean",
+      "original_sha256": "fe7a1b457ee6a682697e4ded52744ef968e48eedf4790c4be86a271c642f2964",
+      "draft_sha256": "fe7a1b457ee6a682697e4ded52744ef968e48eedf4790c4be86a271c642f2964",
+      "change": "byte-identical"
+    },
+    {
+      "module": "HomotopyTypes.General",
+      "source": "homotopy-types/HomotopyTypes/General.lean",
+      "original_sha256": "85adfdb5b31d4ef6e4f8d5d892edcd0be26e78b70fbfea7c3915898989c26da8",
+      "draft_sha256": "85adfdb5b31d4ef6e4f8d5d892edcd0be26e78b70fbfea7c3915898989c26da8",
+      "change": "byte-identical"
+    },
+    {
+      "module": "HomotopyTypes.Blocks.Faces",
+      "source": "homotopy-types/HomotopyTypes/Blocks/Faces.lean",
+      "original_sha256": "4e4f2eab26e98770599fedfeb12e68f2fceeb4f2c508e5c9b862add5cb8f898e",
+      "draft_sha256": "4e4f2eab26e98770599fedfeb12e68f2fceeb4f2c508e5c9b862add5cb8f898e",
+      "change": "byte-identical"
+    },
+    {
+      "module": "HomotopyTypes.Blocks.Realization",
+      "source": "homotopy-types/HomotopyTypes/Blocks/Realization.lean",
+      "original_sha256": "4083cd9f281b267ee687691ea075621ac0723dfadceaa6d24d81f0a6139d6825",
+      "draft_sha256": "4083cd9f281b267ee687691ea075621ac0723dfadceaa6d24d81f0a6139d6825",
+      "change": "byte-identical"
+    },
+    {
+      "module": "HomotopyTypes.Blocks.Lines",
+      "source": "homotopy-types/HomotopyTypes/Blocks/Lines.lean",
+      "original_sha256": "ce37da1a5c6f2b22692aead6693af3061eab117ce51907f4fe470dc1fd6266c0",
+      "draft_sha256": "ce37da1a5c6f2b22692aead6693af3061eab117ce51907f4fe470dc1fd6266c0",
+      "change": "byte-identical"
+    },
+    {
+      "module": "HomotopyTypes.Blocks.Track",
+      "source": "homotopy-types/HomotopyTypes/Blocks/Track.lean",
+      "original_sha256": "76fa9335811dd7d982ee25e815a2330e4d5c7aee56fa46c217611dbf1d8ec4e8",
+      "draft_sha256": "76fa9335811dd7d982ee25e815a2330e4d5c7aee56fa46c217611dbf1d8ec4e8",
+      "change": "byte-identical"
+    },
+    {
+      "module": "HomotopyTypes.Blocks.Main",
+      "source": "homotopy-types/HomotopyTypes/Blocks/Main.lean",
+      "original_sha256": "6b7f823124d80a265b5dccc9190ca5729a68ed1a0f18c17ee99edef0ac11875d",
+      "draft_sha256": "6b7f823124d80a265b5dccc9190ca5729a68ed1a0f18c17ee99edef0ac11875d",
+      "change": "byte-identical"
+    },
+    {
+      "module": "HomotopyTypes.Blocks.FixedDimension",
+      "source": "homotopy-types/HomotopyTypes/Blocks/FixedDimension.lean",
+      "original_sha256": "6277f7780c637eda0e6685e68d23c4ba8a29b9e8aefb560fb7a52cb5b141ab01",
+      "draft_sha256": "6277f7780c637eda0e6685e68d23c4ba8a29b9e8aefb560fb7a52cb5b141ab01",
+      "change": "byte-identical"
+    },
+    {
+      "module": "HomotopyTypes",
+      "source": "homotopy-types/HomotopyTypes.lean",
+      "original_sha256": "6fc5341c61666c0de81372487e52c22a3f09b613d4b474574536b0a8c4728687",
+      "draft_sha256": "6fc5341c61666c0de81372487e52c22a3f09b613d4b474574536b0a8c4728687",
+      "change": "byte-identical"
+    },
+    {
+      "module": "Solution",
+      "source": "homotopy-types/Solution.lean",
+      "original_sha256": "f28acd3da0160d571b58c4596014341605103784f124c0b90e21d542cef18f57",
+      "draft_sha256": "f28acd3da0160d571b58c4596014341605103784f124c0b90e21d542cef18f57",
+      "change": "byte-identical"
+    },
+    {
+      "module": "Counting",
+      "source": "supplements/Counting.lean",
+      "original_sha256": "741269e625f4b40b889b9cb94bcab93c59dcf3ccc15dc031dd4ee96cf76092a4",
+      "draft_sha256": "6b4132e3967ac4904ab565e3e1a57939f025e0490344b3fb484834cac951a83a",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Ratio",
+      "source": "supplements/Ratio.lean",
+      "original_sha256": "569c4fd13a1bedab46834a548377ffa0b0f1f54a4a74d0c784087aabc6726c7c",
+      "draft_sha256": "85567217cc477d7f1be1811b5114cd0e29662a82f3e89f3b5c1817c34487d53c",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "TheoremT",
+      "source": "supplements/TheoremT.lean",
+      "original_sha256": "8857daa916b70b5d19a42e9b57925446049e714655e00bf506a94542c4280a6b",
+      "draft_sha256": "e4607dcc0dfb4593e283cf0b92b208e01de7c5e41f476a3da7cb2c8d5902b716",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "TopologyBridge",
+      "source": "supplements/TopologyBridge.lean",
+      "original_sha256": "35b42bd5d3f0dff2e3d377e13809791f5f32cee57ec404f15ccc0c7af4ea574d",
+      "draft_sha256": "f148218902d502d03d562959e226bba7c8b63ecccbbbada581b4b7417813973f",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Integral",
+      "source": "singular/Integral.lean",
+      "original_sha256": "434b8dd58dee2b4ef5cb73d7f229e22acfaf34dca1ce6a7247f81b1ce879c67e",
+      "draft_sha256": "85e6405b85dcfe8a0f7cb5b65b570d2003aa56ff14d16958828f6f9b73e22db5",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "ZLogLog",
+      "source": "supplements/ZLogLog.lean",
+      "original_sha256": "1858bce5de370ba02b854e4c3fbe4a5e3df51045cca75c26e16092ab95da3b1e",
+      "draft_sha256": "b97aa68af4736844b51b9a634a655c92fcb2c1b4ff70230176f2732636ad37e3",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Chains",
+      "source": "dedekind/Chains.lean",
+      "original_sha256": "3bafb7f9034150b8b670d3e38e3d0b0302eec231e85ec7d4f49a372a50160d58",
+      "draft_sha256": "0bfaabcc7b504adc189e7255bbdaea2bf8ab42a420d40782ae561218fd3a6b87",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "LowDegree",
+      "source": "dedekind/LowDegree.lean",
+      "original_sha256": "bc70eb89027b324bb5c398f180b6f8116b311396295a9ec39b5092fde1b5674a",
+      "draft_sha256": "0a81d4672a83ad985463b36535968e94da35ec47066e709f8e5720c39c1f6b7c",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Families",
+      "source": "dedekind/Families.lean",
+      "original_sha256": "c59cfece4371e5e432e32644cc66ba198bb7b83772dd222223678aee0b100515",
+      "draft_sha256": "b6d4d29c98c0bf8ffc6c01662ff50164d3ad7d31ed21f950bd833c47cdef732a",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Estimate",
+      "source": "dedekind/Estimate.lean",
+      "original_sha256": "13760581fca2717818c72b344b076b66bcd95296e6996f727f2b7940d5765748",
+      "draft_sha256": "44b901598a777c89e943c4083cdcef953e619cba61fed5472f1636537d9cdf5e",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Asymptotic",
+      "source": "dedekind/Asymptotic.lean",
+      "original_sha256": "2b4d062f36dae44cc677c1f266320713ee4a8a5f6b9829e4c73324eb6b0a76e5",
+      "draft_sha256": "51af56151f16df7406e878a58cb0f1b0c4f301545cfbd57a9f62f93b1b6b88b7",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "CountingResult",
+      "source": "connection/CountingResult.lean",
+      "original_sha256": "b05054cf30959714ef95a1b7e6c7dcfff80221658bb029f23433db8470523411",
+      "draft_sha256": "77676fa4605309776bc0eddd6df86ca3b004139d6152e49faec616042edb0a2f",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Stars",
+      "source": "connection/Stars.lean",
+      "original_sha256": "c16cd2358f2e277d99609f3cb492c76a9df2dba63ff7a08fcf241ccfdaf263f9",
+      "draft_sha256": "c2a93aab0ac1d1fc0c69ecb3f547e452132028143f75b39626655110ce3578ae",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Nerve",
+      "source": "connection/Nerve.lean",
+      "original_sha256": "4f7891052e25e840f8e4211c78679720786315ca9458ad0006ddd349d7502368",
+      "draft_sha256": "58fe72aaff91a1fe465c59e6c52e631febc3a16873425bcc4517c9183220c6fd",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Quotients",
+      "source": "singular/Quotients.lean",
+      "original_sha256": "81b51a8fe4cf8162a67c277d654cb95c0d5b82156fcef6dad50fe8533746e898",
+      "draft_sha256": "c7c3df80b4b5ecc2549d8ab66f5892a6a2574579f4d47e9b7215c8b6fd5a06ef",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Fill",
+      "source": "singular/Fill.lean",
+      "original_sha256": "0af64bbe2ffadbc900fa3dc2040eb08851ea28891aedfd1d8fba187406d01503",
+      "draft_sha256": "c6293b0fecaea60877f5ba9424f6b4871adf7c1072b9592c6236347d0c365282",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Tuples",
+      "source": "comparison/Tuples.lean",
+      "original_sha256": "164e8d74613e12e140e625e6d39804381cf377f9656a68466f642595c505706f",
+      "draft_sha256": "bc9e770f1f83bc359bfb3e7a2814d5e0fc9f84993b432db4d233ceaafc6d216f",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Uniform",
+      "source": "comparison/Uniform.lean",
+      "original_sha256": "c775d0dff89d70dc14653254e0aae43be408de12fe3d19e0ecc09c828d31a3d4",
+      "draft_sha256": "2010a7b835b4bf41d1536614406544f43e7241739968efaefa299296fc0ae800",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Boxes",
+      "source": "singular/Boxes.lean",
+      "original_sha256": "70375dce2a943c4dc37b4a27278af61d55406c1a5d0dd112659dfdc9b81a5cdd",
+      "draft_sha256": "df7aa8644d35692f4fb42e2ce0f9a580fc9bed51bad50da182f78392b3ff4f73",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Mesh",
+      "source": "singular/Mesh.lean",
+      "original_sha256": "5e46f1d54f7b7b9f2130ef4e73b21ecfb2d67b737f8b1c7292be0e62d48343c3",
+      "draft_sha256": "4c80f26642e3b6b73b367e8035d1f3700f8df56c67a9dbd4f431920dfda39dd0",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Universal",
+      "source": "singular/Universal.lean",
+      "original_sha256": "5e6542c96bbae9f1523fd28f5a18a07e94904e44d36b32fd1393d018d8e3a973",
+      "draft_sha256": "a353a1e535c9b5d66df3f91183f319423399afdc238ea00a1b78a401eb5cf448",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Subdivision",
+      "source": "singular/Subdivision.lean",
+      "original_sha256": "e8668a1e8097aba7baa65cfcde4702d5ee3a5533928ebebbd09d7f215f2891d1",
+      "draft_sha256": "7e4d16e9d07a5293dd5a454e37ce6bb9cc75c9df70df40edcf2429c2fc292cc3",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Small",
+      "source": "singular/Small.lean",
+      "original_sha256": "cb39d2de1c674ce16e4b79be0977ff8e5229b2b14e8bea54789f7ff2c49aac95",
+      "draft_sha256": "3a92d3b3400e6c24afc163ca95feb10b965e070a8a095381b7b40d99b69cb710",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Simplices",
+      "source": "comparison/Simplices.lean",
+      "original_sha256": "b4083cff2d1b54c4a3b93f5b17068ced2c285130c1b18c5fdb115652da2aed12",
+      "draft_sha256": "82e7a77d6284f911fd8b62d9ad34a13d95fbe061b0660d94d40fc56b3181cb92",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Geometry",
+      "source": "comparison/Geometry.lean",
+      "original_sha256": "ef2ef2d11decdf44687b9afab969f7efd2c7eac247e0443df0b276b1bee3cfad",
+      "draft_sha256": "bf08537a2859e6eee3867ce85a0598c7aeb4f158948657dbd3f36e34fdc8b7c8",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Compare",
+      "source": "comparison/Compare.lean",
+      "original_sha256": "cd6fa84a129abcfcf13ed09621bd2b512155f01f81c8598f575944988f3e427c",
+      "draft_sha256": "432c60bf47ee386ffead92f88651a50ceb1952096939e2198638f7eee5f38c8b",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Polyhedron",
+      "source": "singular/Polyhedron.lean",
+      "original_sha256": "209eb146c8b8f28f0a07c8a41a9bb929f06d7a92b69fd7af897749e81d816118",
+      "draft_sha256": "b34f771a99ce8c70bba6d386178582d3f3b0388d084bbb31b70bdd02e7cad3ea",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Invariance",
+      "source": "comparison/Invariance.lean",
+      "original_sha256": "58eb0ee5545db3f1c74f2a4b1d6d7596846b61eeeb6b254ed603dd86469057a6",
+      "draft_sha256": "d59fcdbd037dc24365b63b7fd8b1559dcdfb59985f5bb08820d48f1323c94a42",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "TheoremTFinal",
+      "source": "comparison/TheoremTFinal.lean",
+      "original_sha256": "3fcc5a619445dd93401823d1d7086e35913b5b53420ce2244057438a010e1b7c",
+      "draft_sha256": "cb4577d21afa36a5fff103e15e8159dd5900dad2983aa2bb5718f270a2a64d50",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "HomologyComparison",
+      "source": "singular/HomologyComparison.lean",
+      "original_sha256": "e3e894fb8cefc6137b6f0a29ff9f0796d0e5847467005383fce7ba87aa866c63",
+      "draft_sha256": "eefb0d0b91ff492ef5020de36f9a8edf8c9fd4168c69a4dcf6eb9b8302273dfe",
+      "change": "module/public imports/exposed public section only"
+    },
+    {
+      "module": "Statement",
+      "source": "singular/Statement.lean",
+      "original_sha256": "1a1eb78ff7a7a7332370aaae7732e4f0f60f1bfb2b689e5ae9a7bdcdfc9fc1ba",
+      "draft_sha256": "11d9d9ad43ca92f4448fd2417dd5080e881af010bbcd5081632078bb3238782f",
+      "change": "module/public imports/exposed public section only"
+    }
+  ]
+}
