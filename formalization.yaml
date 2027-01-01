@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: Finite families sharing a common homology deck
+  description: For every finite family of finite abelian groups and every sufficiently
+    large vertex count there are two-dimensional trees realizing those groups in first
+    homology. Proper induced first homology is torsion-free. Nonempty proper vertex
+    subsets can be matched pairwise preserving size, first homology and vanishing
+    second homology. This is an integral chain model with complete one-skeleton. Quantitative
+    optimality is outside this claim.
+  authors: &id001
+  - Tae Coshida
+  responsible_maintainers: *id001
+  license: MIT
+classification:
+  arxiv:
+  - math.AT
+sources:
+- type: paper
+  title: Finite families sharing a common homology deck
+  authors: *id001
+  id: hexagon:2612.09051
+  location: https://hexagonmath.org/2612.09051
+  relationship: formalizes
+  note: Selected result only. See the linked source and the pinned source file for
+    scope.
+status:
+  scope: For every finite family of finite abelian groups and every sufficiently large
+    vertex count there are two-dimensional trees realizing those groups in first homology.
+    Proper induced first homology is torsion-free. Nonempty proper vertex subsets
+    can be matched pairwise preserving size, first homology and vanishing second homology.
+    This is an integral chain model with complete one-skeleton. Quantitative optimality
+    is outside this claim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT
+    tool_setup: AI prepared the module port, standalone statement and proof entry
+      point from the existing AI-assisted Lean development. The complete historical
+      model attribution is not established here.
+  notes: Project directed by Tae Coshida. No claim of complete human proof checking.
+fidelity:
+  divergences: For every finite family of finite abelian groups and every sufficiently
+    large vertex count there are two-dimensional trees realizing those groups in first
+    homology. Proper induced first homology is torsion-free. Nonempty proper vertex
+    subsets can be matched pairwise preserving size, first homology and vanishing
+    second homology. This is an integral chain model with complete one-skeleton. Quantitative
+    optimality is outside this claim.
+review:
+  status: unchecked
+  notes: No independent review of this package or peer review is claimed. Local checks
+    do not establish equivalence with informal conventions.
+alignment:
+  namespace: DeckTest
+  statements:
+  - source: Hexagon 2612.09051 selected result
+    lean: DeckTest.common
+    module: Claim
+    status: proved
+    note: For every finite family of finite abelian groups and every sufficiently
+      large vertex count there are two-dimensional trees realizing those groups in
+      first homology. Proper induced first homology is torsion-free. Nonempty proper
+      vertex subsets can be matched pairwise preserving size, first homology and vanishing
+      second homology. This is an integral chain model with complete one-skeleton.
+      Quantitative optimality is outside this claim.
+related_formalizations:
+- id: https://github.com/taecoshida/lean-proofs/blob/98f62ba729ab26ae601b9d91b8ba8b816223e2cd/multi/CommonFamily.lean
+  relationship: adapts
+  note: Existing proof development by the same project. Proof dependencies are included
+    in this snapshot.

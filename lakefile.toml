@@ -1,0 +1,206 @@
+name = "Palomar09051"
+version = "0.1.0"
+defaultTargets = ["Claim", "Proof"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Absent"
+
+[[lean_lib]]
+name = "Assembly"
+
+[[lean_lib]]
+name = "Base"
+
+[[lean_lib]]
+name = "Blueprint"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "CellMatrix"
+
+[[lean_lib]]
+name = "Circuit"
+
+[[lean_lib]]
+name = "Claim"
+
+[[lean_lib]]
+name = "ClosingValue"
+
+[[lean_lib]]
+name = "CochainCut"
+
+[[lean_lib]]
+name = "CommonFamily"
+
+[[lean_lib]]
+name = "Converse"
+
+[[lean_lib]]
+name = "Cut"
+
+[[lean_lib]]
+name = "CycleFaces"
+
+[[lean_lib]]
+name = "CycleSymmetry"
+
+[[lean_lib]]
+name = "CyclicDeck"
+
+[[lean_lib]]
+name = "Deck"
+
+[[lean_lib]]
+name = "DigitCounts"
+
+[[lean_lib]]
+name = "Digits"
+
+[[lean_lib]]
+name = "FreshEdges"
+
+[[lean_lib]]
+name = "FreshFaces"
+
+[[lean_lib]]
+name = "FreshPlaces"
+
+[[lean_lib]]
+name = "FreshSymmetry"
+
+[[lean_lib]]
+name = "FreshTest"
+
+[[lean_lib]]
+name = "FreshTrace"
+
+[[lean_lib]]
+name = "FullCyclic"
+
+[[lean_lib]]
+name = "Geometry"
+
+[[lean_lib]]
+name = "Hidden"
+
+[[lean_lib]]
+name = "Inventory"
+
+[[lean_lib]]
+name = "JointCounts"
+
+[[lean_lib]]
+name = "JointDeck"
+
+[[lean_lib]]
+name = "JointDigits"
+
+[[lean_lib]]
+name = "JointEdges"
+
+[[lean_lib]]
+name = "JointForce"
+
+[[lean_lib]]
+name = "JointProbe"
+
+[[lean_lib]]
+name = "JointSites"
+
+[[lean_lib]]
+name = "JointSymmetry"
+
+[[lean_lib]]
+name = "JointTest"
+
+[[lean_lib]]
+name = "JointTrace"
+
+[[lean_lib]]
+name = "JointValue"
+
+[[lean_lib]]
+name = "JointWalk"
+
+[[lean_lib]]
+name = "Masks"
+
+[[lean_lib]]
+name = "MissingChords"
+
+[[lean_lib]]
+name = "MultiSeal"
+
+[[lean_lib]]
+name = "MultiTest"
+
+[[lean_lib]]
+name = "Packing"
+
+[[lean_lib]]
+name = "Pivot"
+
+[[lean_lib]]
+name = "Proof"
+
+[[lean_lib]]
+name = "Rational"
+
+[[lean_lib]]
+name = "RawColumns"
+
+[[lean_lib]]
+name = "Readout"
+
+[[lean_lib]]
+name = "Retained"
+
+[[lean_lib]]
+name = "SealTest"
+
+[[lean_lib]]
+name = "ShortChords"
+
+[[lean_lib]]
+name = "ShortPositions"
+
+[[lean_lib]]
+name = "ShortTest"
+
+[[lean_lib]]
+name = "Sites"
+
+[[lean_lib]]
+name = "SpokeChain"
+
+[[lean_lib]]
+name = "Star"
+
+[[lean_lib]]
+name = "Switch"
+
+[[lean_lib]]
+name = "ThreadOrder"
+
+[[lean_lib]]
+name = "Threshold"
+
+[[lean_lib]]
+name = "Topology"
+
+[[lean_lib]]
+name = "Torsion"
+
+[[lean_lib]]
+name = "Trace"
+
+[[lean_lib]]
+name = "Verify"
