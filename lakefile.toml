@@ -1,0 +1,356 @@
+name = "Palomar08098"
+version = "0.1.0"
+defaultTargets = ["Claim", "Proof"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "AddedFaces"
+
+[[lean_lib]]
+name = "AllTracks"
+
+[[lean_lib]]
+name = "ArrayData"
+
+[[lean_lib]]
+name = "Avoidance"
+
+[[lean_lib]]
+name = "BinaryBudget"
+
+[[lean_lib]]
+name = "BooleanPaths"
+
+[[lean_lib]]
+name = "BoundedStep"
+
+[[lean_lib]]
+name = "Claim"
+
+[[lean_lib]]
+name = "ColumnBits"
+
+[[lean_lib]]
+name = "ColumnFaces"
+
+[[lean_lib]]
+name = "CommonFaces"
+
+[[lean_lib]]
+name = "CommonPrime"
+
+[[lean_lib]]
+name = "CompleteFamily"
+
+[[lean_lib]]
+name = "Cones"
+
+[[lean_lib]]
+name = "CostFloor"
+
+[[lean_lib]]
+name = "CostReduction"
+
+[[lean_lib]]
+name = "Cube"
+
+[[lean_lib]]
+name = "CyclicEndpoint"
+
+[[lean_lib]]
+name = "CyclicWidths"
+
+[[lean_lib]]
+name = "Decoder"
+
+[[lean_lib]]
+name = "Difference"
+
+[[lean_lib]]
+name = "DirectSummand"
+
+[[lean_lib]]
+name = "Elimination"
+
+[[lean_lib]]
+name = "Embedding"
+
+[[lean_lib]]
+name = "EndColors"
+
+[[lean_lib]]
+name = "Endpoint"
+
+[[lean_lib]]
+name = "Entropy"
+
+[[lean_lib]]
+name = "Eventual"
+
+[[lean_lib]]
+name = "Family"
+
+[[lean_lib]]
+name = "FiniteSupport"
+
+[[lean_lib]]
+name = "FitColumns"
+
+[[lean_lib]]
+name = "FitMatrices"
+
+[[lean_lib]]
+name = "Fits"
+
+[[lean_lib]]
+name = "FixedFamily"
+
+[[lean_lib]]
+name = "FixedPair"
+
+[[lean_lib]]
+name = "FlexibleLines"
+
+[[lean_lib]]
+name = "FlexibleTrack"
+
+[[lean_lib]]
+name = "ForwardProgram"
+
+[[lean_lib]]
+name = "FromProfile"
+
+[[lean_lib]]
+name = "Gates"
+
+[[lean_lib]]
+name = "Geodesics"
+
+[[lean_lib]]
+name = "GramBound"
+
+[[lean_lib]]
+name = "GroupFamily"
+
+[[lean_lib]]
+name = "Groups"
+
+[[lean_lib]]
+name = "Handoff"
+
+[[lean_lib]]
+name = "HomotopyTypes"
+
+[[lean_lib]]
+name = "IndexedFactors"
+
+[[lean_lib]]
+name = "Inflate"
+
+[[lean_lib]]
+name = "IntegralTest"
+
+[[lean_lib]]
+name = "Intersection"
+
+[[lean_lib]]
+name = "InvariantFactors"
+
+[[lean_lib]]
+name = "Lattice"
+
+[[lean_lib]]
+name = "LocalStep"
+
+[[lean_lib]]
+name = "Marking"
+
+[[lean_lib]]
+name = "Meet"
+
+[[lean_lib]]
+name = "Minima"
+
+[[lean_lib]]
+name = "ModExact"
+
+[[lean_lib]]
+name = "Motion"
+
+[[lean_lib]]
+name = "Multiples"
+
+[[lean_lib]]
+name = "Necessity"
+
+[[lean_lib]]
+name = "Network"
+
+[[lean_lib]]
+name = "OptimalFamily"
+
+[[lean_lib]]
+name = "OptimalPair"
+
+[[lean_lib]]
+name = "OptimalRemoval"
+
+[[lean_lib]]
+name = "Orientation"
+
+[[lean_lib]]
+name = "Permanent"
+
+[[lean_lib]]
+name = "Ports"
+
+[[lean_lib]]
+name = "PowerLayers"
+
+[[lean_lib]]
+name = "Presented"
+
+[[lean_lib]]
+name = "PrimeSlots"
+
+[[lean_lib]]
+name = "Primitives"
+
+[[lean_lib]]
+name = "ProfileDistance"
+
+[[lean_lib]]
+name = "Profiles"
+
+[[lean_lib]]
+name = "ProgramSpace"
+
+[[lean_lib]]
+name = "Proof"
+
+[[lean_lib]]
+name = "Propagation"
+
+[[lean_lib]]
+name = "Rational"
+
+[[lean_lib]]
+name = "Reading"
+
+[[lean_lib]]
+name = "RealizationV3"
+
+[[lean_lib]]
+name = "ReindexTree"
+
+[[lean_lib]]
+name = "Replay"
+
+[[lean_lib]]
+name = "Response"
+
+[[lean_lib]]
+name = "ReverseBoard"
+
+[[lean_lib]]
+name = "ReverseProgram"
+
+[[lean_lib]]
+name = "Room"
+
+[[lean_lib]]
+name = "ScriptCost"
+
+[[lean_lib]]
+name = "Sections"
+
+[[lean_lib]]
+name = "Shape"
+
+[[lean_lib]]
+name = "ShortArrays"
+
+[[lean_lib]]
+name = "ShortFactors"
+
+[[lean_lib]]
+name = "SizedConsequences"
+
+[[lean_lib]]
+name = "SizedFamily"
+
+[[lean_lib]]
+name = "SlotColumns"
+
+[[lean_lib]]
+name = "SlotData"
+
+[[lean_lib]]
+name = "SlotGroup"
+
+[[lean_lib]]
+name = "SlotSmith"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "SourceSignal"
+
+[[lean_lib]]
+name = "SpaceEstimates"
+
+[[lean_lib]]
+name = "Sweep"
+
+[[lean_lib]]
+name = "Switched"
+
+[[lean_lib]]
+name = "Synthesis"
+
+[[lean_lib]]
+name = "Tape"
+
+[[lean_lib]]
+name = "TopCount"
+
+[[lean_lib]]
+name = "Torsion"
+
+[[lean_lib]]
+name = "TotalBudget"
+
+[[lean_lib]]
+name = "TrackInputs"
+
+[[lean_lib]]
+name = "TrackReduction"
+
+[[lean_lib]]
+name = "TransposeSign"
+
+[[lean_lib]]
+name = "Transversal"
+
+[[lean_lib]]
+name = "TreeCube"
+
+[[lean_lib]]
+name = "Uniform"
+
+[[lean_lib]]
+name = "UniformTrack"
+
+[[lean_lib]]
+name = "Wide"
+
+[[lean_lib]]
+name = "WidthLoss"
+
+[[lean_lib]]
+name = "WireBoard"
