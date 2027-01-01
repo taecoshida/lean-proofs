@@ -1,0 +1,290 @@
+name = "Palomar08097"
+version = "0.1.0"
+defaultTargets = ["Claim", "Proof"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "BlockMinor"
+
+[[lean_lib]]
+name = "BlockSums"
+
+[[lean_lib]]
+name = "BlockWeights"
+
+[[lean_lib]]
+name = "Blocks"
+
+[[lean_lib]]
+name = "BlocksRank"
+
+[[lean_lib]]
+name = "ChainMatrix"
+
+[[lean_lib]]
+name = "Claim"
+
+[[lean_lib]]
+name = "Coker"
+
+[[lean_lib]]
+name = "CollisionBound"
+
+[[lean_lib]]
+name = "Completion"
+
+[[lean_lib]]
+name = "Coordinates"
+
+[[lean_lib]]
+name = "CopyEntries"
+
+[[lean_lib]]
+name = "CopyRows"
+
+[[lean_lib]]
+name = "CostModel"
+
+[[lean_lib]]
+name = "Deletion"
+
+[[lean_lib]]
+name = "DensityLimit"
+
+[[lean_lib]]
+name = "DisjointMarks"
+
+[[lean_lib]]
+name = "Elementary"
+
+[[lean_lib]]
+name = "EndColors"
+
+[[lean_lib]]
+name = "Entropy"
+
+[[lean_lib]]
+name = "EventMass"
+
+[[lean_lib]]
+name = "Family"
+
+[[lean_lib]]
+name = "Fast"
+
+[[lean_lib]]
+name = "Fractional"
+
+[[lean_lib]]
+name = "GramBound"
+
+[[lean_lib]]
+name = "GramIdentity"
+
+[[lean_lib]]
+name = "GroupPowers"
+
+[[lean_lib]]
+name = "Groups"
+
+[[lean_lib]]
+name = "HomotopyTypes"
+
+[[lean_lib]]
+name = "IncidenceLoss"
+
+[[lean_lib]]
+name = "KalaiDet"
+
+[[lean_lib]]
+name = "Laplacian"
+
+[[lean_lib]]
+name = "LargeGroups"
+
+[[lean_lib]]
+name = "LargeTree"
+
+[[lean_lib]]
+name = "Lattice"
+
+[[lean_lib]]
+name = "LoadError"
+
+[[lean_lib]]
+name = "LogDensity"
+
+[[lean_lib]]
+name = "MassBounds"
+
+[[lean_lib]]
+name = "MaximalMinor"
+
+[[lean_lib]]
+name = "MaximumTree"
+
+[[lean_lib]]
+name = "Minima"
+
+[[lean_lib]]
+name = "MinorSum"
+
+[[lean_lib]]
+name = "MinorTree"
+
+[[lean_lib]]
+name = "MixedBlocks"
+
+[[lean_lib]]
+name = "NoLimit"
+
+[[lean_lib]]
+name = "OneRound"
+
+[[lean_lib]]
+name = "PackedDensity"
+
+[[lean_lib]]
+name = "PivotFactors"
+
+[[lean_lib]]
+name = "PivotMass"
+
+[[lean_lib]]
+name = "PivotRank"
+
+[[lean_lib]]
+name = "PoissonMarks"
+
+[[lean_lib]]
+name = "Ports"
+
+[[lean_lib]]
+name = "PowerLimit"
+
+[[lean_lib]]
+name = "PowerLower"
+
+[[lean_lib]]
+name = "PowerRates"
+
+[[lean_lib]]
+name = "PowerRoom"
+
+[[lean_lib]]
+name = "ProductCoker"
+
+[[lean_lib]]
+name = "Proof"
+
+[[lean_lib]]
+name = "Propagation"
+
+[[lean_lib]]
+name = "RankChange"
+
+[[lean_lib]]
+name = "RankGap"
+
+[[lean_lib]]
+name = "RankLoss"
+
+[[lean_lib]]
+name = "Rational"
+
+[[lean_lib]]
+name = "RealizationV3"
+
+[[lean_lib]]
+name = "Reduction"
+
+[[lean_lib]]
+name = "Remainders"
+
+[[lean_lib]]
+name = "Rodl"
+
+[[lean_lib]]
+name = "Room"
+
+[[lean_lib]]
+name = "RootCoker"
+
+[[lean_lib]]
+name = "RootRank"
+
+[[lean_lib]]
+name = "RoundBounds"
+
+[[lean_lib]]
+name = "Rounding"
+
+[[lean_lib]]
+name = "RowBounds"
+
+[[lean_lib]]
+name = "Sandwich"
+
+[[lean_lib]]
+name = "SecondMoment"
+
+[[lean_lib]]
+name = "Selection"
+
+[[lean_lib]]
+name = "Seven"
+
+[[lean_lib]]
+name = "Shape"
+
+[[lean_lib]]
+name = "ShapeCoker"
+
+[[lean_lib]]
+name = "SharpAverage"
+
+[[lean_lib]]
+name = "Slow"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Sparse"
+
+[[lean_lib]]
+name = "SparseGeneral"
+
+[[lean_lib]]
+name = "Survival"
+
+[[lean_lib]]
+name = "Switched"
+
+[[lean_lib]]
+name = "TopCount"
+
+[[lean_lib]]
+name = "Torsion"
+
+[[lean_lib]]
+name = "TreeColumns"
+
+[[lean_lib]]
+name = "Trim"
+
+[[lean_lib]]
+name = "TrimMean"
+
+[[lean_lib]]
+name = "TwoRoots"
+
+[[lean_lib]]
+name = "Uniform"
+
+[[lean_lib]]
+name = "Wide"

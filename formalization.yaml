@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: Vertex limits along direct powers of finite abelian groups
+  description: For a finite nontrivial abelian group G and dimension d at least two,
+    the minimum vertex count for r copies of G divided by (r log₂ |G|)^(1/d) tends
+    to (d!/γ)^(1/d). The two choices of γ are suprema of the direct-power rates for
+    torsion realization and rationally acyclic full-skeleton realization respectively.
+    Each is positive and bounded by the maximal torsion density μ. This is the direct-power
+    proposition, excluding the lower-envelope argument.
+  authors: &id001
+  - Tae Coshida
+  responsible_maintainers: *id001
+  license: MIT
+classification:
+  arxiv:
+  - math.CO
+sources:
+- type: paper
+  title: Vertex limits along direct powers of finite abelian groups
+  authors: *id001
+  id: hexagon:2612.08097
+  location: https://hexagonmath.org/2612.08097
+  relationship: formalizes
+  note: Selected result only. See the linked source and the pinned source file for
+    scope.
+status:
+  scope: For a finite nontrivial abelian group G and dimension d at least two, the
+    minimum vertex count for r copies of G divided by (r log₂ |G|)^(1/d) tends to
+    (d!/γ)^(1/d). The two choices of γ are suprema of the direct-power rates for torsion
+    realization and rationally acyclic full-skeleton realization respectively. Each
+    is positive and bounded by the maximal torsion density μ. This is the direct-power
+    proposition, excluding the lower-envelope argument.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT
+    tool_setup: AI prepared the module port, standalone statement and proof entry
+      point from the existing AI-assisted Lean development. The complete historical
+      model attribution is not established here.
+  notes: Project directed by Tae Coshida. No claim of complete human proof checking.
+fidelity:
+  divergences: For a finite nontrivial abelian group G and dimension d at least two,
+    the minimum vertex count for r copies of G divided by (r log₂ |G|)^(1/d) tends
+    to (d!/γ)^(1/d). The two choices of γ are suprema of the direct-power rates for
+    torsion realization and rationally acyclic full-skeleton realization respectively.
+    Each is positive and bounded by the maximal torsion density μ. This is the direct-power
+    proposition, excluding the lower-envelope argument.
+review:
+  status: unchecked
+  notes: No independent review of this package or peer review is claimed. Local checks
+    do not establish equivalence with informal conventions.
+alignment:
+  namespace: PowerTest
+  statements:
+  - source: Hexagon 2612.08097 selected result
+    lean: PowerTest.direct
+    module: Claim
+    status: proved
+    note: For a finite nontrivial abelian group G and dimension d at least two, the
+      minimum vertex count for r copies of G divided by (r log₂ |G|)^(1/d) tends to
+      (d!/γ)^(1/d). The two choices of γ are suprema of the direct-power rates for
+      torsion realization and rationally acyclic full-skeleton realization respectively.
+      Each is positive and bounded by the maximal torsion density μ. This is the direct-power
+      proposition, excluding the lower-envelope argument.
+related_formalizations:
+- id: https://github.com/taecoshida/lean-proofs/blob/98f62ba729ab26ae601b9d91b8ba8b816223e2cd/powers/PowerLimit.lean
+  relationship: adapts
+  note: Existing proof development by the same project. Proof dependencies are included
+    in this snapshot.
