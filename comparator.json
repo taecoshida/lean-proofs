@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Claim",
+  "solution_module": "Proof",
+  "theorem_names": [
+    "DirectionTest.existsColoring"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true
+}
