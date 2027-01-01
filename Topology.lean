@@ -22,12 +22,13 @@ def edge (x y : V) : V → V → ℤ :=
 def cycles (S : Finset V) : Submodule ℤ (V → V → ℤ) where
   carrier := {f | (∀ u v, f u v = - f v u) ∧ (∀ u, ∑ v, f u v = 0) ∧
     ∀ u, u ∉ S → ∀ v, f u v = 0}
-  zero_mem' := by simp
+  zero_mem' := by
+    exact ⟨fun _ _ => (neg_zero : -(0 : ℤ) = 0).symm, fun _ => Finset.sum_const_zero, fun _ _ _ => rfl⟩
   add_mem' := by
     rintro f g ⟨a,b,c⟩ ⟨d,e,h⟩
     refine ⟨fun i j => ?_,fun i => ?_,fun i hi j => ?_⟩
     · change f i j + g i j = -(f j i + g j i)
-      rw [a i j,d i j]; abel
+      rw [a i j,d i j,neg_add]
     · simp only [Pi.add_apply, sum_add_distrib,b,e,add_zero]
     · simp [c i hi,h i hi]
   smul_mem' := by
@@ -35,13 +36,13 @@ def cycles (S : Finset V) : Submodule ℤ (V → V → ℤ) where
     refine ⟨fun i j => ?_,fun i => ?_,fun i hi j => ?_⟩
     · change r • f i j = -(r • f j i)
       rw [a i j,smul_neg]
-    · simp only [Pi.smul_apply, ← Finset.smul_sum,b,smul_zero]
+    · change (∑ j, r • f i j) = 0; rw [← Finset.smul_sum, b i, smul_zero]
     · simp [c i hi]
 
 omit [Fintype V] in
 theorem edge_flip (x y i j : V) : edge x y i j = -edge x y j i := by
   simp only [edge, and_comm (a := j = x), and_comm (a := j = y)]
-  omega
+  rw [neg_sub]
 
 theorem edge_sum (x y i : V) :
     ∑ j, edge x y i j = (if i = x then 1 else 0) - (if i = y then 1 else 0) := by
@@ -58,8 +59,8 @@ theorem col_mem {t : T} {S : Finset V} (h : X.tri t ⊆ S) : X.column t ∈ cycl
   refine ⟨fun i j => ?_,fun i => ?_,fun i hi j => ?_⟩
   · simp only [column,Pi.add_apply]
     rw [edge_flip _ _ i j, edge_flip (X.b t) _ i j, edge_flip (X.c t) _ i j]
-    abel
-  · simp only [column, Pi.add_apply, sum_add_distrib,edge_sum]; omega
+    simp only [neg_add]
+  · simp only [column, Pi.add_apply, sum_add_distrib,edge_sum]; rw [sub_add_sub_cancel, sub_add_sub_cancel, sub_self]
   · have ha : i ≠ X.a t := fun e => hi (h (by simp [tri,e]))
     have hb : i ≠ X.b t := fun e => hi (h (by simp [tri,e]))
     have hc : i ≠ X.c t := fun e => hi (h (by simp [tri,e]))
