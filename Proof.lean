@@ -134,8 +134,8 @@ def t1 : I := ⟨1,zero_le_one,le_rfl⟩
 def time {r : ℕ} (hr : 2 ≤ r) (i : Fin r) : I :=
   ⟨(i.val:ℝ) / ((r-1:ℕ):ℝ),
     div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _),
-    (div_le_one (Nat.cast_pos.mpr (show 0 < r-1 by omega))).mpr
-      (Nat.cast_le.mpr (show i.val ≤ r-1 by omega))⟩
+    (div_le_one (Nat.cast_pos.mpr (Nat.sub_pos_of_lt (show 1 < r from hr)))).mpr
+      (Nat.cast_le.mpr (Nat.le_sub_one_of_lt i.isLt))⟩
 
 variable {X : Type u} [TopologicalSpace X]
 abbrev Paths (X : Type u) [TopologicalSpace X] := C(I,X)
