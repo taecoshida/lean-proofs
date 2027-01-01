@@ -1,4 +1,5 @@
 module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import FixedFamily
 public import ProgramSpace
 @[expose] public section
