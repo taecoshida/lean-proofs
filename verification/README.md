@@ -2,6 +2,24 @@
 
 The working snapshot uses Lean 4.37.1. Use a fresh checkout with Git, Bash, Python 3, elan and standard Linux tools available. Install the toolchain with `elan toolchain install leanprover/lean4:v4.37.1`. The first run fetches the pinned Mathlib dependencies and their build caches. Project proof files are built from source. Run the commands from the repository root.
 
+## Theorem 1.1 at the CI commit
+
+To reproduce [the combined CI run](https://github.com/taecoshida/lean-proofs/actions/runs/52113851928) in a fresh clone, run
+
+```sh
+git clone https://github.com/taecoshida/lean-proofs.git theorem-t-ci
+cd theorem-t-ci
+git fetch origin 6a3a3fd51ff6d858e1929b5fcf0b797beefd15aa
+git switch --detach 6a3a3fd51ff6d858e1929b5fcf0b797beefd15aa
+bash verification/counting.sh topology
+```
+
+At this commit, `verification/replay.sh topology` stops after the supplements. Only the command above reaches [singular/Statement.lean](https://github.com/taecoshida/lean-proofs/blob/6a3a3fd51ff6d858e1929b5fcf0b797beefd15aa/singular/Statement.lean) and checks both `paper_via_singular` and `paper_via_vietoris`. The script rejects axioms outside `propext`, `Classical.choice` and `Quot.sound`.
+
+## Default branch
+
+In a separate checkout of the default branch, the same CI script is named `verification/replay.sh`. Run these commands from that checkout, not from the detached CI commit.
+
 ```sh
 bash verification/replay.sh topology
 bash verification/replay.sh all
