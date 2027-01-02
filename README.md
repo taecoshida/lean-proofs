@@ -55,6 +55,8 @@ The [face exchange construction](schedule/CompleteFamily.lean) and [common deck 
 
 ### Theorem T (Theorem 1.1 of 2612.07427v3)
 
+**Reproduce Theorem 1.1.** At [CI commit 6a3a3fd](https://github.com/taecoshida/lean-proofs/tree/6a3a3fd51ff6d858e1929b5fcf0b797beefd15aa), run `bash verification/counting.sh topology`. On the default branch, run `bash verification/replay.sh topology`. See the [checkout instructions](verification/README.md#theorem-11-at-the-ci-commit) for the two proof checks.
+
 **Theorem 1.1 is proved unconditionally.** The [paper statement](singular/Statement.lean) is checked by two paths, one using [integer singular homology](singular/HomologyComparison.lean) and one using [fine ordered tuples](comparison/TheoremTFinal.lean). Both count geometric homotopy types. The original `Comparison` premise is now a proved theorem.
 
 For every n ≥ 27, the complete interval of positive group orders through 2 raised to the version 3 capacity is realized. The capacity divided by the central binomial coefficient tends to 3/32768. Both statements are unconditional. The topology is the subspace topology on barycentric coordinates. The count h is the number of classes of the resulting spaces under continuous homotopy equivalence. The injection from complexes to their facet antichains gives h ≤ M, with M the Dedekind number.
